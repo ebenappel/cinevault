@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-<!-- CineVault v121 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
+<!-- CineVault v122 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
   <meta charset="UTF-8" />
 <script id="cv-compat">
 (function () {
@@ -66,7 +66,7 @@
   <meta name="description" content="CineVault Studio: watchlists, family recommendations, rewatches, Australian discovery and portable profiles." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <title>Appel Family CineVault — Studio 10.5 (v121)</title>
+  <title>Appel Family CineVault — Studio 10.5 (v122)</title>
   <link rel="preconnect" href="https://api.tvmaze.com" crossorigin /><link rel="dns-prefetch" href="https://itunes.apple.com" /><script>
 (function () {
   'use strict';
@@ -1892,6 +1892,39 @@ html[data-cvtheme=light] .v113-open{background:#f1ebdc;color:#1f1d18;border-colo
 
 
 
+<style id="v122-css">
+/* ==== v122 ==== */
+html[data-cvtheme=light] .v83-sm,html[data-cvtheme=light] .v83-upempty,html[data-cvtheme=light] .v109-off,html[data-cvtheme=light] .v86-prevt,.v85-full .v83-sm,.v85-full .v83-upempty,.v85-full .v109-off,.v85-full .v86-prevt{color:#4a463a}
+html[data-cvtheme=light] .v83-sec,.v85-full .v83-sec{color:#35332c}
+html[data-cvtheme=light] .v83-uphead,html[data-cvtheme=light] .v83-uphead strong,html[data-cvtheme=light] .v83-upep,html[data-cvtheme=light] .v83-upcard,html[data-cvtheme=light] .v83-upcard strong,.v85-full .v83-uphead,.v85-full .v83-uphead strong,.v85-full .v83-upep,.v85-full .v83-upcard,.v85-full .v83-upcard strong{color:#24231e}
+html[data-cvtheme=light] .v83-upwhen,html[data-cvtheme=light] .v91-src,.v85-full .v83-upwhen,.v85-full .v91-src{color:#7a5a14}
+html[data-cvtheme=light] .v108-behind,html[data-cvtheme=light] .v109-warn,html[data-cvtheme=light] .v113-warn span,.v85-full .v108-behind,.v85-full .v109-warn,.v85-full .v113-warn span{color:#7a4a00}
+html[data-cvtheme=light] .v113-bad span,html[data-cvtheme=light] .v109-soft,.v85-full .v113-bad span,.v85-full .v109-soft{color:#8f1d1d}
+html[data-cvtheme=light] .v108-ok,html[data-cvtheme=light] .v109-ok,html[data-cvtheme=light] .v113-ok span,.v85-full .v108-ok,.v85-full .v109-ok,.v85-full .v113-ok span{color:#1d6b3a}
+html[data-cvtheme=light] .v109-busy,.v85-full .v109-busy{color:#1d4f8f}
+html[data-cvtheme=light] .v113-open,.v85-full .v113-open{color:#35332c;background:rgba(0,0,0,.06)}
+html[data-cvtheme=light] .v109-h,.v85-full .v109-h{border-color:rgba(0,0,0,.2)}
+html[data-cvtheme=light] .v108-sec,.v85-full .v108-sec{border-color:rgba(0,0,0,.18);background:rgba(0,0,0,.035)}
+html[data-cvtheme=light] .v83-upcard,.v85-full .v83-upcard{border-color:rgba(0,0,0,.2);background:rgba(0,0,0,.04)}
+html[data-cvtheme=light] #v83-pm strong,html[data-cvtheme=light] #v83-pm .v83-sm,html[data-cvtheme=light] #v83-pm div,html[data-cvtheme=light] #v83-pm p,.v85-full #v83-pm strong,.v85-full #v83-pm .v83-sm,.v85-full #v83-pm div,.v85-full #v83-pm p{color:#35332c}
+html[data-cvtheme=light] pre.v108-line,html[data-cvtheme=light] .v108-line,html[data-cvtheme=light] .v83-sm summary,html[data-cvtheme=light] #v109-now summary,html[data-cvtheme=light] #v109-now pre,.v85-full pre.v108-line,.v85-full .v108-line,.v85-full .v83-sm summary,.v85-full #v109-now summary,.v85-full #v109-now pre{color:#35332c}
+.v85-full input:not([type=checkbox]):not([type=radio]):not([type=file]),.v85-full textarea,.v85-full select,#v81-help input{background:#fff!important;color:#1d1a12!important;border-color:#b9ae96!important}
+.v85-full input::placeholder,.v85-full textarea::placeholder,#v81-help input::placeholder{color:#6b6657!important}
+html[data-cvtheme=light] .v85-wbody h1,html[data-cvtheme=light] .v85-wbody h2,html[data-cvtheme=light] .v85-wbody h3,html[data-cvtheme=light] .v85-slide h2{color:#fff!important}
+html[data-cvtheme=light] .v101-glab,html[data-cvtheme=light] header .v101-glab{color:#5d5640!important}
+html:not([data-cvtheme=light]) .text-emerald-400\/80{color:#6ee7b7}
+.v122-thumb{flex:0 0 48px;width:48px;height:70px;border-radius:10px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid rgba(128,128,128,.35)}
+.v122-thumb.v122-sm{flex-basis:30px;width:30px;height:44px;border-radius:7px}
+.v122-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.v122-thumb img.hidden{display:none!important}
+.v122-ic{font-size:22px;line-height:1;color:#fff}
+.v122-sm .v122-ic{font-size:14px}
+.v122-art{display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:10px!important}
+.v122-art>.v122-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.v83-upcard.v122-art{flex:0 0 min(300px,88%)}
+.v122-line{display:flex;align-items:center;gap:8px}
+.v122-line .v122-txt{min-width:0;flex:1 1 auto}
+</style>
 </head>
 <body class="min-h-screen bg-vault-950 text-slate-200 selection:bg-rose-500/30 selection:text-white relative">
 <a class="cv-skip" href="#view-catalog">Skip to catalog</a>
@@ -2660,7 +2693,7 @@ html[data-cvtheme=light] .v113-open{background:#f1ebdc;color:#1f1d18;border-colo
     </section>
 
   </main>
-<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v121). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
+<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v122). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
 
   <!-- ===================== DETAIL / PREVIEW MODAL ===================== -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden">
@@ -8250,7 +8283,7 @@ function e23date(ms){return new Date(ms).toLocaleString('en-AU',{timeZone:'Austr
 function e23open(){const m=document.getElementById('e23-modal');m.classList.remove('hidden');e23render();m.querySelector('button')?.focus();if(P27.url&&!P27.paused)f26refresh(false);}
 function bindE23(){
  const btn=e23button((document.getElementById('hdr-row2')||document.querySelector('header')),'Leaving soon',e23open);btn.id='btn-leaving-soon';
- const m=e23node('div',null,document.body);m.id='e23-modal';m.className='hidden fixed inset-0';m.style.cssText='z-index:85;background:#000c;overflow:auto;padding:3vh 3vw';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','e23-heading');const p=e23node('div',null,m);p.className='cinema-surface rounded-2xl p-4 space-y-3';p.style.cssText='max-width:900px;margin:auto';e23node('h2','Leaving soon · Australia · v121',p).id='e23-heading';e23button(p,'Close',()=>{m.classList.add('hidden');btn.focus();});e23node('div',null,p).id='e23-body';
+ const m=e23node('div',null,document.body);m.id='e23-modal';m.className='hidden fixed inset-0';m.style.cssText='z-index:85;background:#000c;overflow:auto;padding:3vh 3vw';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','e23-heading');const p=e23node('div',null,m);p.className='cinema-surface rounded-2xl p-4 space-y-3';p.style.cssText='max-width:900px;margin:auto';e23node('h2','Leaving soon · Australia · v122',p).id='e23-heading';e23button(p,'Close',()=>{m.classList.add('hidden');btn.focus();});e23node('div',null,p).id='e23-body';
  m.addEventListener('keydown',e=>{if(e.key==='Escape'){m.classList.add('hidden');btn.focus();}if(e.key==='Tab'){const focus=[...m.querySelectorAll('button,input,select,a[href]')].filter(n=>!n.disabled&&n.getClientRects().length);const first=focus[0],last=focus[focus.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
  f26boot();
 }
@@ -8611,7 +8644,7 @@ function v33RenderContinue(){
  const rows=Object.keys(recs).map(id=>({id,item:CATALOG_BY_ID[id],rec:recs[id]})).filter(r=>r.item&&r.rec&&r.rec.follow&&r.rec.sum&&r.rec.sum.t&&!getUserItemState(r.id).watched&&getUserItemState(r.id).track!=='dropped'&&getUserItemState(r.id).track!=='hold').sort((a,b)=>(b.rec.sum.updated||0)-(a.rec.sum.updated||0)).slice(0,6);
  box.classList.toggle('hidden',!rows.length);
  rows.forEach(r=>{
-  const sum=r.rec.sum,card=document.createElement('div');card.className='v33-cont';
+  const sum=r.rec.sum,card=document.createElement('div');card.className='v33-cont';card.setAttribute('data-item-id',r.id);
   const t=document.createElement('strong');t.textContent=r.item.title;card.appendChild(t);
   const p=document.createElement('p');p.textContent=sum.w+' of '+sum.t+' aired episodes watched'+(sum.next?' · next up '+sum.next+(sum.nextName?' “'+sum.nextName+'”':''):' · all caught up')+(sum.upcoming&&sum.upcoming[0]?' · next airs '+v21Fmt(sum.upcoming[0].at,true):'');card.appendChild(p);
   const bar=document.createElement('div');bar.className='v33-bar';bar.setAttribute('role','progressbar');bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax',String(sum.t));bar.setAttribute('aria-valuenow',String(sum.w));bar.setAttribute('aria-label','Progress in '+r.item.title);const fill=document.createElement('span');fill.style.width=Math.round(100*sum.w/sum.t)+'%';bar.appendChild(fill);card.appendChild(bar);
@@ -10407,7 +10440,7 @@ function v83RenderUpNext(){
   if(!rows.length){v83El('p','v83-upempty','Follow a show (open it, then tick “Follow”) and its next episode shows up here.',host);return;}
   var strip=v83El('div','v83-strip',null,host);strip.setAttribute('role','list');
   rows.slice(0,12).forEach(function(r){
-    var c=v83El('div','v83-upcard',null,strip);c.setAttribute('role','listitem');
+    var c=v83El('div','v83-upcard',null,strip);c.setAttribute('role','listitem');c.setAttribute('data-item-id',r.item.id);
     v83El('strong',null,r.item.title,c);v83El('span','v83-upep',r.label+(r.name?' · '+r.name:''),c);
     v83El('span','v83-upwhen',r.ready?'Ready to watch':'Airs '+v21Fmt(r.up.at,true),c);
     var bar=v83El('div','v83-upbar',null,c);bar.setAttribute('role','progressbar');bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax',String(r.t));bar.setAttribute('aria-valuenow',String(r.w));bar.setAttribute('aria-label','Progress in '+r.item.title);var f=v83El('span',null,null,bar);f.style.width=Math.round(100*r.w/Math.max(1,r.t))+'%';
@@ -13187,7 +13220,7 @@ function v109SaveSt(s){var all=v109Ls(V109K.auto,{});all[getActiveProfile().uid]
 function v109Err(kind,msg){var e=new Error(msg);e.kind=kind;return e;}
 async function v109Raw(path,o){
   o=o||{};var cid=v109Cid();if(!/^[A-Za-z0-9_-]{16,128}$/.test(cid))throw v109Err('config','Simkl Client ID is missing');
-  var u=new URL('https://api.simkl.com'+path);if(o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','121');}
+  var u=new URL('https://api.simkl.com'+path);if(o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','122');}
   Object.keys(o.params||{}).forEach(function(k){u.searchParams.set(k,o.params[k]);});
   var headers={};if(o.token)headers.Authorization='Bearer '+o.token;var body=o.form?new URLSearchParams(o.form):undefined;
   var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort();},45000),res,data=null;
@@ -13219,7 +13252,7 @@ async function v109Type(ty){
 function v111Ep(s,n){return s?('S'+String(s).padStart(2,'0')+'E'+String(n).padStart(2,'0')):('E'+String(n).padStart(2,'0'));}
 function v109Item(ty,it){
   var e=it.movie||it.show;if(!e||typeof e.title!=='string')return null;var sid=(e.ids&&e.ids.simkl)||(e.title+'|'+(e.year||''));var key=ty+':'+sid;
-  var s=it.status==='notinteresting'?'dropped':it.status;if(['watching','hold','completed'].indexOf(s)<0)return {key:key,drop:true};
+  var s=it.status==='notinteresting'?'dropped':it.status;if(['watching','hold','completed','dropped'].indexOf(s)<0)return {key:key,drop:true};
   var lw=typeof it.last_watched_at==='string'?Date.parse(it.last_watched_at):0;if(!(lw>Date.UTC(1971,0,1)))lw=0;var movie=ty==='movies';
   var ew=[],cut=Date.now()-14*864e5;if(Array.isArray(it.seasons))it.seasons.forEach(function(se){(se&&se.episodes||[]).forEach(function(ep){var at=typeof ep.watched_at==='string'?Date.parse(ep.watched_at):0;if(at>cut)ew.push([(se.number|0),(ep.number|0),at]);});});
   ew.sort(function(a,b){return b[2]-a[2];});
@@ -13229,7 +13262,7 @@ function v109Item(ty,it){
   return {key:key,v:v};
 }
 function v109Prune(items){
-  var cut=Date.now()-90*864e5,keys=Object.keys(items);keys.forEach(function(k){var v=items[k];if(v.s==='completed'&&v.lw<cut)delete items[k];});
+  var cut=Date.now()-90*864e5,keys=Object.keys(items);keys.forEach(function(k){var v=items[k];if((v.s==='completed'||v.s==='dropped')&&v.lw<cut)delete items[k];});
   keys=Object.keys(items);if(keys.length>500){keys.sort(function(a,b){return (items[b].lw||0)-(items[a].lw||0);}).slice(500).forEach(function(k){delete items[k];});}
 }
 async function v111Playback(){
@@ -13253,7 +13286,7 @@ async function v109Sync(why){
       var data={movies:[],shows:[],anime:[]};
       if(full){for(var i=0;i<3;i++){var ty=['shows','anime','movies'][i];data[ty]=await v109Type(ty);}}
       else{var r;try{r=await v109Api('/sync/all-items',{date_from:snap.all,extended:'full',episode_watched_at:'yes'});}catch(e0){if(e0.kind!=='http')throw e0;r=await v109Api('/sync/all-items',{date_from:snap.all});}['movies','shows','anime'].forEach(function(t){data[t]=Array.isArray(r&&r[t])?r[t]:[];});}
-      var items=full?{}:(st.items||{});
+      var items=full?v122KeepTrakt(st.items):(st.items||{});
       ['shows','anime','movies'].forEach(function(t){data[t].forEach(function(it){var c=v109Item(t,it);if(!c)return;if(c.drop)delete items[c.key];else items[c.key]=c.v;});});
       v109Prune(items);st.items=items;st.at=now;st.checked=now;st.err=null;st.everOk=true;st.count=Object.keys(items).length;
     }
@@ -13367,7 +13400,7 @@ function v110Raw(v){return {title:v.title,type:v.ty,year:v.year||2024,genres:['D
 function v110Apply(manual){
   var st=v109St();if(!st.items||(!manual&&!v110Auto()))return;
   var applied=st.applied||{},now=Date.now(),cut7=now-7*864e5,cut3=now-3*864e5,cut90=now-90*864e5,uid=getActiveProfile().uid,todo=[];
-  Object.keys(st.items).forEach(function(k){var v=st.items[k],sig=v.s+'|'+v.ep+'|'+v.lw;if(applied[k]&&applied[k].sig===sig)return;if(v.s==='watching'||(v.s==='completed'&&v.lw>=cut90))todo.push([k,v,sig]);});
+  Object.keys(st.items).forEach(function(k){var v=st.items[k],sig=v.s+'|'+v.ep+'|'+v.lw;if(applied[k]&&applied[k].sig===sig)return;if(v.s==='watching'||((v.s==='completed'||v.s==='hold'||v.s==='dropped')&&v.lw>=cut90))todo.push([k,v,sig]);});
   if(!todo.length){st.pending=0;v109SaveSt(st);return;}
   if(!st.everApplied&&!manual&&todo.length>40){st.pending=todo.length;v109SaveSt(st);return;}
   var run=[],made=0,changed=0;
@@ -13386,7 +13419,7 @@ function v110Apply(manual){
         if(!prev.watched){v21.suppress=true;window.__v85Quiet=true;try{setUserItemState(mt.id,{watched:true,track:null,want:false});}finally{v21.suppress=false;window.__v85Quiet=false;}rec.steps.push('marked watched');}
         if(v.lw&&!near.length&&(!prev.watched||v.lw>=cut7)){var ent=v21AddEntry({t:mt.id,kind:'watch',at:v.lw});if(ent){rec.entry=ent.id;rec.steps.push('dated '+v108Key(v.lw));}}
         if(v.lw>=cut7&&!(applied[k]&&applied[k].done)){var evs=v85FeedGet().events;v85Emit('watched',mt.id);var ev=evs.filter(function(e){return e.uid===uid&&e.t===mt.id&&e.k==='watched';}).sort(function(a,b){return b.at-a.at;})[0];if(ev){ev.at=v.lw;v85FeedSave();v85CloudPutEvent(ev);}rec.done=true;}
-      }
+      }else if((v.s==='hold'||v.s==='dropped')&&!prev.watched&&prev.track==='watching'){window.__v85Quiet=true;try{setUserItemState(mt.id,{track:v.s,want:false});}finally{window.__v85Quiet=false;}rec.steps.push(v.s==='hold'?'set On hold':'set Dropped');}
       if(rec.steps.length)changed++;
     }catch(e){rec.err=String(e&&e.message||e);window.__v85Quiet=false;v21.suppress=false;}
     applied[k]={sig:sig,id:rec.id||'',ep:v.ep||'',done:!!(rec.done||(applied[k]&&applied[k].done))};run.push(rec);
@@ -13757,6 +13790,7 @@ async function v114TrSync(force){
       for(var i=0;i<3;i++){var kind=['premieres','finales','new'][i],r=await v114TrApi('/calendars/my/shows/'+kind+'/'+start+'/30');
         if(r.ok&&Array.isArray(r.data))r.data.forEach(function(x){if(!x||!x.show||!x.episode)return;var at=Date.parse(x.first_aired||'')||0;if(!at)return;cal.push({k:kind==='finales'?'finale':(kind==='new'?'new':'premiere'),title:String(x.show.title||'').slice(0,160),s:x.episode.season|0,n:x.episode.number|0,at:at});});}
       cal.sort(function(a,b){return a.at-b.at;});var seen={};d.cal=cal.filter(function(c){var k=c.title+c.s+c.n+c.k;if(seen[k])return false;seen[k]=1;return true;}).slice(0,60);d.calAt=now;}
+    try{await v122TrLibrary(act.data,d,force);}catch(e3){d.wErr=String(e3&&e3.message||e3).slice(0,120);}
     d.act=all;d.at=now;d.err=null;V114.trErr='';
   }catch(e){d.err={kind:e.kind||'net',msg:String(e.message||e).slice(0,160)};V114.trErr=d.err.msg;}
   finally{V114.trBusy=false;v114TrSaveData(d);v113Refresh();}
@@ -13828,7 +13862,7 @@ function v114Setup(body){
   var cn=v83Btn(tok?'Reconnect':'Connect Trakt','btn-sleek px-3 py-2 rounded-xl text-xs font-bold',async function(){v109LsSet(V114K.tc,{id:ci.value.trim(),secret:cs.value.trim()});cn.disabled=true;try{await v114TrStart();}catch(e){V114.devMsg=e.message;}v113Refresh();},r2);cn.id='v114-tr-connect';
   if(tok){v83Btn('Sync now','btn-sleek px-3 py-2 rounded-xl text-xs',function(){v114TrSync(true);},r2).id='v114-tr-sync';v83Btn('Disconnect','btn-sleek px-3 py-2 rounded-xl text-xs',function(){v114TrSaveTok(null);v114TrSaveData({});showToast('Trakt disconnected on this device.');v113Refresh();},r2).id='v114-tr-off';}
   var tm=document.createElement('p');tm.className='v83-sm';tm.setAttribute('role','status');tm.id='v114-tr-msg';
-  tm.textContent=V114.dev?('Go to '+V114.dev.url+' and enter the code '+V114.dev.user+'. Waiting for approval…'):(V114.devMsg||(tok?(d.at?'Last synced '+v85Ago(d.at)+(d.pb?' · '+d.pb.length+' paused':'')+(d.cal?' · '+d.cal.length+' premieres/finales':'')+'.':'Connected.')+(d.err?' Problem: '+d.err.msg:''):'Not connected.'));tr.appendChild(tm);
+  tm.textContent=V114.dev?('Go to '+V114.dev.url+' and enter the code '+V114.dev.user+'. Waiting for approval…'):(V114.devMsg||(tok?(d.at?'Last synced '+v85Ago(d.at)+(d.pb?' · '+d.pb.length+' paused':'')+(d.cal?' · '+d.cal.length+' premieres/finales':'')+(d.wn!=null?' · '+d.wn+' recent titles read from your history':'')+(d.wErr?' · history problem: '+d.wErr:'')+'.':'Connected.')+(d.err?' Problem: '+d.err.msg:''):'Not connected.'));tr.appendChild(tm);
   var hs=v114Sec(body,'🌐 Hosted-only features'),hp=document.createElement('p');hp.className='v83-sm';hp.id='v114-hosted';hp.textContent='Checking…';hs.appendChild(hp);
   v114Hosted().then(function(o){hp.textContent='Page: '+o.proto+'// · secure '+(o.secure?'yes':'no')+' · installed as app '+(o.standalone?'yes':'no')+' · icon badge '+(o.badge?'supported':'not supported')+' · service worker '+(o.sw?'running':'none')+' · background sync '+(o.psync?(o.tag?'registered':'supported, not registered yet'):'not available')+'. '+(o.proto==='https:'?'':'Install, share-into-app and background sync need the app hosted on https.');});
 }
@@ -13988,10 +14022,77 @@ function v114Setup(body){
   var cn=v83Btn(tok?'Sign in again':'Sign in with Trakt','btn-sleek px-3 py-2 rounded-xl text-xs font-bold',async function(){v109LsSet(V114K.tc,{id:ci.value.trim()});cn.disabled=true;try{await v114TrStart();}catch(e){V114.devMsg=e.message;cn.disabled=false;v113Refresh();}},r2);cn.id='v114-tr-connect';
   if(tok){v83Btn('Sync now','btn-sleek px-3 py-2 rounded-xl text-xs',function(){v114TrSync(true);},r2).id='v114-tr-sync';v83Btn('Disconnect','btn-sleek px-3 py-2 rounded-xl text-xs',function(){v114TrSaveTok(null);v114TrSaveData({});V114.devMsg='';showToast('Trakt disconnected on this device.');v113Refresh();},r2).id='v114-tr-off';}
   var tm=document.createElement('p');tm.className='v83-sm';tm.setAttribute('role','status');tm.id='v114-tr-msg';
-  tm.textContent=V114.devMsg||(tok?(d.at?'Last synced '+v85Ago(d.at)+(d.pb?' · '+d.pb.length+' paused':'')+(d.cal?' · '+d.cal.length+' premieres/finales':'')+'.':'Connected.')+(d.err?' Problem: '+d.err.msg:''):'Not connected.');tr.appendChild(tm);
+  tm.textContent=V114.devMsg||(tok?(d.at?'Last synced '+v85Ago(d.at)+(d.pb?' · '+d.pb.length+' paused':'')+(d.cal?' · '+d.cal.length+' premieres/finales':'')+(d.wn!=null?' · '+d.wn+' recent titles read from your history':'')+(d.wErr?' · history problem: '+d.wErr:'')+'.':'Connected.')+(d.err?' Problem: '+d.err.msg:''):'Not connected.');tr.appendChild(tm);
   try{v120Ui(tr,ci);}catch(e){}
   var hs=v114Sec(body,'🌐 Hosted-only features'),hp=document.createElement('p');hp.className='v83-sm';hp.id='v114-hosted';hp.textContent='Checking…';hs.appendChild(hp);
   v114Hosted().then(function(o){hp.textContent='Page: '+o.proto+'// · secure '+(o.secure?'yes':'no')+' · installed as app '+(o.standalone?'yes':'no')+' · icon badge '+(o.badge?'supported':'not supported')+' · service worker '+(o.sw?'running':'none')+' · background sync '+(o.psync?(o.tag?'registered':'supported, not registered yet'):'not available')+'. '+(o.proto==='https:'?'On Android the icon shows a dot only when there is a notification, not a count.':'Install, share-into-app and background sync need the app hosted on https. On Android the icon shows a dot only when there is a notification, not a count.');});
+}
+
+/* ===== v122: readable text on light surfaces, artwork on feeds, Trakt history into the library, Simkl on-hold and dropped ===== */
+function v122KeepTrakt(old){var o={};Object.keys(old||{}).forEach(function(k){if(k.indexOf('trakt:')===0)o[k]=old[k];});return o;}
+function v122Sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+var v122RP=rememberPoster;rememberPoster=function(id,item,url){v122RP.apply(this,arguments);try{v122Fill(id,url);}catch(e){}};
+function v122Fill(id,url){
+  if(!url)return;var sel='img[data-v122-img="'+String(id).replace(/["\\]/g,'')+'"]';
+  document.querySelectorAll(sel).forEach(function(img){img.src=url;img.classList.remove('hidden');var p=img.parentElement;if(p)[].forEach.call(p.children,function(c){if(c!==img)c.style.display='none';});});
+}
+function v122Attach(el,item){
+  if(!el||!item||el.getAttribute('data-v122')==='1')return;el.setAttribute('data-v122','1');
+  var img=el.querySelector('img'),have=!!(img&&img.getAttribute('src'));
+  if(!img){img=document.createElement('img');img.alt='';img.decoding='async';img.className='w-full h-full object-cover hidden';el.insertBefore(img,el.firstChild);}
+  img.setAttribute('data-v122-img',item.id);
+  var u='';try{u=v21Poster(item);}catch(e){}
+  if(u&&!have){img.src=u;img.classList.remove('hidden');have=true;}
+  if(have)[].forEach.call(el.children,function(c){if(c!==img)c.style.display='none';});
+  img.addEventListener('error',function(){img.classList.add('hidden');[].forEach.call(el.children,function(c){if(c!==img)c.style.display='';});});
+  el.setAttribute('data-poster-id',item.id);try{posterObserver.observe(el);}catch(e){}
+}
+function v122Thumb(item,small){
+  var t=document.createElement('div'),g='';try{g=getGenreGradient(item.genres||[]);}catch(e){}
+  t.className='v122-thumb'+(small?' v122-sm':'')+' bg-gradient-to-br '+g;var ic=document.createElement('div');ic.className='v122-ic';try{ic.textContent=getTypeLabel(item.type).icon;}catch(e){ic.textContent='🎬';}t.appendChild(ic);v122Attach(t,item);return t;
+}
+function v122Wrap(card,item){
+  if(!card||!item||card.classList.contains('v122-art'))return;var body=document.createElement('div');body.className='v122-body';
+  while(card.firstChild)body.appendChild(card.firstChild);card.appendChild(v122Thumb(item));card.appendChild(body);card.classList.add('v122-art');
+}
+function v122Line(p){
+  p.setAttribute('data-v122','1');var parts=(p.textContent||'').split(' · '),t=(parts[0]||'').trim();
+  if(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/.test(t)&&parts[1])t=parts[1].replace(/\s+S\d+E\d+.*$/,'').trim();
+  if(t.length<2||t.length>120)return;var it=null;try{it=v109Match(t,0,'');}catch(e){}if(!it)return;
+  var w=document.createElement('span');w.className='v122-txt';while(p.firstChild)w.appendChild(p.firstChild);p.classList.add('v122-line');p.appendChild(v122Thumb(it,true));p.appendChild(w);
+}
+function v122Cards(){
+  document.querySelectorAll('#v83-upnext .v83-upcard[data-item-id],#v33-continue-list .v33-cont[data-item-id]').forEach(function(c){v122Wrap(c,CATALOG_BY_ID[c.getAttribute('data-item-id')]);});
+  document.querySelectorAll('#watching-grid .editorial-card').forEach(function(c){var it=CATALOG_BY_ID[c.dataset.title],art=c.querySelector('div.w-16.h-24');if(it&&art)v122Attach(art,it);});
+  document.querySelectorAll('#airing-list>div[data-title]:not([data-v122])').forEach(function(r){r.setAttribute('data-v122','1');var it=CATALOG_BY_ID[r.dataset.title];if(it)r.insertBefore(v122Thumb(it,true),r.firstChild);});
+  document.querySelectorAll('p.v108-line:not([data-v122])').forEach(v122Line);
+}
+var v122T=0;function v122Soon(){if(v122T)return;v122T=setTimeout(function(){v122T=0;try{v122Cards();}catch(e){}},120);}
+setTimeout(function(){try{new MutationObserver(v122Soon).observe(document.body,{childList:true,subtree:true});}catch(e){}v122Soon();},1500);
+async function v122TrLibrary(a,d,force){
+  var mw=String((a.movies||{}).watched_at||''),ew=String((a.episodes||{}).watched_at||''),sig=mw+'|'+ew;
+  if(!force&&d.wsig===sig&&d.wok)return;
+  var now=Date.now(),cut90=now-90*864e5,cut45=now-45*864e5,cut14=now-14*864e5,items={},ok=function(r,what){if(r.ok)return;throw v109Err(r.status===401||r.status===403?'auth':'http','Trakt '+what+' error '+r.status);};
+  var rm=await v114TrApi('/sync/watched/movies');ok(rm,'watched movies');
+  (Array.isArray(rm.data)?rm.data:[]).forEach(function(x){var m=x&&x.movie;if(!m||typeof m.title!=='string')return;var lw=Date.parse(x.last_watched_at||'')||0;if(!(lw>cut90))return;
+    items['trakt:m:'+((m.ids&&m.ids.trakt)||m.title)]={ty:'movie',title:m.title.slice(0,160),year:Number(m.year)||0,s:'completed',lw:lw,ep:'',nx:'',cu:false,r:0};});
+  var rs=await v114TrApi('/sync/watched/shows?extended=noseasons');ok(rs,'watched shows');
+  var shows=(Array.isArray(rs.data)?rs.data:[]).filter(function(x){return x&&x.show&&typeof x.show.title==='string'&&(Date.parse(x.last_watched_at||'')||0)>cut45;}).sort(function(p,q){return (Date.parse(q.last_watched_at)||0)-(Date.parse(p.last_watched_at)||0);}).slice(0,12);
+  for(var i=0;i<shows.length;i++){
+    var x=shows[i],sh=x.show,id=sh.ids&&sh.ids.trakt,lw=Date.parse(x.last_watched_at)||0,v={ty:'tv',title:sh.title.slice(0,160),year:Number(sh.year)||0,s:'watching',lw:lw,ep:'',nx:'',cu:false,r:0};
+    if(id){await v122Sleep(300);var pr=await v114TrApi('/shows/'+id+'/progress/watched');
+      if(pr.status===429)throw v109Err('rate','Trakt rate limit reached');
+      if(pr.ok&&pr.data){var p=pr.data,wl={},ews=[],tot=0,latest=null;
+        (p.seasons||[]).forEach(function(se){var sn=(se&&se.number)|0;if(sn<1)return;(se.episodes||[]).forEach(function(ep){if(!ep||!ep.completed)return;var n=ep.number|0;if(n>0&&tot<2000){(wl[sn]=wl[sn]||[]).push(n);tot++;}var at=Date.parse(ep.last_watched_at||'')||0;if(at>cut14)ews.push([sn,n,at]);if(at&&(!latest||at>latest.at))latest={s:sn,n:n,at:at};});});
+        if(tot)v.wl=wl;ews.sort(function(a1,b1){return b1[2]-a1[2];});if(ews.length)v.ew=ews.slice(0,40);if(latest)v.ep=v111Ep(latest.s,latest.n);
+        var ne=p.next_episode;v.nx=ne&&ne.number?v111Ep(ne.season|0,ne.number|0):'';v.cu=!ne;}}
+    items['trakt:s:'+(id||sh.title)]=v;
+  }
+  for(var w=0;w<60&&V109.busy;w++)await v122Sleep(1000);
+  var st=v109St(),keep=st.items||{};Object.keys(keep).forEach(function(k){if(k.indexOf('trakt:')===0)delete keep[k];});
+  Object.keys(items).forEach(function(k){keep[k]=items[k];});v109Prune(keep);st.items=keep;v109SaveSt(st);
+  d.wsig=sig;d.wok=now;d.wn=Object.keys(items).length;d.wErr='';
+  try{v110Apply(false);}catch(e){}try{v109Publish(true);}catch(e){}
 }
 if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', bootCineVaultApp);
@@ -14216,7 +14317,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
 <script id="v81-help-js">
 (function(){
   if(window.CineVaultHelp)return;
-  var VERSION='v121',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
+  var VERSION='v122',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
   function $(s,r){return (r||document).querySelector(s);}
   function norm(s){return String(s).toLowerCase().replace(/[^\p{L}\p{N}\s+']/gu,' ');}
   var SYN={backup:['export','restore','download'],sync:['cloud','publish'],user:['profile'],stars:['rating'],star:['rating'],movie:['film'],tv:['show'],password:['token'],phone:['mobile']};
