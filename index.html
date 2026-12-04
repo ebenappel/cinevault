@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-<!-- CineVault v120 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
+<!-- CineVault v121 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
   <meta charset="UTF-8" />
 <script id="cv-compat">
 (function () {
@@ -66,7 +66,7 @@
   <meta name="description" content="CineVault Studio: watchlists, family recommendations, rewatches, Australian discovery and portable profiles." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <title>Appel Family CineVault — Studio 10.5 (v120)</title>
+  <title>Appel Family CineVault — Studio 10.5 (v121)</title>
   <link rel="preconnect" href="https://api.tvmaze.com" crossorigin /><link rel="dns-prefetch" href="https://itunes.apple.com" /><script>
 (function () {
   'use strict';
@@ -2660,7 +2660,7 @@ html[data-cvtheme=light] .v113-open{background:#f1ebdc;color:#1f1d18;border-colo
     </section>
 
   </main>
-<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v120). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
+<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v121). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
 
   <!-- ===================== DETAIL / PREVIEW MODAL ===================== -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden">
@@ -8250,7 +8250,7 @@ function e23date(ms){return new Date(ms).toLocaleString('en-AU',{timeZone:'Austr
 function e23open(){const m=document.getElementById('e23-modal');m.classList.remove('hidden');e23render();m.querySelector('button')?.focus();if(P27.url&&!P27.paused)f26refresh(false);}
 function bindE23(){
  const btn=e23button((document.getElementById('hdr-row2')||document.querySelector('header')),'Leaving soon',e23open);btn.id='btn-leaving-soon';
- const m=e23node('div',null,document.body);m.id='e23-modal';m.className='hidden fixed inset-0';m.style.cssText='z-index:85;background:#000c;overflow:auto;padding:3vh 3vw';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','e23-heading');const p=e23node('div',null,m);p.className='cinema-surface rounded-2xl p-4 space-y-3';p.style.cssText='max-width:900px;margin:auto';e23node('h2','Leaving soon · Australia · v120',p).id='e23-heading';e23button(p,'Close',()=>{m.classList.add('hidden');btn.focus();});e23node('div',null,p).id='e23-body';
+ const m=e23node('div',null,document.body);m.id='e23-modal';m.className='hidden fixed inset-0';m.style.cssText='z-index:85;background:#000c;overflow:auto;padding:3vh 3vw';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','e23-heading');const p=e23node('div',null,m);p.className='cinema-surface rounded-2xl p-4 space-y-3';p.style.cssText='max-width:900px;margin:auto';e23node('h2','Leaving soon · Australia · v121',p).id='e23-heading';e23button(p,'Close',()=>{m.classList.add('hidden');btn.focus();});e23node('div',null,p).id='e23-body';
  m.addEventListener('keydown',e=>{if(e.key==='Escape'){m.classList.add('hidden');btn.focus();}if(e.key==='Tab'){const focus=[...m.querySelectorAll('button,input,select,a[href]')].filter(n=>!n.disabled&&n.getClientRects().length);const first=focus[0],last=focus[focus.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
  f26boot();
 }
@@ -13187,7 +13187,7 @@ function v109SaveSt(s){var all=v109Ls(V109K.auto,{});all[getActiveProfile().uid]
 function v109Err(kind,msg){var e=new Error(msg);e.kind=kind;return e;}
 async function v109Raw(path,o){
   o=o||{};var cid=v109Cid();if(!/^[A-Za-z0-9_-]{16,128}$/.test(cid))throw v109Err('config','Simkl Client ID is missing');
-  var u=new URL('https://api.simkl.com'+path);if(o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','120');}
+  var u=new URL('https://api.simkl.com'+path);if(o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','121');}
   Object.keys(o.params||{}).forEach(function(k){u.searchParams.set(k,o.params[k]);});
   var headers={};if(o.token)headers.Authorization='Bearer '+o.token;var body=o.form?new URLSearchParams(o.form):undefined;
   var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort();},45000),res,data=null;
@@ -13835,7 +13835,7 @@ function v114Setup(body){
 function v114Boot(){setTimeout(function(){v114TrSync(false);v114Badge();},9000);setInterval(function(){if(!document.hidden){v114TrSync(false);v114Badge();}},30*60000);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(v114Boot,600);});else setTimeout(v114Boot,600);
 
-/* ===== v120: Move settings, default Simkl client ID, Trakt sign-in with PKCE, Trakt connection test, hosted service worker ===== */
+/* ===== v121: Move settings, default Simkl client ID, Trakt sign-in with PKCE and endpoint fallback, Trakt connection test, hosted service worker ===== */
 var V118_SIMKL_ID='0c17bca0ac6268fd184f7e1b355de113b9c978d3e5bdb198ce875abefeebf173';
 var V119_TRAKT_ID='';
 var V119K={pk:'afcv_trakt_pkce_v119'};
@@ -13898,12 +13898,20 @@ setTimeout(v117Sw,3000);
 function v119Rand(n){var cs='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~',a=crypto.getRandomValues(new Uint8Array(n)),s='';for(var i=0;i<n;i++)s+=cs[a[i]%cs.length];return s;}
 async function v119Challenge(v){var d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return v117B64(new Uint8Array(d)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function v119Redirect(){return location.origin+location.pathname.replace(/index\.html$/,'');}
+/* sign-in token requests: plain JSON headers only, try Trakt's sign-in address first, then the data address */
+async function v121Post(path,body){
+  var urls=['https://auth.trakt.tv'+path,'https://api.trakt.tv'+path];if(V114.oauthApi)urls.reverse();var last=null;
+  for(var i=0;i<urls.length;i++){try{var res=await fetch(urls[i],{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store',credentials:'omit'}),data=null;try{data=await res.json();}catch(e){}V114.oauthApi=urls[i].indexOf('https://api.')===0;return {status:res.status,ok:res.ok,data:data};}catch(e){last=e;}}
+  throw last||new Error('network');
+}
 async function v114Tr(path,o){
   o=o||{};var cfg=v114TrCfg();if(!/^[A-Za-z0-9]{20,100}$/.test(cfg.id||''))throw v109Err('config','Trakt Client ID is missing');
-  var base=/^\/oauth\//.test(path)?'https://auth.trakt.tv':'https://api.trakt.tv';
-  var headers={'Content-Type':'application/json','trakt-api-version':'2','trakt-api-key':cfg.id};if(o.token)headers.Authorization='Bearer '+o.token;var res,data=null;
-  try{res=await fetch(base+path,{method:o.method||'GET',headers:headers,body:o.body?JSON.stringify(o.body):undefined,cache:'no-store',credentials:'omit'});try{data=await res.json();}catch(e){}}
-  catch(e){throw v109Err('net','Could not reach Trakt ('+base.replace('https://','')+'). Use “Test Trakt connection” in Setup status → Trakt to see why. This page’s address is '+location.origin+'; it must be listed under Allowed origins in your Trakt app.');}
+  var isAuth=/^\/oauth\//.test(path),res,data=null;
+  try{
+    if(isAuth)return await v121Post(path,o.body||{});
+    var headers={'Content-Type':'application/json','trakt-api-version':'2','trakt-api-key':cfg.id};if(o.token)headers.Authorization='Bearer '+o.token;
+    res=await fetch('https://api.trakt.tv'+path,{method:o.method||'GET',headers:headers,body:o.body?JSON.stringify(o.body):undefined,cache:'no-store',credentials:'omit'});try{data=await res.json();}catch(e){}
+  }catch(e){throw v109Err('net','Could not reach Trakt ('+(isAuth?'sign-in':'data')+' address). Use “Test Trakt connection” in Setup status → Trakt to see why. This page’s address is '+location.origin+'.');}
   return {status:res.status,ok:res.ok,data:data};
 }
 function v119TokFrom(d){return {access:d.access_token,refresh:d.refresh_token,exp:((d.created_at||Math.floor(Date.now()/1000))+(d.expires_in||604800))*1000};}
@@ -13937,18 +13945,22 @@ setTimeout(v119Return,400);
 /* ---- Trakt connection test ---- */
 async function v120Try(url,opt){var t0=Date.now();try{var r=await fetch(url,opt);var b='';try{b=(await r.text()).slice(0,60);}catch(e){}return {ok:true,status:r.status,type:r.type,ms:Date.now()-t0,body:b};}catch(e){return {ok:false,err:String(e&&e.message||e),ms:Date.now()-t0};}}
 async function v120Test(idIn){
-  var cfg=v114TrCfg(),id=(idIn||cfg.id||'').trim(),L=[];
+  var cfg=v114TrCfg(),id=(idIn||cfg.id||'').trim(),L=[],fake=JSON.stringify({grant_type:'authorization_code',code:'connection-test',code_verifier:'x'.repeat(50),client_id:id,redirect_uri:v119Redirect()});
   L.push('This page’s address (what Trakt must list under Allowed origins): '+location.origin);
   L.push('Client ID: '+(/^[A-Za-z0-9]{20,100}$/.test(id)?'looks valid ('+id.length+' characters)':'missing or not valid. Paste it above and tap Save.'));
-  var hosts=[['Trakt data address (api.trakt.tv)','https://api.trakt.tv/movies/trending?limit=1',{method:'GET',headers:{'trakt-api-key':id,'trakt-api-version':'2','Content-Type':'application/json'},credentials:'omit',cache:'no-store'}],
-             ['Trakt sign-in address (auth.trakt.tv)','https://auth.trakt.tv/oauth/token',{method:'POST',headers:{'Content-Type':'application/json','trakt-api-version':'2','trakt-api-key':id},body:JSON.stringify({grant_type:'authorization_code',code:'connection-test',code_verifier:'x'.repeat(50),client_id:id,redirect_uri:v119Redirect()}),credentials:'omit',cache:'no-store'}]];
-  for(var i=0;i<hosts.length;i++){
-    var h=hosts[i],full=await v120Try(h[1],h[2]);
-    if(full.ok){L.push('✅ '+h[0]+': Trakt answered with status '+full.status+'. '+(i===0&&(full.status===401||full.status===403)?'Trakt reached, but it did not accept the Client ID.':(i===1?'Trakt rejected the fake test code, which is expected. The connection itself works.':'The connection works.')));continue;}
-    var plain=await v120Try(h[1].split('?')[0],{mode:'no-cors',cache:'no-store',credentials:'omit'});
-    if(plain.ok)L.push('❌ '+h[0]+': Trakt can be reached, but it did not give this page permission. Open your Trakt app and make sure Allowed origins holds exactly '+location.origin+' (no path, no trailing slash, https), then save and wait a minute.');
-    else L.push('❌ '+h[0]+': this browser could not reach Trakt at all ('+plain.err+'). A blocker, Shields, VPN, DNS filter or no signal is stopping it. Try another network or browser.');
+  var tests=[['Data address (api.trakt.tv)','https://api.trakt.tv/movies/trending?limit=1',{method:'GET',headers:{'trakt-api-key':id,'trakt-api-version':'2','Content-Type':'application/json'},credentials:'omit',cache:'no-store'},0],
+    ['Sign-in address (auth.trakt.tv), plain request','https://auth.trakt.tv/oauth/token',{method:'POST',headers:{'Content-Type':'application/json'},body:fake,credentials:'omit',cache:'no-store'},1],
+    ['Sign-in address (auth.trakt.tv), with Trakt headers','https://auth.trakt.tv/oauth/token',{method:'POST',headers:{'Content-Type':'application/json','trakt-api-version':'2','trakt-api-key':id},body:fake,credentials:'omit',cache:'no-store'},1],
+    ['Sign-in on the data address (api.trakt.tv/oauth/token), plain request','https://api.trakt.tv/oauth/token',{method:'POST',headers:{'Content-Type':'application/json'},body:fake,credentials:'omit',cache:'no-store'},1]];
+  var signOk=0;
+  for(var i=0;i<tests.length;i++){
+    var t=tests[i],full=await v120Try(t[1],t[2]);
+    if(full.ok){if(t[3])signOk++;L.push('✅ '+t[0]+': Trakt answered with status '+full.status+'. '+(t[3]?'It rejected the fake test code, which is expected, so the connection works.':((full.status===401||full.status===403)?'Trakt reached, but it did not accept the Client ID.':'The connection works.')));continue;}
+    var plain=await v120Try(t[1].split('?')[0],{mode:'no-cors',cache:'no-store',credentials:'omit'});
+    if(plain.ok)L.push('❌ '+t[0]+': Trakt can be reached, but it did not give this page permission.');
+    else L.push('❌ '+t[0]+': this browser could not reach Trakt at all ('+plain.err+'). A blocker, Shields, VPN, DNS filter or no signal may be stopping it.');
   }
+  L.push(signOk?'Result: sign-in should work. The app tries the working address automatically.':'Result: no sign-in address accepted this page. Allowed origins on your Trakt app should read exactly '+location.origin+' (no path, no trailing slash, https). If it already does, Trakt is not allowing browser sign-in for this app, and sign-in cannot work from this page.');
   return L;
 }
 function v120Ui(tr,ci){
@@ -14204,7 +14216,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
 <script id="v81-help-js">
 (function(){
   if(window.CineVaultHelp)return;
-  var VERSION='v120',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
+  var VERSION='v121',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
   function $(s,r){return (r||document).querySelector(s);}
   function norm(s){return String(s).toLowerCase().replace(/[^\p{L}\p{N}\s+']/gu,' ');}
   var SYN={backup:['export','restore','download'],sync:['cloud','publish'],user:['profile'],stars:['rating'],star:['rating'],movie:['film'],tv:['show'],password:['token'],phone:['mobile']};
