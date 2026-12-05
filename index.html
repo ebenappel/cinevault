@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-<!-- CineVault v128 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
+<!-- CineVault v129 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
   <meta charset="UTF-8" />
 <script id="cv-compat">
 (function () {
@@ -66,7 +66,7 @@
   <meta name="description" content="CineVault Studio: watchlists, family recommendations, rewatches, Australian discovery and portable profiles." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <title>Appel Family CineVault — Studio 10.5 (v128)</title>
+  <title>Appel Family CineVault — Studio 10.5 (v129)</title>
   <link rel="preconnect" href="https://api.tvmaze.com" crossorigin /><link rel="dns-prefetch" href="https://itunes.apple.com" /><script>
 (function () {
   'use strict';
@@ -2717,7 +2717,7 @@ html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
     </section>
 
   </main>
-<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v128). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
+<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v129). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
 
   <!-- ===================== DETAIL / PREVIEW MODAL ===================== -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden">
@@ -8307,7 +8307,7 @@ function e23date(ms){return new Date(ms).toLocaleString('en-AU',{timeZone:'Austr
 function e23open(){const m=document.getElementById('e23-modal');m.classList.remove('hidden');e23render();m.querySelector('button')?.focus();if(P27.url&&!P27.paused)f26refresh(false);}
 function bindE23(){
  const btn=e23button((document.getElementById('hdr-row2')||document.querySelector('header')),'Leaving soon',e23open);btn.id='btn-leaving-soon';
- const m=e23node('div',null,document.body);m.id='e23-modal';m.className='hidden fixed inset-0';m.style.cssText='z-index:85;background:#000c;overflow:auto;padding:3vh 3vw';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','e23-heading');const p=e23node('div',null,m);p.className='cinema-surface rounded-2xl p-4 space-y-3';p.style.cssText='max-width:900px;margin:auto';e23node('h2','Leaving soon · Australia · v128',p).id='e23-heading';e23button(p,'Close',()=>{m.classList.add('hidden');btn.focus();});e23node('div',null,p).id='e23-body';
+ const m=e23node('div',null,document.body);m.id='e23-modal';m.className='hidden fixed inset-0';m.style.cssText='z-index:85;background:#000c;overflow:auto;padding:3vh 3vw';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','e23-heading');const p=e23node('div',null,m);p.className='cinema-surface rounded-2xl p-4 space-y-3';p.style.cssText='max-width:900px;margin:auto';e23node('h2','Leaving soon · Australia · v129',p).id='e23-heading';e23button(p,'Close',()=>{m.classList.add('hidden');btn.focus();});e23node('div',null,p).id='e23-body';
  m.addEventListener('keydown',e=>{if(e.key==='Escape'){m.classList.add('hidden');btn.focus();}if(e.key==='Tab'){const focus=[...m.querySelectorAll('button,input,select,a[href]')].filter(n=>!n.disabled&&n.getClientRects().length);const first=focus[0],last=focus[focus.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
  f26boot();
 }
@@ -13228,7 +13228,7 @@ function v109SaveSt(s){var all=v109Ls(V109K.auto,{});all[getActiveProfile().uid]
 function v109Err(kind,msg){var e=new Error(msg);e.kind=kind;return e;}
 async function v109Raw(path,o){
   o=o||{};var cid=v109Cid();if(!/^[A-Za-z0-9_-]{16,128}$/.test(cid))throw v109Err('config','Simkl Client ID is missing');
-  var u=new URL('https://api.simkl.com'+path);if(o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','128');}
+  var u=new URL('https://api.simkl.com'+path);if(o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','129');}
   Object.keys(o.params||{}).forEach(function(k){u.searchParams.set(k,o.params[k]);});
   var headers={};if(o.token)headers.Authorization='Bearer '+o.token;var body=o.form?new URLSearchParams(o.form):undefined;
   var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort();},45000),res,data=null;
@@ -14351,7 +14351,7 @@ function v125OpenImport(){
   var x=v83Btn('Close ✕','v83-cbtn',function(){S.close();},bar);x.id='v125-import-x';x.focus();
   v83El('p','v83-sm','Reads your watched movies and shows, watchlist and ratings from Trakt and shows what would change. Nothing is saved until you apply it, and you can undo it. Titles that are not in your library can be added too.',box);
   var st=v83El('p','v83-sm',null,box);st.setAttribute('role','status');var out=v83El('div',null,null,box),plan=null,checks={},progCb=null,stopped=false;
-  var row=v83El('div','v108-row',null,box);
+  var row=v83El('div','v108-row',null,box);box.appendChild(out);
   var read=v83Btn('Read my Trakt','btn-sleek-primary px-3 py-2 rounded-xl text-xs font-bold',async function(){
     if(!v114TrTok()){st.textContent='Sign in to Trakt first (Plan → Setup status → Trakt).';return;}
     read.disabled=true;out.replaceChildren();apply.style.display='none';checks={};
@@ -14372,7 +14372,7 @@ function v125OpenImport(){
         var d=v83El('details','v83-sm',null,out);v83El('summary',null,'Show the titles',d);v83El('p',null,list.slice(0,40).map(function(c){return c.o.title+(c.o.year?' ('+c.o.year+')':'');}).join(', ')+(list.length>40?' and '+(list.length-40)+' more':''),d);});
       if(plan.ratedOnly)v83El('p','v83-sm','Rated on Trakt but never marked watched or listed, so left out: '+plan.ratedOnly,out);
       if(!any)v83El('p','v83-sm','Every title on your Trakt account is already in your library.',out);
-      var n=plan.watched.length+plan.want.length+plan.rate.length+any;st.textContent=n?'Ready. Review the counts, then apply.':'Nothing to change.';apply.style.display=n?'':'none';
+      var n=plan.watched.length+plan.want.length+plan.rate.length+any+(progCb?nPart:0);st.textContent=n?'Ready. Review the counts, then apply.':'Nothing to change.';apply.style.display=n?'':'none';
     }catch(e){st.textContent=String(e.message||e);}
     read.disabled=false;},row);read.id='v125-read';
   var apply=v83Btn('Apply these changes','btn-sleek-primary px-3 py-2 rounded-xl text-xs font-bold',function(){
@@ -14754,7 +14754,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
 <script id="v81-help-js">
 (function(){
   if(window.CineVaultHelp)return;
-  var VERSION='v128',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
+  var VERSION='v129',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
   function $(s,r){return (r||document).querySelector(s);}
   function norm(s){return String(s).toLowerCase().replace(/[^\p{L}\p{N}\s+']/gu,' ');}
   var SYN={backup:['export','restore','download'],sync:['cloud','publish'],user:['profile'],stars:['rating'],star:['rating'],movie:['film'],tv:['show'],password:['token'],phone:['mobile']};
