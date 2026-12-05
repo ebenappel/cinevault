@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-<!-- CineVault v126 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
+<!-- CineVault v127 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
   <meta charset="UTF-8" />
 <script id="cv-compat">
 (function () {
@@ -66,7 +66,7 @@
   <meta name="description" content="CineVault Studio: watchlists, family recommendations, rewatches, Australian discovery and portable profiles." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <title>Appel Family CineVault — Studio 10.5 (v126)</title>
+  <title>Appel Family CineVault — Studio 10.5 (v127)</title>
   <link rel="preconnect" href="https://api.tvmaze.com" crossorigin /><link rel="dns-prefetch" href="https://itunes.apple.com" /><script>
 (function () {
   'use strict';
@@ -1939,6 +1939,16 @@ input.v125-ph::placeholder,textarea.v125-ph::placeholder{font-size:var(--v125-ph
 .v125-hint{display:block;font-size:12px;line-height:1.4;color:#b9b8ae;margin:2px 0 8px}
 html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
 </style>
+<style id="v127-css">
+
+@media (max-width:700px){
+ .cv-card-head{flex-direction:column;gap:8px;position:relative}
+ #catalog-grid .cv-card-head .cv-title-block,#local-recs-grid .cv-card-head .cv-title-block,.cv-card-head .cv-title-block{position:static!important}
+ .cv-card-head .cv-title-block h3.cv-readable-title,.cv-title-block h3.cv-readable-title{padding-right:0;margin-bottom:5px}
+ .cv-card-head .v113-open{position:absolute;top:8px;right:8px}
+ #catalog-grid .flex-wrap>span,#local-recs-grid .flex-wrap>span{white-space:nowrap}
+}
+</style>
 </head>
 <body class="min-h-screen bg-vault-950 text-slate-200 selection:bg-rose-500/30 selection:text-white relative">
 <a class="cv-skip" href="#view-catalog">Skip to catalog</a>
@@ -2707,7 +2717,7 @@ html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
     </section>
 
   </main>
-<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v126). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
+<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v127). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
 
   <!-- ===================== DETAIL / PREVIEW MODAL ===================== -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden">
@@ -8297,7 +8307,7 @@ function e23date(ms){return new Date(ms).toLocaleString('en-AU',{timeZone:'Austr
 function e23open(){const m=document.getElementById('e23-modal');m.classList.remove('hidden');e23render();m.querySelector('button')?.focus();if(P27.url&&!P27.paused)f26refresh(false);}
 function bindE23(){
  const btn=e23button((document.getElementById('hdr-row2')||document.querySelector('header')),'Leaving soon',e23open);btn.id='btn-leaving-soon';
- const m=e23node('div',null,document.body);m.id='e23-modal';m.className='hidden fixed inset-0';m.style.cssText='z-index:85;background:#000c;overflow:auto;padding:3vh 3vw';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','e23-heading');const p=e23node('div',null,m);p.className='cinema-surface rounded-2xl p-4 space-y-3';p.style.cssText='max-width:900px;margin:auto';e23node('h2','Leaving soon · Australia · v126',p).id='e23-heading';e23button(p,'Close',()=>{m.classList.add('hidden');btn.focus();});e23node('div',null,p).id='e23-body';
+ const m=e23node('div',null,document.body);m.id='e23-modal';m.className='hidden fixed inset-0';m.style.cssText='z-index:85;background:#000c;overflow:auto;padding:3vh 3vw';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','e23-heading');const p=e23node('div',null,m);p.className='cinema-surface rounded-2xl p-4 space-y-3';p.style.cssText='max-width:900px;margin:auto';e23node('h2','Leaving soon · Australia · v127',p).id='e23-heading';e23button(p,'Close',()=>{m.classList.add('hidden');btn.focus();});e23node('div',null,p).id='e23-body';
  m.addEventListener('keydown',e=>{if(e.key==='Escape'){m.classList.add('hidden');btn.focus();}if(e.key==='Tab'){const focus=[...m.querySelectorAll('button,input,select,a[href]')].filter(n=>!n.disabled&&n.getClientRects().length);const first=focus[0],last=focus[focus.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
  f26boot();
 }
@@ -12897,7 +12907,8 @@ function v106ApplyStatus(it,r){
 async function v106Status(it,force){
   var map=v106StatMap(),e=map[it.id];if(!force&&e&&Date.now()-e.at<30*864e5)return false;
   var r=null;
-  if(it.type==='anime'){try{r=await v106Ani(it);}catch(x){if(!tmdbCredential)throw x;}}
+  if(v125Has()){try{r=await v106Trakt(it);}catch(x){}}
+  if(!r&&it.type==='anime'){try{r=await v106Ani(it);}catch(x){if(!tmdbCredential)throw x;}}
   if(!r&&tmdbCredential)r=await v106Tmdb(it);
   map[it.id]={at:Date.now(),k:r?r.k:''};v92Save('afcv_status_v106',map);
   return r?v106ApplyStatus(it,r):false;
@@ -12927,7 +12938,7 @@ function v106Cards(box,card){
     for(var i=0;i<list.length;i++){cs.textContent='Looking up '+(i+1)+' of '+list.length+'…';try{if(await v106Cert(list[i]))got++;}catch(e){stop='Stopped: '+v107Plain(e&&e.message||e)+'. ';break;}}
     cb.disabled=false;try{v92Refresh(false);}catch(e){}cs.textContent=stop+(stop?'':'Done. ')+'Found a rating for '+got+' of '+list.length+' titles.';cnt();
   };
-  var sc=card('🎞️','Fix films and finished shows','Titles you added by import or online search can be marked Ongoing when they are really films or finished shows. This checks AniList and TMDb, corrects the status, and fixes the watch-time estimate for films.','Check now',function(){},'v106-t-status');
+  var sc=card('🎞️','Fix films and finished shows','Titles you added by import or online search can be marked Ongoing when they are really films or finished shows. This checks Trakt first, then AniList and TMDb, corrects the status, and fixes the watch-time estimate for films.','Check now',function(){},'v106-t-status');
   var sb=sc.querySelector('button'),si=v83El('p','v83-sm v106-info',null,null),ss=v83El('p','v85-status',null,null);ss.setAttribute('role','status');sc.insertBefore(si,sb);sc.appendChild(ss);
   function cnt2(){var n=v106Todo().length;si.textContent=n+' title'+(n===1?'':'s')+' marked Ongoing still to check.';}
   cnt2();
@@ -13217,7 +13228,7 @@ function v109SaveSt(s){var all=v109Ls(V109K.auto,{});all[getActiveProfile().uid]
 function v109Err(kind,msg){var e=new Error(msg);e.kind=kind;return e;}
 async function v109Raw(path,o){
   o=o||{};var cid=v109Cid();if(!/^[A-Za-z0-9_-]{16,128}$/.test(cid))throw v109Err('config','Simkl Client ID is missing');
-  var u=new URL('https://api.simkl.com'+path);if(o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','126');}
+  var u=new URL('https://api.simkl.com'+path);if(o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','127');}
   Object.keys(o.params||{}).forEach(function(k){u.searchParams.set(k,o.params[k]);});
   var headers={};if(o.token)headers.Authorization='Bearer '+o.token;var body=o.form?new URLSearchParams(o.form):undefined;
   var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort();},45000),res,data=null;
@@ -14285,50 +14296,89 @@ async function v125Pages(path){
   return out;
 }
 function v125Match(o,ty){var mt=null;try{mt=v109Match(o.title,o.year||0,ty);}catch(e){}return mt;}
+function v125Rank(g){return {want:1,part:2,film:3,done:3}[g]||0;}
 function v125Build(res){
-  var st=function(id){return getUserItemState(id)||{};},plan={watched:[],want:[],rate:[],partial:[],miss:0,done:0};
-  res.movies.forEach(function(x){var m=x&&x.movie;if(!m)return;var it=v125Match(m,'movie');if(!it){plan.miss++;return;}if(st(it.id).watched){plan.done++;return;}plan.watched.push(it);});
-  res.shows.forEach(function(x){var s=x&&x.show;if(!s)return;var it=v125Match(s,'tv');if(!it){plan.miss++;return;}if(st(it.id).watched){plan.done++;return;}if(s.aired_episodes>0&&x.plays>=s.aired_episodes)plan.watched.push(it);else plan.partial.push(it);});
-  res.watch.forEach(function(x){var o=x&&(x.movie||x.show);if(!o)return;var it=v125Match(o,x.movie?'movie':'tv');if(!it){plan.miss++;return;}var s=st(it.id);if(s.watched||s.want||s.track==='watching')return;plan.want.push(it);});
-  res.rate.forEach(function(x){var o=x&&(x.movie||x.show);if(!o||!x.rating)return;var it=v125Match(o,x.movie?'movie':'tv');if(!it)return;if((v21Stars(it.id)||0)>0)return;plan.rate.push({it:it,n:Math.max(1,Math.min(5,Math.round(x.rating/2)))});});
-  return plan;
+  var st=function(id){return getUserItemState(id)||{};},plan={watched:[],want:[],rate:[],partial:[],done:0,add:[],ratedOnly:0,miss:0},seen={};
+  function cand(o,ty,g,rating){var k=ty+':'+((o.ids&&o.ids.trakt)||o.title),c=seen[k];if(c){if(v125Rank(g)>v125Rank(c.g))c.g=g;if(rating&&!c.rating)c.rating=rating;return;}c={o:o,ty:ty,g:g,rating:rating||0};seen[k]=c;plan.add.push(c);}
+  res.movies.forEach(function(x){var m=x&&x.movie;if(!m)return;var it=v125Match(m,'movie');if(!it){cand(m,'movie','film');return;}if(st(it.id).watched){plan.done++;return;}plan.watched.push(it);});
+  res.shows.forEach(function(x){var s=x&&x.show;if(!s)return;var full=s.aired_episodes>0&&x.plays>=s.aired_episodes,it=v125Match(s,'tv');if(!it){cand(s,'tv',full?'done':'part');return;}if(st(it.id).watched){plan.done++;return;}if(full)plan.watched.push(it);else plan.partial.push(it);});
+  res.watch.forEach(function(x){var o=x&&(x.movie||x.show);if(!o)return;var ty=x.movie?'movie':'tv',it=v125Match(o,ty);if(!it){cand(o,ty,'want');return;}var s=st(it.id);if(s.watched||s.want||s.track==='watching')return;plan.want.push(it);});
+  res.rate.forEach(function(x){var o=x&&(x.movie||x.show);if(!o||!x.rating)return;var ty=x.movie?'movie':'tv',it=v125Match(o,ty);if(!it){var k=ty+':'+((o.ids&&o.ids.trakt)||o.title);if(seen[k])seen[k].rating=x.rating;else plan.ratedOnly++;return;}if((v21Stars(it.id)||0)>0)return;plan.rate.push({it:it,n:Math.max(1,Math.min(5,Math.round(x.rating/2)))});});
+  plan.miss=plan.add.length+plan.ratedOnly;return plan;
 }
-function v125Apply(plan){
-  var prev={states:{},stars:{}},next={};
+function v125Raw(c){
+  var o=c.o,anime=(o.genres||[]).indexOf('anime')>=0,ty=c.ty==='movie'?'movie':(anime?'anime':'tv'),ended=/^(ended|canceled)$/i.test(o.status||'');
+  var gen=(o.genres||[]).map(v125Genre).filter(function(g){return g&&g!=='Anime';}).slice(0,4),syn=String(o.overview||'').trim();
+  if(syn.length<40)syn='Imported from Trakt with only a title. Run the scan in 🧰 Tools to add a summary and details.';
+  var raw={title:String(o.title).slice(0,160),type:ty,year:Number(o.year)||2024,genres:gen,synopsis:syn,status:ty==='movie'?'':(ended?'Binge-Ready':'Ongoing'),seasons:''};
+  if(Number(o.rating)>0&&Number(o.votes)>=100)raw.altRating={v:Math.round(o.rating*10)/10,s:'Trakt',n:o.votes};
+  return raw;
+}
+function v125AddBulk(items){
+  var prof=getActiveProfile(),ids=[],base=Date.now();prof.customItems=prof.customItems||[];
+  items.forEach(function(x,i){var raw=x.raw,type=normalizeItemType(raw.type),id='custom_'+base+'_'+i+'_'+Math.floor(Math.random()*9999);
+    var e={id:id,title:raw.title,type:type,year:raw.year||2024,genres:(raw.genres&&raw.genres.length)?raw.genres:['Drama'],imdb:0,rt:'',mc:null,streams:['RB'],status:normalizeBingeStatus(raw.status,type),seasons:raw.seasons||'',linkGroup:'',synopsis:raw.synopsis||'',isCustom:true,posterUrl:''};
+    if(raw.altRating)e.altRating=raw.altRating;prof.customItems.push(e);ids.push(id);x.id=id;});
+  rebuildCatalog();var next={};items.forEach(function(x){next[x.id]=x.state;});v124SetStates(next);
+  items.forEach(function(x){if(x.stars>0)v21SetStars(x.id,x.stars);});
+  try{saveProfilesStore();}catch(e){}try{updateStats();}catch(e){}try{renderCatalog();}catch(e){}
+  return ids;
+}
+function v125Apply(plan,groups){
+  groups=groups||{};var prev={states:{},stars:{},added:[]},next={};
   plan.watched.forEach(function(it){var s=getUserItemState(it.id)||{};prev.states[it.id]={watched:!!s.watched,track:s.track||null,want:!!s.want};next[it.id]={watched:true,track:null,want:false};});
   plan.want.forEach(function(it){if(next[it.id])return;var s=getUserItemState(it.id)||{};prev.states[it.id]={watched:!!s.watched,track:s.track||null,want:!!s.want};next[it.id]={want:true,track:null};});
   v124SetStates(next);
   plan.rate.forEach(function(r){prev.stars[r.it.id]=v21Stars(r.it.id)||0;v21SetStars(r.it.id,r.n);});
+  var items=plan.add.filter(function(c){return groups[c.g==='done'?'done':c.g];}).map(function(c){var state=c.g==='want'?{want:true,track:null}:(c.g==='part'?{track:'watching',want:false}:{watched:true,track:null,want:false});return {raw:v125Raw(c),state:state,stars:c.rating>0?Math.max(1,Math.min(5,Math.round(c.rating/2))):0};});
+  if(items.length)prev.added=v125AddBulk(items);
   v109LsSet('afcv_trimport_undo_v125',{at:Date.now(),prev:prev});try{refreshViews();}catch(e){}
-  return Object.keys(next).length+plan.rate.length;
+  return Object.keys(next).length+plan.rate.length+items.length;
 }
 function v125UndoImport(){
-  var u=v109Ls('afcv_trimport_undo_v125',{}),p=u.prev||{states:{},stars:{}};v124SetStates(p.states||{});
-  Object.keys(p.stars||{}).forEach(function(id){v21SetStars(id,p.stars[id]);});try{localStorage.removeItem('afcv_trimport_undo_v125');}catch(e){}try{refreshViews();}catch(e){}
-  return Object.keys(p.states||{}).length+Object.keys(p.stars||{}).length;
+  var u=v109Ls('afcv_trimport_undo_v125',{}),p=u.prev||{states:{},stars:{},added:[]};v124SetStates(p.states||{});
+  Object.keys(p.stars||{}).forEach(function(id){v21SetStars(id,p.stars[id]);});
+  var prof=getActiveProfile(),add=p.added||[];
+  if(add.length){prof.customItems=(prof.customItems||[]).filter(function(x){return add.indexOf(x.id)<0;});if(prof.userData)add.forEach(function(id){delete prof.userData[id];});try{rebuildCatalog();}catch(e){}try{saveProfilesStore();}catch(e){}}
+  try{localStorage.removeItem('afcv_trimport_undo_v125');}catch(e){}try{refreshViews();}catch(e){}
+  return Object.keys(p.states||{}).length+Object.keys(p.stars||{}).length+add.length;
 }
 function v125OpenImport(){
   var S=v85Full('v125-import','Import from Trakt');if(!S)return;
   var box=v83El('div','v85-box',null,S.ov),bar=v83El('div','v85-bar',null,box);v83El('strong',null,'📺 Import from my Trakt account',bar);
   var x=v83Btn('Close ✕','v83-cbtn',function(){S.close();},bar);x.id='v125-import-x';x.focus();
-  v83El('p','v83-sm','Reads your watched movies and shows, watchlist and ratings from Trakt and shows what would change. Nothing is saved until you apply it, and you can undo it. Only titles already in your library change.',box);
-  var st=v83El('p','v83-sm',null,box);st.setAttribute('role','status');var out=v83El('div',null,null,box),plan=null;
+  v83El('p','v83-sm','Reads your watched movies and shows, watchlist and ratings from Trakt and shows what would change. Nothing is saved until you apply it, and you can undo it. Titles that are not in your library can be added too.',box);
+  var st=v83El('p','v83-sm',null,box);st.setAttribute('role','status');var out=v83El('div',null,null,box),plan=null,checks={};
   var row=v83El('div','v108-row',null,box);
   var read=v83Btn('Read my Trakt','btn-sleek-primary px-3 py-2 rounded-xl text-xs font-bold',async function(){
     if(!v114TrTok()){st.textContent='Sign in to Trakt first (Plan → Setup status → Trakt).';return;}
-    read.disabled=true;out.replaceChildren();apply.style.display='none';
+    read.disabled=true;out.replaceChildren();apply.style.display='none';checks={};
     try{var res={movies:[],shows:[],watch:[],rate:[]};
-      st.textContent='Reading watched movies…';res.movies=await v125Pages('/sync/watched/movies');
-      st.textContent='Reading watched shows…';res.shows=await v125Pages('/sync/watched/shows');
-      st.textContent='Reading your watchlist…';res.watch=await v125Pages('/sync/watchlist');
-      st.textContent='Reading your ratings…';res.rate=await v125Pages('/sync/ratings');
+      st.textContent='Reading watched movies…';res.movies=await v125Pages('/sync/watched/movies?extended=full');
+      st.textContent='Reading watched shows…';res.shows=await v125Pages('/sync/watched/shows?extended=full');
+      st.textContent='Reading your watchlist…';res.watch=await v125Pages('/sync/watchlist?extended=full');
+      st.textContent='Reading your ratings…';res.rate=await v125Pages('/sync/ratings?extended=full');
       plan=v125Build(res);
-      [['Movies and finished shows to mark watched',plan.watched.length],['Watchlist titles to add to Want',plan.want.length],['Ratings to copy as stars',plan.rate.length],['Partly watched shows left alone (use Set my place)',plan.partial.length],['Already up to date',plan.done],['Not in your library, skipped',plan.miss]].forEach(function(l){v83El('p','v83-sm',l[0]+': '+l[1],out);});
-      var n=plan.watched.length+plan.want.length+plan.rate.length;st.textContent=n?'Ready. Review the counts, then apply.':'Nothing to change.';apply.style.display=n?'':'none';
+      v83El('h3',null,'Titles already in your library',out);
+      [['Mark watched',plan.watched.length],['Add to Want',plan.want.length],['Copy ratings as stars',plan.rate.length],['Partly watched shows left alone (use Set my place)',plan.partial.length],['Already up to date',plan.done]].forEach(function(l){v83El('p','v83-sm',l[0]+': '+l[1],out);});
+      var G=[['film','Watched films'],['done','Finished shows'],['part','Partly watched shows (added as Watching)'],['want','Watchlist titles (added to Want)']];
+      v83El('h3',null,'Titles not in your library',out);
+      var any=0;G.forEach(function(g){var list=plan.add.filter(function(c){return (c.g==='done'?'done':c.g)===g[0];});if(!list.length)return;any+=list.length;
+        var lab=v83El('label','v85-chk',null,out),cb=v83El('input',null,null,lab);cb.type='checkbox';cb.checked=true;cb.id='v125-g-'+g[0];checks[g[0]]=cb;v83El('span',null,g[1]+' to add: '+list.length,lab);
+        var d=v83El('details','v83-sm',null,out);v83El('summary',null,'Show the titles',d);v83El('p',null,list.slice(0,40).map(function(c){return c.o.title+(c.o.year?' ('+c.o.year+')':'');}).join(', ')+(list.length>40?' and '+(list.length-40)+' more':''),d);});
+      if(plan.ratedOnly)v83El('p','v83-sm','Rated on Trakt but never marked watched or listed, so left out: '+plan.ratedOnly,out);
+      if(!any)v83El('p','v83-sm','Every title on your Trakt account is already in your library.',out);
+      var n=plan.watched.length+plan.want.length+plan.rate.length+any;st.textContent=n?'Ready. Review the counts, then apply.':'Nothing to change.';apply.style.display=n?'':'none';
     }catch(e){st.textContent=String(e.message||e);}
     read.disabled=false;},row);read.id='v125-read';
-  var apply=v83Btn('Apply these changes','btn-sleek-primary px-3 py-2 rounded-xl text-xs font-bold',function(){var n=v125Apply(plan);st.textContent='Applied '+n+' changes.';apply.style.display='none';var ub=v83Btn('Undo','btn-sleek px-3 py-2 rounded-xl text-xs',function(){st.textContent='Put back '+v125UndoImport()+' changes.';ub.disabled=true;},row);ub.id='v125-undo';},row);apply.id='v125-apply';apply.style.display='none';
+  var apply=v83Btn('Apply these changes','btn-sleek-primary px-3 py-2 rounded-xl text-xs font-bold',function(){
+    apply.disabled=true;st.textContent='Applying…';var groups={};Object.keys(checks).forEach(function(k){groups[k]=checks[k].checked;});
+    setTimeout(function(){var n=v125Apply(plan,groups);st.textContent='Applied '+n+' changes. Run the scan in 🧰 Tools to add pictures and details to new titles.';apply.style.display='none';apply.disabled=false;var ub=v83Btn('Undo','btn-sleek px-3 py-2 rounded-xl text-xs',function(){st.textContent='Put back '+v125UndoImport()+' changes.';ub.disabled=true;},row);ub.id='v125-undo';},30);
+  },row);apply.id='v125-apply';apply.style.display='none';
 }
+
+
+
 /* ---- v126: catch-up from Trakt and Simkl (one engine, matched library titles only, each item once) ---- */
 var V126K={bf:'afcv_bf_v126',undo:'afcv_bfundo_v126',auto:'afcv_bfauto_v126'},V126={last:{},lastAt:0,mt:{}};
 function v126Auto(){try{return localStorage.getItem(V126K.auto)!=='0';}catch(e){return true;}}
@@ -14435,6 +14485,16 @@ function v125Inputs(){
 }
 var v125PrevCards=v122Cards;v122Cards=function(){v125PrevCards.apply(this,arguments);try{v125Fit();v125Inputs();}catch(e){}};
 window.addEventListener('resize',function(){try{v122Soon();}catch(e){}});
+
+/* ===== v127: Trakt in "Fix films and finished shows" ===== */
+async function v106Trakt(it){
+  var s=await v125Find(it);
+  if(s&&s.ids&&s.ids.trakt){var st=String(s.status||'').toLowerCase(),ended=st==='ended'||st==='canceled',ong=/returning|production|planned|pilot|upcoming/.test(st);if(ended||ong)return {k:'series',film:false,ended:ended,ongoing:ong,dur:0};}
+  var q=String(it.title||'').replace(/\(.*?\)/g,'').trim(),r=await v114Tr('/search/movie?query='+encodeURIComponent(q)+'&extended=full&limit=8'),want=v114Fold(q),hit=null;
+  if(r.ok&&Array.isArray(r.data))r.data.forEach(function(x){var m=x&&x.movie;if(!hit&&m&&v114Fold(m.title)===want&&(!it.year||!m.year||Math.abs(m.year-it.year)<=1))hit=m;});
+  if(hit&&!s)return {k:'film',film:true,ended:true,ongoing:false,dur:hit.runtime||0};
+  return null;
+}
 if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', bootCineVaultApp);
     } else {
@@ -14658,7 +14718,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
 <script id="v81-help-js">
 (function(){
   if(window.CineVaultHelp)return;
-  var VERSION='v126',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
+  var VERSION='v127',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
   function $(s,r){return (r||document).querySelector(s);}
   function norm(s){return String(s).toLowerCase().replace(/[^\p{L}\p{N}\s+']/gu,' ');}
   var SYN={backup:['export','restore','download'],sync:['cloud','publish'],user:['profile'],stars:['rating'],star:['rating'],movie:['film'],tv:['show'],password:['token'],phone:['mobile']};
