@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-<!-- CineVault v132 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
+<!-- CineVault v133 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
   <meta charset="UTF-8" />
 <script id="cv-compat">
 (function () {
@@ -66,7 +66,7 @@
   <meta name="description" content="CineVault Studio: watchlists, family recommendations, rewatches, Australian discovery and portable profiles." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <title>Appel Family CineVault — Studio 10.5 (v132)</title>
+  <title>Appel Family CineVault — Studio 10.5 (v133)</title>
   <link rel="preconnect" href="https://api.tvmaze.com" crossorigin /><link rel="dns-prefetch" href="https://itunes.apple.com" /><script>
 (function () {
   'use strict';
@@ -2717,7 +2717,7 @@ html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
     </section>
 
   </main>
-<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v132). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
+<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v133). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
 
   <!-- ===================== DETAIL / PREVIEW MODAL ===================== -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden">
@@ -2932,7 +2932,8 @@ html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
   ['btn-splash-enter', 'btn-splash-skip'].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener('click', tap); });
 })();
 </script>
-<script id="cv-app-source" type="text/plain">window.__cvT&&(window.__cvT.app=performance.now());/* APP SOURCE: REGION INDEX (search for the title to jump to it)
+<script id="cv-app-source" type="text/plain">var __cvVisHandlers=[];function cvOnVisibility(fn){__cvVisHandlers.push(fn);}document.addEventListener("visibilitychange",function(ev){__cvVisHandlers.slice().forEach(function(fn){try{fn.call(document,ev);}catch(e){}});});
+window.__cvT&&(window.__cvT.app=performance.now());/* APP SOURCE: REGION INDEX (search for the title to jump to it)
    1. 1. CONSTANTS, STREAMING METADATA & STORAGE KEYS
    2. 2. COMPLETE 413-TITLE CATALOG & CURATED OFFLINE DISCOVERY POOL
    3. 3. STATE MANAGEMENT & STORAGE HELPERS
@@ -3907,9 +3908,17 @@ html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
     function artworkTitleMatches(wanted, candidates) { const w = artworkTitleFold(wanted); return !!w && candidates.some(c => artworkTitleFold(c) === w); }
     function posterTrusted(id, item) { return posterMeta[id] === artworkTitleFold(item.title); }
     function rememberPoster(id, item, url) {
+/* consolidated: ordered core and post-processing */
+
+let __cvResult;cvCore:{
+
       posterCache[id] = url; posterMeta[id] = artworkTitleFold(item.title);
       saveJSON(LS_POSTERS, posterCache); StorageService.write(LS_POSTER_META, posterMeta, true);
-    }
+    
+}
+try{v122Fill(id,url);}catch(e){}
+return __cvResult;
+}
     function yearClose(a, b) { return !a || !b || Math.abs(a - b) <= 1; }
     async function lookupArtwork(item, signal) {
       const cleanQuery = item.title.replace(/\(.*?\)/g, '').trim();
@@ -7119,7 +7128,7 @@ Use Australian streaming platform codes from: NF (Netflix), DP (Disney+), PV (Pr
       const input = document.getElementById('chat-input');
       input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); submitChat(); } });
       input.addEventListener('input', autosizeChatInput);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) scheduleChat(300); });
+      cvOnVisibility(() => { if (!document.hidden) scheduleChat(300); });
       window.addEventListener('online', () => scheduleChat(300));
       syncAlertControls(); updateChatBadge(); scheduleChat(1500);
     }
@@ -7392,12 +7401,20 @@ Use Australian streaming platform codes from: NF (Netflix), DP (Disney+), PV (Pr
     }
     function v21SaveTv() { v21Save(V21K.tv, v21.tv); }
     function v21ToggleEpisode(item, eps, s, n, on, quiet) {
+/* consolidated: ordered core and post-processing */
+var __cvWas=false;try{__cvWas=v21EpWatched(v21TvRec(item.id,false),s,n);}catch(e){}
+let __cvResult;cvCore:{
+
       const rec = v21TvRec(item.id, true); const was = v21EpWatched(rec, s, n);
       if (on && !was && !quiet) { try { v85Emit('episode', item.id, { ep: 'S' + s + 'E' + n }); } catch (e) {} }
       v21SetEp(rec, s, n, on); if (on) rec.follow = true;
       if (on && !was && !quiet) v21AddEntry({ t: item.id, kind: 'episode', ep: 'S' + s + 'E' + n, rt: ((eps.find(e => e.s === s && e.n === n)) || {}).runtime || 0 });
       v21Summarize(item.id, eps); v21SaveTv(); if (on) { try { v33AutoWatching(item); } catch (e) {} } try { v108NoteBehind(item); } catch (e) {} v21MaybeComplete(item);
-    }
+    
+}
+try{if(on&&!__cvWas&&!quiet&&!v124NoAsk(item.id)&&!document.getElementById("v124-yes")){var g=v124Gaps(eps,s,n,v21TvRec(item.id,false));if(g.length)v124Ask(item,eps,g,s,n);}}catch(e){}
+return __cvResult;
+}
     function v21MaybeComplete(item) {
       const rec = v21TvRec(item.id, false); const map = v21.tvmap[item.id];
       if (!rec || !rec.sum || !map || String(map.status).toLowerCase() !== 'ended' || !rec.sum.t || rec.sum.w < rec.sum.t) return;
@@ -7590,7 +7607,8 @@ Use Australian streaming platform codes from: NF (Netflix), DP (Disney+), PV (Pr
       else line.textContent = 'Streaming tags last checked ' + v21Day(ov.at) + ' via TMDB/JustWatch: ' + names(ov.codes) + '.';
     }
     function mountWatchTools(item) {
-/* consolidated core and ordered post-render hooks */
+/* consolidated: ordered core and post-processing */
+
 let __cvResult;cvCore:{
 
       const body = document.getElementById('detail-modal-body'); const old = document.getElementById('detail-watchtools'); if (old) old.remove();
@@ -7774,7 +7792,8 @@ return __cvResult;
       return ['Date,Title,Type,Year,Kind,Episode,Watched with,Note'].concat(entries.slice().sort((a, b) => a.at - b.at).map(e => [v21Day(e.at), e.title, e.type, e.year || '', e.kind, e.ep, e.with.map(w => w.n).join('; '), e.note].map(q).join(','))).join('\r\n');
     }
     function renderWatchLog() {
-/* consolidated core and ordered post-render hooks */
+/* consolidated: ordered core and post-processing */
+
 let __cvResult;cvCore:{
 
       const host = document.getElementById('wpanel-log'); host.replaceChildren();
@@ -8322,7 +8341,7 @@ function e23date(ms){return new Date(ms).toLocaleString('en-AU',{timeZone:'Austr
 function e23open(){const m=document.getElementById('e23-modal');m.classList.remove('hidden');e23render();m.querySelector('button')?.focus();if(P27.url&&!P27.paused)f26refresh(false);}
 function bindE23(){
  const btn=e23button((document.getElementById('hdr-row2')||document.querySelector('header')),'Leaving soon',e23open);btn.id='btn-leaving-soon';
- const m=e23node('div',null,document.body);m.id='e23-modal';m.className='hidden fixed inset-0';m.style.cssText='z-index:85;background:#000c;overflow:auto;padding:3vh 3vw';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','e23-heading');const p=e23node('div',null,m);p.className='cinema-surface rounded-2xl p-4 space-y-3';p.style.cssText='max-width:900px;margin:auto';e23node('h2','Leaving soon · Australia · v132',p).id='e23-heading';e23button(p,'Close',()=>{m.classList.add('hidden');btn.focus();});e23node('div',null,p).id='e23-body';
+ const m=e23node('div',null,document.body);m.id='e23-modal';m.className='hidden fixed inset-0';m.style.cssText='z-index:85;background:#000c;overflow:auto;padding:3vh 3vw';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','e23-heading');const p=e23node('div',null,m);p.className='cinema-surface rounded-2xl p-4 space-y-3';p.style.cssText='max-width:900px;margin:auto';e23node('h2','Leaving soon · Australia · v133',p).id='e23-heading';e23button(p,'Close',()=>{m.classList.add('hidden');btn.focus();});e23node('div',null,p).id='e23-body';
  m.addEventListener('keydown',e=>{if(e.key==='Escape'){m.classList.add('hidden');btn.focus();}if(e.key==='Tab'){const focus=[...m.querySelectorAll('button,input,select,a[href]')].filter(n=>!n.disabled&&n.getClientRects().length);const first=focus[0],last=focus[focus.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
  f26boot();
 }
@@ -8397,7 +8416,7 @@ async function f26refresh(force=false){if(p27busy||P27.paused||!P27.url)return;i
  finally{clearTimeout(timer);p27busy=false;p27paint();if(force||p27error!==prevErr||(P27.snapshot&&P27.snapshot.generatedAt)!==prevGen)renderCatalog();}
 }
 function v42AfterSplash(fn){const o=document.getElementById('splash-overlay');const gone=!o||o.classList.contains('hidden')||o._leaving||getComputedStyle(o).visibility==='hidden';if(gone)setTimeout(fn,800);else(window.__v42Q=window.__v42Q||[]).push(fn);}
-function f26boot(){const run=()=>{if(!P27.paused&&P27.url)f26refresh(false);};v42AfterSplash(run);setInterval(run,3600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)run();});}
+function f26boot(){const run=()=>{if(!P27.paused&&P27.url)f26refresh(false);};v42AfterSplash(run);setInterval(run,3600000);cvOnVisibility(()=>{if(!document.hidden)run();});}
 function f26uiSettings(host){const d=e23node('details',null,host);d.id='p27-admin';e23node('summary','One-time feed deployment / administrator settings',d);d.open=!P27.url;e23node('p','Family members do not need API keys. Your GitHub feed address is built into this file. Reports come from the sources listed under Source coverage; every report shows its source, when it was observed, and whether its date is exact, relative or approximate. Coverage is incomplete. You can override the URL here if hosting changes.',d);const l=e23node('label','Published HTTPS JSON feed URL',d),input=e23node('input',null,l);input.type='url';input.value=P27.url;input.setAttribute('aria-label','Published feed URL');e23button(d,'Save feed & load',()=>{const url=p27url(input.value.trim());if(!url)throw Error('Use a public HTTPS .json URL without credentials, query or fragment.');if(url!==P27.url){P27.snapshot=null;P27.lastFetch=0;}P27.url=url;P27.paused=false;p27error='';p27save();e23render();f26refresh(true);});e23node('p','Only this feed URL is requested. Profiles, searches, watch history and chat are not sent. Feed hosting still receives ordinary request metadata such as your IP address. Source coverage and dates must be verified before relying on the list.',d);}
 function e23render(){const host=document.getElementById('e23-body');host.replaceChildren();const status=e23node('p',p27status(),host);status.id='p27-status';status.setAttribute('role','status');v32HealthNode(host);const bar=e23node('div',null,host);bar.className='f26-controls';const refresh=e23button(bar,'Refresh reports',()=>f26refresh(true));refresh.disabled=!P27.url||p27busy; e23button(bar,P27.paused?'Resume updates':'Pause updates',()=>{P27.paused=!P27.paused;p27save();e23render();if(!P27.paused)f26refresh(false);});const shelf=e23node('div',null,host);shelf.id='e23-shelf';e23shelf(shelf);f26uiSettings(host);}
 function e23summary(id){const item=CATALOG_BY_ID[id];if(!item||!P27.snapshot)return '';const rows=P27.snapshot.items.filter(r=>p27active(r)&&p27local(r)?.id===id);if(!rows.length)return '';const exact=rows.filter(r=>r.dateKind==='exact').map(r=>r.date).sort();const ap=rows.map(p27approx).filter(Boolean).sort();return exact.length?'Reported leaving '+exact[0]:ap.length?'Reported leaving about '+ap[0]+' (approximate)':'Reported leaving soon — date unconfirmed';}
@@ -8841,7 +8860,7 @@ function v34Tick(){
  const now=Date.now();if(now-v34Last<600000)return;v34Last=now;
  if(!v34Timer){
   v34Timer=setInterval(()=>{try{v34Last=0;v34Tick();renderBackupReminder();v34RenderSafety(true);}catch(e){}},3600000);
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){try{v34Last=0;v34Tick();renderBackupReminder();}catch(e){}}});
+  cvOnVisibility(()=>{if(document.visibilityState==='visible'){try{v34Last=0;v34Tick();renderBackupReminder();}catch(e){}}});
   const st=StorageService.read('afcv_storage_state_v1',{});const asked=v24Record(st)&&st.asked===true;
   if(!asked)StorageService.write('afcv_storage_state_v1',{asked:true,at:now},true);
   v34Refresh(!asked);
@@ -9120,7 +9139,8 @@ function e23shelf(host){const focused=document.activeElement?.getAttribute('aria
       if (all) all.classList.toggle('hidden', remaining <= FAMILY_PAGE_SIZE);
     }
     function renderFamilyHub() {
-/* consolidated core and ordered post-render hooks */
+/* consolidated: ordered core and post-processing */
+
 let __cvResult;cvCore:{
 
       renderMovieNightMembers();
@@ -9787,7 +9807,7 @@ return __cvResult;
       document.getElementById('cv-discover-button').onclick=()=>{switchView('discover');document.getElementById('view-discover').scrollIntoView({block:'start'});};
       document.getElementById('cv-family-button').onclick=()=>{switchView('family');document.getElementById('view-family').scrollIntoView({block:'start'});};
       document.querySelector('.cv-skip').onclick=()=>{switchView('catalog');requestAnimationFrame(()=>document.getElementById('search-input').focus());};
-      window.addEventListener('pagehide',flushPosters);document.addEventListener('visibilitychange',()=>{if(document.hidden)flushPosters();});
+      window.addEventListener('pagehide',flushPosters);cvOnVisibility(()=>{if(document.hidden)flushPosters();});
       document.querySelectorAll('input:not([type="hidden"]),select').forEach(el=>{if(!el.hasAttribute('aria-label')&&(!el.labels||!el.labels.length))el.setAttribute('aria-label',el.placeholder||(el.options&&el.options[0]?el.options[0].text:el.id));});
       main.addEventListener('keydown',event=>{const target=event.target.closest('[data-poster-id][role="button"]');if(target&&target===event.target&&(event.key==='Enter'||event.key===' ')){event.preventDefault();target.click();}});
       main.addEventListener('click',event=>{
@@ -10168,7 +10188,7 @@ function v76Popup(local,i,sig){
 function v76Start(){
   try{
     var t=0,timer=setInterval(function(){t++;if(!cloudReady()&&t<1200)return;clearInterval(timer);setTimeout(function(){v79Auto(true);},2500);},1000);
-    document.addEventListener('visibilitychange',function(){if(!document.hidden){v78Stamp();v79Auto(false);}});
+    cvOnVisibility(function(){if(!document.hidden){v78Stamp();v79Auto(false);}});
     var sel=document.getElementById('v79-interval');
     if(sel){sel.value=String(v79Min());sel.onchange=function(){v69SetPref('interval',sel.value);var m=v79Min();v79Arm();v76Say(m===0?'Automatic cloud checks are off. Use Check cloud now when you want one.':'Automatic cloud check '+v79Label(m)+'.');};}
     v79Arm();
@@ -10476,7 +10496,8 @@ function v83UpNextRows(){
   rows.sort(function(a,b){return a.k-b.k||(a.up&&b.up?a.up.at-b.up.at:0)||a.item.title.localeCompare(b.item.title);});return rows;
 }
 function v83RenderUpNext(){
-/* consolidated core and ordered post-render hooks */
+/* consolidated: ordered core and post-processing */
+
 let __cvResult;cvCore:{
 
   var tiles=document.querySelector('section[aria-label="Quick Vault Summary Filters"]');if(!tiles||!tiles.parentNode){__cvResult=undefined;break cvCore;}
@@ -11248,7 +11269,7 @@ async function v87Build(cfg,say){
 
 
 /* v88: browser-native deep trivia; independent sources, bounded lookups */
-var v88BaseQs=v88LegacyQs,v88BaseAI=v88LegacyAI;
+
 var V104_OMDB='2f45cec8';
 function v88Key(){var k='';try{k=localStorage.getItem('afcv_omdb_v88')||'';if(!k&&!localStorage.getItem('afcv_omdb_optout_v104'))k=V104_OMDB;}catch(e){}return k;}
 function v88Settings(parent){
@@ -11295,7 +11316,7 @@ async function v87Facts(T){
  f.at=Date.now();cache[key]=f;Object.keys(cache).sort(function(a,b){return cache[b].at-cache[a].at;}).slice(8).forEach(function(k){delete cache[k];});try{localStorage.setItem('afcv_deep_v90',JSON.stringify(cache));}catch(e){}return f;
 }
 function v88Qs(T,f,opt,n){
- var base=v88BaseQs(T,f,opt,n),deep=[],title=T.title,tm=f.tmdb,actors=tm?tm.cast.map(function(x){return x[0];}):[],eps=tm&&tm.eps||[];
+ var base=v88LegacyQs(T,f,opt,n),deep=[],title=T.title,tm=f.tmdb,actors=tm?tm.cast.map(function(x){return x[0];}):[],eps=tm&&tm.eps||[];
  function add(src,kind,prompt,answer,wrongs,why,spoiler){if(spoiler&&!opt.spoil)return;var q=v87Q(src,kind,prompt,answer,wrongs.filter(function(w){return String(w)!==String(answer);}),why);if(q){q.tid=T.id;q.spoiler=!!spoiler;deep.push(q);}}
  function person(names,role,kind){if(names&&names.length)add('TMDb',kind,'Who '+role+' “'+title+'”?',names[0],v86Pick(V87_DIRS.concat(actors).filter(function(x){return names.indexOf(x)<0;}),6),names.join(', ')+'.');}
  if(tm){person(tm.writers,'wrote','screenwriter');person(tm.creators,'created','creator');person(tm.composers,'composed the score for','composer');}
@@ -11313,7 +11334,7 @@ async function v88AI(T,f,n,spoil){
  if(f.wd)evidence.push('Wikidata facts: '+JSON.stringify(f.wd.facts));
  if(f.tmdb){evidence.push('Writers: '+f.tmdb.writers.join(', ')+'; creators: '+f.tmdb.creators.join(', '));v86Pick(f.tmdb.eps||[],6).forEach(function(e){evidence.push('S'+e.season+'E'+e.number+' '+e.name+'; directed by '+e.directors.join(', ')+'; written by '+e.writers.join(', ')+'; guests '+JSON.stringify(e.guests)+(spoil?'; plot '+e.plot:''));});}
  copy.wiki.secs=Object.assign({intro:evidence.join('\n')+'\n'+((copy.wiki.secs||{}).intro||'')},copy.wiki.secs||{});
- copy.wiki.secs.intro=evidence.join('\n')+'\n'+((f.wiki&&f.wiki.secs.intro)||'');return v88BaseAI(T,copy,n,spoil);
+ copy.wiki.secs.intro=evidence.join('\n')+'\n'+((f.wiki&&f.wiki.secs.intro)||'');return v88LegacyAI(T,copy,n,spoil);
 }
 
 
@@ -12622,7 +12643,8 @@ async function v100RunAll(o,ui){
   V92.log=r.log;v92Save('afcv_scanlog_v92',r.log.slice(0,600));r.rounds=rounds;return r;
 }
 function v100OpenTools(){
-/* consolidated core and ordered post-render hooks */
+/* consolidated: ordered core and post-processing */
+
 let __cvResult;cvCore:{
 
   var S=v85Full('v100-tools','Library tools');if(!S){__cvResult=undefined;break cvCore;}var ov=S.ov;
@@ -12724,7 +12746,7 @@ function v101Boot(){
   var r=document.getElementById('hdr-row2');if(!r)return;
   v101Tidy();setTimeout(v101Tidy,1500);setTimeout(v101Tidy,4500);
   try{new MutationObserver(function(ms){if(ms.some(function(m){return m.type==='childList'&&Array.prototype.some.call(m.addedNodes,function(n){return !(n.classList&&n.classList.contains('v101-glab'));});}))v101TidyLater();}).observe(r,{childList:true});}catch(e){}
-  document.addEventListener('visibilitychange',function(){if(!document.hidden){try{v85CloudPull();}catch(e){}}else{try{v101Flush();}catch(e){}}});
+  cvOnVisibility(function(){if(!document.hidden){try{v85CloudPull();}catch(e){}}else{try{v101Flush();}catch(e){}}});
   window.addEventListener('pagehide',function(){try{v101Flush();}catch(e){}});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(v101Boot,300);});else setTimeout(v101Boot,300);
@@ -13265,7 +13287,7 @@ function v109SaveSt(s){var all=v109Ls(V109K.auto,{});all[getActiveProfile().uid]
 function v109Err(kind,msg){var e=new Error(msg);e.kind=kind;return e;}
 async function v109Raw(path,o){
   o=o||{};var cid=v109Cid();if(!/^[A-Za-z0-9_-]{16,128}$/.test(cid))throw v109Err('config','Simkl Client ID is missing');
-  var u=new URL('https://api.simkl.com'+path);if(o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','132');}
+  var u=new URL('https://api.simkl.com'+path);if(o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','133');}
   Object.keys(o.params||{}).forEach(function(k){u.searchParams.set(k,o.params[k]);});
   var headers={};if(o.token)headers.Authorization='Bearer '+o.token;var body=o.form?new URLSearchParams(o.form):undefined;
   var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort();},45000),res,data=null;
@@ -13445,7 +13467,8 @@ function v110Auto(){var s=v109St();return s.apply!==false;}
 function v110SetAuto(on){var s=v109St();s.apply=!!on;v109SaveSt(s);}
 function v110Raw(v){return {title:v.title,type:v.ty,year:v.year||2024,genres:['Drama'],streams:['RB'],synopsis:'Imported from Simkl with only a title. Run the scan in 🧰 Tools to add a summary and details.',status:v.ty==='movie'?'':(v.s==='completed'?'Binge-Ready':'Ongoing'),seasons:''};}
 function v110Apply(manual){
-/* consolidated core and ordered post-render hooks */
+/* consolidated: ordered core and post-processing */
+
 let __cvResult;cvCore:{
 
   var st=v109St();if(!st.items||(!manual&&!v110Auto())){__cvResult=undefined;break cvCore;}
@@ -13506,7 +13529,8 @@ function v109Codes(item){var s={},subs=[];try{subs=getActiveProfile().subs||[];}
 function v109Btns(item,parent){var cs=v109Codes(item);if(!cs.length)return false;var subs=getActiveProfile().subs||[],row=v83El('div','v108-row',null,parent);
   cs.forEach(function(c){var b=v83Btn('▶ '+AU_PLATFORMS[c].name+(subs.indexOf(c)>=0?'':' (not in your subs)'),'btn-sleek px-3 py-2 rounded-xl text-xs font-bold',function(){v114OpenIn(c,item);},row);b.setAttribute('aria-label','Open '+item.title+' in '+AU_PLATFORMS[c].name);});return true;}
 function v109Detail(item){
-/* consolidated core and ordered post-render hooks */
+/* consolidated: ordered core and post-processing */
+
 let __cvResult;cvCore:{
 
   var body=document.getElementById('detail-modal-body');if(!body){__cvResult=undefined;break cvCore;}var old=document.getElementById('v109-open');if(old)old.remove();
@@ -13627,7 +13651,7 @@ function v109Cards(box,card){
   hb.onclick=function(){v109HostZip().then(function(n){hs.textContent='Downloaded '+n+' files. Upload them next to this page on your https host.';}).catch(function(e){hs.textContent='Could not build the ZIP: '+v107Plain(e&&e.message||e);});};
 }
 function v109Boot(){
-  document.addEventListener('visibilitychange',function(){if(!document.hidden){var st=v109St();if(v109Cid()&&(!st.tried||Date.now()-st.tried>30*60000))v109Sync('visible');}else{try{v109Publish(false);}catch(e){}}});
+  cvOnVisibility(function(){if(!document.hidden){var st=v109St();if(v109Cid()&&(!st.tried||Date.now()-st.tried>30*60000))v109Sync('visible');}else{try{v109Publish(false);}catch(e){}}});
   setTimeout(function(){v109Sync('open');},6000);setTimeout(function(){v109Pull().then(function(){v109Publish(false);});},9000);
   setInterval(v109Tick,15*60000);v109InjectManifest();try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 }
@@ -13709,19 +13733,28 @@ function v113PaintStale(){
   var b=document.createElement('button');b.type='button';b.className='btn-sleek px-3 py-2 rounded-xl text-xs';b.textContent='Check cloud now';b.onclick=function(){var c=document.getElementById('btn-cloud-refresh')||document.getElementById('btn-cloud-check-now');if(c)c.click();else showToast('Open Cloud Sync Settings to check now.');};el.appendChild(b);
 }
 function v113Rows(){
+/* consolidated: ordered core and post-processing */
+
+let __cvResult;cvCore:{
+
   var st=v109St(),tk=v109Tok(),cid=v109Cid(),r=[],bh=null;try{bh=v34Health();}catch(e){}
   r.push(!cid?['off','Simkl','Not set up']:(!tk?['bad','Simkl','Sign-in missing. Reconnect under Workspace → Import history.']:(st.err&&st.err.kind==='auth'?['bad','Simkl','Sign-in lost. Reconnect under Workspace → Import history.']:(st.at?['ok','Simkl','Connected · synced '+v85Ago(st.at)]:['warn','Simkl','Connected · not synced yet']))));
   r.push(cloudReady()?['ok','Family Cloud','Connected']:['warn','Family Cloud','Not connected']);
   r.push(v85Sharing()?['ok','Sharing','On']:['warn','Sharing','Off. The family cannot see your activity.']);
   var lf=bh&&bh.lastFile;r.push(!lf?['warn','Last backup','Never']:(Date.now()-lf>30*864e5?['warn','Last backup',v34Ago(lf)]:['ok','Last backup',v34Ago(lf)]));
   var stale=v113Stale();r.push(stale.length?['warn','Family updates',v113StaleText(stale)]:['ok','Family updates','Up to date']);
-  return r;
+  {__cvResult=r;break cvCore;}
+
+}
+var r=__cvResult;var c=v114TrCfg();if(c.id){var t=v114TrTok(),d=v114TrData();r.push(!t?["warn","Trakt","Not connected"]:(d.err&&d.err.kind==="auth"?["bad","Trakt","Sign-in lost. Reconnect in Setup status."]:(d.at?["ok","Trakt","Connected · synced "+v85Ago(d.at)]:["warn","Trakt","Connected · not synced yet"])));}
+return __cvResult;
 }
 function v113Icon(k){return k==='ok'?'✅':k==='bad'?'❌':k==='off'?'➖':'⚠️';}
 function v113SummaryText(){var rows=v113Rows(),short={'Family Cloud':'Cloud','Last backup':'Backup','Family updates':'Family'};
   return rows.filter(function(r,i){return i<4||r[0]!=='ok';}).map(function(r){return v113Icon(r[0])+' '+(short[r[1]]||r[1])+(r[1]==='Last backup'?' '+r[2].toLowerCase():'');}).join(' · ');}
 function v113BuildSetup(body){
-/* consolidated core and ordered post-render hooks */
+/* consolidated: ordered core and post-processing */
+
 let __cvResult;cvCore:{
 
   body.replaceChildren();var rows=v113Rows();
@@ -13757,7 +13790,7 @@ function v113PlanPatch(){
 function v113OpenIcon(item){var cs=v109Codes(item);if(!cs.length)return '';return '<button type="button" data-v110-open="'+esc(item.id)+'" class="v113-open" title="Open in a streaming app" aria-label="Open '+esc(item.title)+' in a streaming app">▶</button>';}
 function v113Boot(){
   setTimeout(function(){v113Kick();},12000);setInterval(function(){try{v113PlanPatch();v113PaintStale();}catch(e){}},1500);setInterval(function(){if(!document.hidden)v113Kick();},15*60000);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)v113Kick();});
+  cvOnVisibility(function(){if(!document.hidden)v113Kick();});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(v113Boot,500);});else setTimeout(v113Boot,500);
 
@@ -13883,7 +13916,7 @@ async function v114Hosted(){
   try{var reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();o.sw=!!reg;if(reg&&reg.periodicSync){o.psync=true;var tags=await reg.periodicSync.getTags();o.tag=tags.indexOf('cv-digest')>-1;}}catch(e){}
   return o;
 }
-var v114OrigRows=v113Rows;v113Rows=function(){var r=v114OrigRows();var c=v114TrCfg();if(c.id){var t=v114TrTok(),d=v114TrData();r.push(!t?['warn','Trakt','Not connected']:(d.err&&d.err.kind==='auth'?['bad','Trakt','Sign-in lost. Reconnect in Setup status.']:(d.at?['ok','Trakt','Connected · synced '+v85Ago(d.at)]:['warn','Trakt','Connected · not synced yet'])));}return r;};
+
 
 function v114Sec(body,title){var d=document.createElement('details');d.className='v114-sec';d.open=!!V114.open[title]||(/Trakt/.test(title)&&!!V114.dev);d.addEventListener('toggle',function(){V114.open[title]=d.open;});var s=document.createElement('summary');s.textContent=title;d.appendChild(s);var b=document.createElement('div');b.className='v113-health';d.appendChild(b);body.appendChild(d);return b;}
 function v114Input(parent,id,label,val,type){var l=document.createElement('label');l.className='v114-lab';var sp=document.createElement('span');sp.textContent=label;var i=document.createElement('input');i.type=type||'text';i.id=id;i.value=val||'';i.autocomplete='off';i.className='v114-in';l.append(sp,i);parent.appendChild(l);return i;}
@@ -14053,7 +14086,7 @@ function v114Setup(body){
 /* ===== v122: readable text on light surfaces, artwork on feeds, Trakt history into the library, Simkl on-hold and dropped ===== */
 function v122KeepTrakt(old){var o={};Object.keys(old||{}).forEach(function(k){if(k.indexOf('trakt:')===0)o[k]=old[k];});return o;}
 function v122Sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
-var v122RP=rememberPoster;rememberPoster=function(id,item,url){v122RP.apply(this,arguments);try{v122Fill(id,url);}catch(e){}};
+
 function v122Fill(id,url){
   if(!url)return;var sel='img[data-v122-img="'+String(id).replace(/["\\]/g,'')+'"]';
   document.querySelectorAll(sel).forEach(function(img){img.src=url;img.classList.remove('hidden');var p=img.parentElement;if(p)[].forEach.call(p.children,function(c){if(c!==img)c.style.display='none';});});
@@ -14084,7 +14117,8 @@ function v122Line(p){
   var w=document.createElement('span');w.className='v122-txt';while(p.firstChild)w.appendChild(p.firstChild);p.classList.add('v122-line');p.appendChild(v122Thumb(it,true));p.appendChild(w);
 }
 function v122Cards(){
-/* consolidated core and ordered post-render hooks */
+/* consolidated: ordered core and post-processing */
+
 let __cvResult;cvCore:{
 
   document.querySelectorAll('#v83-upnext .v83-upcard[data-item-id],#v33-continue-list .v33-cont[data-item-id]').forEach(function(c){v122Wrap(c,CATALOG_BY_ID[c.getAttribute('data-item-id')]);});
@@ -14194,13 +14228,8 @@ function v124Gaps(eps,s,n,rec){
   for(var i=idx+1;i<aired.length;i++)if(v21EpWatched(rec,aired[i].s,aired[i].n))return [];
   return aired.slice(0,idx).filter(function(e){return !v21EpWatched(rec,e.s,e.n);});
 }
-var v124OrigToggle=v21ToggleEpisode;
-v21ToggleEpisode=function(item,eps,s,n,on,quiet){
-  var was=false;try{was=v21EpWatched(v21TvRec(item.id,false),s,n);}catch(e){}
-  var r=v124OrigToggle.apply(this,arguments);
-  try{if(on&&!was&&!quiet&&!v124NoAsk(item.id)&&!document.getElementById('v124-yes')){var g=v124Gaps(eps,s,n,v21TvRec(item.id,false));if(g.length)v124Ask(item,eps,g,s,n);}}catch(e){}
-  return r;
-};
+
+
 function v124Ask(item,eps,gaps,s,n){
   var S=v85Full('v124-fill','Tick earlier episodes');if(!S)return;
   var box=v83El('div','v85-box',null,S.ov),bar=v83El('div','v85-bar',null,box);v83El('strong',null,'✅ Tick earlier episodes?',bar);
@@ -14680,7 +14709,7 @@ function v130ToolCards(){
 
 
 
-/* Maintenance tools retained from v131. */
+/* Maintenance tools: fail-closed pre-import snapshot and read-only diagnostics. */
 const CV_RECOVERY_KEY='afcv_preimport_v131';
 function cvSaveRecovery(reason){const envelope={version:1,reason:String(reason),at:Date.now(),payload:fullBackupPayload()},text=JSON.stringify(envelope);try{localStorage.setItem(CV_RECOVERY_KEY,text);if(localStorage.getItem(CV_RECOVERY_KEY)!==text)throw Error('verification');}catch(e){throw Error('Import stopped: could not save the recovery backup. Download a full backup and free browser storage before trying again.');}return envelope.at;}
 function cvRecoveryDownload(){let e;try{e=JSON.parse(localStorage.getItem(CV_RECOVERY_KEY)||'null');}catch(x){}if(!e||!e.payload){showToast('No pre-import recovery backup saved yet.');return;}downloadJSON(e.payload,'cinevault-pre-import-'+new Date(e.at).toISOString().replace(/[:.]/g,'-')+'.json');}
@@ -14692,7 +14721,11 @@ check('Backup serialises and has profiles',()=>JSON.parse(JSON.stringify(fullBac
 check('Episode data contains positive episode numbers',()=>Object.values(v21.tv[v21Uid()]||{}).every(r=>Object.values(r.watched||{}).every(a=>Array.isArray(a)&&a.every(n=>Number.isInteger(n)&&n>0))));
 check('Finished titles are excluded from Up Next',()=>v83UpNextRows().every(r=>!getUserItemState(r.item.id).watched));
 check('Trakt import handles an empty account',()=>{let p=v125Build({movies:[],shows:[],watch:[],rate:[],coll:[]});return p.add.length===0&&p.partial.length===0&&p.own.length===0;});
-check('Provider implementations are available',()=>typeof resolveTVmazeShow==='function'&&typeof loadTVmazeEpisodes==='function'&&typeof v21ResolveShow==='function'&&typeof v21LoadEpisodes==='function');return out;}
+check('Provider implementations are available',()=>typeof resolveTVmazeShow==='function'&&typeof loadTVmazeEpisodes==='function'&&typeof v21ResolveShow==='function'&&typeof v21LoadEpisodes==='function');
+check('Setup-status rows build',()=>Array.isArray(v113Rows())&&v113Rows().every(r=>Array.isArray(r)&&r.length>=3));
+check('Episode tick prompt finds earlier gaps',()=>{const eps=[1,2,3].map(n=>({s:1,n,airstamp:Date.now()-864e5*(9-n)}));return v124Gaps(eps,1,3,{watched:{}}).length===2;});
+check('Visibility events use one dispatcher',()=>Array.isArray(__cvVisHandlers)&&__cvVisHandlers.length>0);
+return out;}
 function cvOpenDiagnostics(){const S=v85Full('cv-maintenance','App diagnostics and recovery');if(!S)return;const box=v83El('div','v85-box',null,S.ov),bar=v83El('div','v85-bar',null,box);v83El('strong',null,'App diagnostics and recovery',bar);v83Btn('Close','v83-cbtn',()=>S.close(),bar);v83El('p','v83-sm','Read-only local checks. These do not contact Trakt or Simkl or verify live sync.',box);const st=v83El('p','v83-sm',null,box),list=v83El('div',null,null,box);st.setAttribute('role','status');v83Btn('Run self-test','v83-cbtn',()=>{list.replaceChildren();let tests=cvSelfTests();st.textContent=tests.filter(x=>x.ok).length+' of '+tests.length+' checks passed.';tests.forEach(t=>v83El('p','v83-sm',(t.ok?'PASS: ':'CHECK: ')+t.name,list));},box).id='cv-run-tests';v83El('p','v83-sm','One pre-import backup is retained on this browser, replaced by the next import or sync. Download it then use the existing full-backup restore. Keep external backups too.',box);v83Btn('Download pre-import backup','v83-cbtn',cvRecoveryDownload,box);}
 function cvMaintenanceCard(){const b=document.getElementById('v100-close');if(!b||document.getElementById('cv-maintenance-open'))return;const box=b.closest('.v85-box');if(!box)return;const c=v83El('div','v95-pick',null,box);v83El('p','v95-pick-t','App diagnostics and recovery',c);v83Btn('Open diagnostics','v83-cbtn',cvOpenDiagnostics,c).id='cv-maintenance-open';}
 if (document.readyState === 'loading') {
@@ -14918,7 +14951,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
 <script id="v81-help-js">
 (function(){
   if(window.CineVaultHelp)return;
-  var VERSION='v132',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
+  var VERSION='v133',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
   function $(s,r){return (r||document).querySelector(s);}
   function norm(s){return String(s).toLowerCase().replace(/[^\p{L}\p{N}\s+']/gu,' ');}
   var SYN={backup:['export','restore','download'],sync:['cloud','publish'],user:['profile'],stars:['rating'],star:['rating'],movie:['film'],tv:['show'],password:['token'],phone:['mobile']};

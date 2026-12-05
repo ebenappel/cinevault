@@ -1,11 +1,16 @@
-CineVault v132 - maintenance only
+CineVault v133 - maintenance release (no feature changes)
 
-Consolidated nine function pipelines, removing 14 captured wrapper layers. Replaced capture/reassignment in episode resolution, episode loading and multi-provider search with explicitly named provider helpers. Return values, early exits and hook ordering retained.
+Includes all v131/v132 maintenance work: local self-test, fail-closed pre-import snapshot, consolidated Tools/cards/Up Next/Family/detail/setup/streaming-detail layers.
+New in v133:
+- Setup-status row extension merged into its function (v113Rows).
+- Tick-earlier prompt merged into episode toggling (v21ToggleEpisode).
+- Poster-update hook merged into rememberPoster.
+- Legacy AI aliases removed (v88BaseQs/v88BaseAI call named functions).
+- Eight separate visibility listeners now register through one ordered dispatcher; failures are isolated per handler.
+- Self-test expanded to 11 checks.
 
-Read-only diagnostics and fail-closed browser-local pre-import snapshot retained. No intentional data schema, profile, catalogue, viewing or provider-priority changes.
+Verification: Node syntax; Chromium phone viewport with 5 Dec backup; old-vs-new behaviour comparison for episode toggle prompt, setup rows, poster hook, catalogue/family/watch screens and statistics matched. 11/11 self-tests passed; no page errors; recovery snapshot and simulated quota failure tested.
 
-Validation: Node syntax check; Android-sized Chromium startup using 5 December backup; 8/8 diagnostics; zero page errors in tested navigation. Compared catalogue, family, watch text and statistics against baseline: matched. Plan contains asynchronous insertion differences; Discover recommendation ordering varies. These were not claimed as pixel-identical parity.
+Not changed/inspected only: eight MutationObservers, twenty interval timers (including a 1.5-second Plan patch timer), keyboard/popstate listeners and legacy v88 AI functions. Live Trakt/Simkl and long-running imports were not tested; provider requests were blocked in tests.
 
-Remaining captured wrappers: setup-status row extension (v114OrigRows), tick-earlier prompt around episode toggle (v124OrigToggle). Other older extension mechanisms have not all been migrated. This is not a complete rewrite. Live service calls were blocked during tests; real sync and exhaustive import regression not verified.
-
-Install: replace index.html and sw.js in existing GitHub Pages repository. Keep an external full backup. Run Library Tools > App diagnostics and recovery > Run self-test after installing.
+Install: replace index.html and sw.js in the existing repository. Keep an external full backup. Run Library Tools > App diagnostics and recovery > Run self-test.
