@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-<!-- CineVault v141 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
+<!-- CineVault v143 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
   <meta charset="UTF-8" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' https: blob: data:; frame-src https:; worker-src 'self' blob:; manifest-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
 
-<meta name="cinevault-build" content="v141|2026-12-05" />
+<meta name="cinevault-build" content="v143|2026-12-05" />
 <script id="cv-activity">
 (function(){
-  window.CINEVAULT_BUILD={version:'v141',date:'2026-12-05'};
+  window.CINEVAULT_BUILD={version:'v143',date:'2026-12-05'};
   var A=window.__cvActivity={timers:{},obs:new Set(),keys:[],pops:[]};
   var si=window.setInterval,ci=window.clearInterval;
   window.setInterval=function(fn,ms){var id=si.apply(this,arguments);A.timers[id]=(ms|0);return id;};
@@ -95,7 +95,7 @@
   <meta name="description" content="CineVault Studio: watchlists, family recommendations, rewatches, Australian discovery and portable profiles." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <title>Appel Family CineVault — Studio 10.5 (v141)</title>
+  <title>Appel Family CineVault — Studio 10.5 (v143)</title>
   <link rel="preconnect" href="https://api.tvmaze.com" crossorigin /><link rel="dns-prefetch" href="https://itunes.apple.com" /><script>
 (function () {
   'use strict';
@@ -2515,6 +2515,7 @@ html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
               ✨ Discover 8 New Titles
             </button>
           </div>
+          <label class="flex items-start gap-2 text-xs text-slate-300"><input id="ai-blend-family" type="checkbox" class="rounded accent-rose-500 mt-0.5" /><span>👨‍👩‍👧 Blend every family profile on this phone (movie night). Uses everyone's loved, liked, rewatched and disliked titles; only genres and title names are sent, never names.</span></label>
           <div class="flex flex-wrap gap-1.5">
             <button type="button" data-mood="Witty detective & buddy procedurals like Psych, Monk & White Collar" class="ai-mood-chip pill-sleek px-3 py-1 rounded-full text-[11px] font-semibold">🕵️ Witty Procedurals</button>
             <button type="button" data-mood="Completed, binge-ready sci-fi & space opera series like Firefly, Andor & The Orville" class="ai-mood-chip pill-sleek px-3 py-1 rounded-full text-[11px] font-semibold">🚀 Completed Sci-Fi Binges</button>
@@ -2753,7 +2754,7 @@ html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
     </section>
 
   </main>
-<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v141). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
+<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled. A shared family Gemini key is built in for AI suggestions and quizzes; paste your own under AI settings to replace it. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v143). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
 
   <!-- ===================== DETAIL / PREVIEW MODAL ===================== -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden">
@@ -6193,109 +6194,7 @@ modal.classList.remove('hidden');
       return ranked.slice(0, 8).map(r => r.item);
     }
 
-    async function runAiWebDiscover() {
-      const statusEl = document.getElementById('ai-discover-status');
-      const grid = document.getElementById('ai-discover-grid');
-      const mood = document.getElementById('ai-mood-input').value.trim();
-      const onlySubs = document.getElementById('rec-only-subs').checked;
-      const onlyBinge = document.getElementById('rec-only-binge').checked;
-      const prof = getActiveProfile();
-
-      const lovedTitles = [];
-      const rewatchedTitles = [];
-      FULL_CATALOG.forEach(item => {
-        const st = getUserItemState(item.id);
-        if ((st.watchCount || 0) >= 2) rewatchedTitles.push(`${item.title} (${escv(st.watchCount)}x)`);
-        else if (st.sentiment === 'loved') lovedTitles.push(item.title);
-      });
-
-      statusEl.classList.remove('hidden');
-      statusEl.innerHTML = `<span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-200">✨ Curating 8 fresh recommendations tailored to ${esc(prof.name)}...</span>`;
-      grid.innerHTML = '';
-
-      const apiKey = geminiKey;
-      if (!apiKey) {
-        await new Promise(r => setTimeout(r, 320));
-        uiState.aiResults = getFallbackCuratedDiscoveries(mood, onlySubs, onlyBinge, prof.subs || []);
-        statusEl.textContent='Curated picks from the bundled recommendation pool — not a live AI request.';statusEl.classList.remove('hidden');
-        renderDiscoveredExternalCards(uiState.aiResults, grid, true);
-        enrichExternalPosters(uiState.aiResults, grid);
-        return;
-      }
-
-      const existingSample = FULL_CATALOG.slice(0, 90).map(x => x.title).join(', ');
-      const prompt = `Recommend 8 great TV shows, anime, or movies that are NOT already in this list: [${existingSample}].
-User profile: ${prof.name}.
-Rewatched favorites: ${rewatchedTitles.slice(0, 12).join(', ') || 'Psych, Brooklyn 99, Firefly, Stargate'}.
-Loved titles: ${lovedTitles.slice(0, 15).join(', ') || 'Chuck, White Collar, The Good Place, Edge of Tomorrow'}.
-${mood ? 'Specific mood/request: ' + mood : ''}
-${onlyBinge ? 'For TV/Anime, ONLY recommend completed, fully released binge-ready series.' : ''}
-${onlySubs && prof.subs.length ? 'Prioritize titles streaming in Australia on: ' + prof.subs.join(', ') : ''}
-Use Australian streaming platform codes from: NF (Netflix), DP (Disney+), PV (Prime Video), HM (HBO Max), ST (Stan), BG (Binge), PP (Paramount+), AT (Apple TV+), CR (Crunchyroll), BB (BritBox), FT (Free-to-Air AU), RB (Rent/Buy).`;
-
-      const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(geminiModel) + ':generateContent';
-
-      const payload = {
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: 'ARRAY',
-            items: {
-              type: 'OBJECT',
-              properties: {
-                title: { type: 'STRING' },
-                type: { type: 'STRING' },
-                year: { type: 'INTEGER' },
-                genres: { type: 'ARRAY', items: { type: 'STRING' } },
-                imdb: { type: 'NUMBER' },
-                rt: { type: 'STRING' },
-                mc: { type: 'INTEGER' },
-                streams: { type: 'ARRAY', items: { type: 'STRING' } },
-                releaseStatus: { type: 'STRING' },
-                seasons: { type: 'STRING' },
-                synopsis: { type: 'STRING' },
-                reason: { type: 'STRING' }
-              },
-              required: ['title', 'type', 'year', 'genres', 'imdb', 'streams', 'releaseStatus', 'synopsis', 'reason']
-            }
-          }
-        }
-      };
-
-      try {
-        let response = null;
-        for (let attempt = 0; attempt < 2; attempt++) {
-          response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-            body: JSON.stringify(payload)
-          });
-          if (response.ok) break;
-          await new Promise(r => setTimeout(r, 800 * Math.pow(2, attempt)));
-        }
-        if (!response || !response.ok) throw new Error('Google AI returned ' + (response ? 'HTTP ' + response.status : 'no response'));
-
-        const data = await response.json();
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        const parsed = JSON.parse(rawText || '[]');
-        uiState.aiResults = sanitiseAiResults(parsed);
-
-        if (uiState.aiResults.length === 0) {
-          uiState.aiResults = getFallbackCuratedDiscoveries(mood, onlySubs, onlyBinge, prof.subs || []);
-        }
-        statusEl.classList.add('hidden');
-        renderDiscoveredExternalCards(uiState.aiResults, grid, true);
-        enrichExternalPosters(uiState.aiResults, grid);
-      } catch (err) {
-        uiState.aiResults = getFallbackCuratedDiscoveries(mood, onlySubs, onlyBinge, prof.subs || []);
-        statusEl.textContent = 'AI request failed (' + String(err.message || err).slice(0, 120) + '). Showing curated picks instead.'; statusEl.classList.remove('hidden');
-        renderDiscoveredExternalCards(uiState.aiResults, grid, true);
-        enrichExternalPosters(uiState.aiResults, grid);
-      }
-    }
-
-
+    
     // =========================================================================
     // ONLINE SEARCH ENGINE (v13): multi-source, partial-failure aware, type-correct
     // =========================================================================
@@ -7041,17 +6940,20 @@ Use Australian streaming platform codes from: NF (Netflix), DP (Disney+), PV (Pr
     var BACKUP_INTERVAL_MS = v83BackupMs();
     const BACKUP_SNOOZE_MS = 3 * 24 * 60 * 60 * 1000;
     let geminiKey = StorageService.read(LS_GEMINI_KEY, '');
+    const GEMINI_BUILTIN_KEY = 'AQ.Ab8RN6LuY_x_odE6yvHJXiHw6LCR9ITCoPEmX02DmZf4IK-avw';
+    let geminiIsBuiltin = false;
     let geminiModel = StorageService.read(LS_GEMINI_MODEL, DEFAULT_GEMINI_MODEL);
     if (typeof geminiKey !== 'string') geminiKey = '';
+    if (!geminiKey && GEMINI_BUILTIN_KEY) { geminiKey = GEMINI_BUILTIN_KEY; geminiIsBuiltin = true; }
     if (typeof geminiModel !== 'string' || !/^[a-z0-9][a-z0-9._-]{2,60}$/i.test(geminiModel)) geminiModel = DEFAULT_GEMINI_MODEL;
-    function validGeminiKey(value) { return /^AIza[0-9A-Za-z_-]{35}$/.test(value); }
+    function validGeminiKey(value) { return /^(AIza[0-9A-Za-z_-]{35}|AQ\.[0-9A-Za-z_-]{20,100})$/.test(String(value)); }
     function bindAiSettingsUI() {
       const key = document.getElementById('ai-gemini-key');
       const model = document.getElementById('ai-gemini-model');
       const remember = document.getElementById('ai-gemini-remember');
       const state = document.getElementById('ai-key-state');
-      const refresh = () => { state.textContent = geminiKey ? 'Gemini key active (' + geminiModel + '). Suggestions are generated by Google’s AI.' : 'No key: suggestions come from the bundled curated pool.'; };
-      model.value = geminiModel; remember.checked = !!geminiKey; refresh();
+      const refresh = () => { state.textContent = geminiKey ? (geminiIsBuiltin ? 'The family Gemini key is built in (' + geminiModel + '). Paste your own key to replace it.' : 'Gemini key active (' + geminiModel + '). Suggestions are generated by Google’s AI.') : 'No key: suggestions come from the bundled curated pool.'; };
+      model.value = geminiModel; remember.checked = !!geminiKey && !geminiIsBuiltin; refresh();
       const testBtn = document.getElementById('btn-ai-test-key');
       if (testBtn) testBtn.onclick = () => cvRunConnTest('gemini', testBtn);
       cvConnRefreshLines();
@@ -7063,10 +6965,10 @@ Use Australian streaming platform codes from: NF (Netflix), DP (Disney+), PV (Pr
         geminiKey = value; geminiModel = chosen;
         StorageService.write(LS_GEMINI_KEY, remember.checked ? value : '');
         StorageService.write(LS_GEMINI_MODEL, chosen);
-        key.value = ''; refresh(); cvConnForget('gemini'); showToast('AI discovery enabled');
+        geminiIsBuiltin = false; key.value = ''; refresh(); cvConnForget('gemini'); showToast('AI discovery enabled');
       };
       document.getElementById('btn-ai-clear-key').onclick = () => {
-        geminiKey = ''; StorageService.write(LS_GEMINI_KEY, ''); key.value = ''; remember.checked = false; refresh(); cvConnForget('gemini'); showToast('AI key removed');
+        geminiKey = GEMINI_BUILTIN_KEY; geminiIsBuiltin = !!GEMINI_BUILTIN_KEY; StorageService.write(LS_GEMINI_KEY, ''); key.value = ''; remember.checked = false; refresh(); cvConnForget('gemini'); showToast(GEMINI_BUILTIN_KEY ? 'Your key was removed. The family key is in use.' : 'AI key removed');
       };
     }
     function sanitiseAiResults(rows) {
@@ -9290,7 +9192,7 @@ function xData(host){
  const skClientId=()=>String(skGet(SK_CFG,{}).clientId||'');
  let skAbort=null,skBusy=false,skMsg='';
  async function skRaw(path,o={}){const cid=skClientId();if(!/^[A-Za-z0-9_-]{16,128}$/.test(cid))throw Error('Enter your Simkl Client ID first');
-  const u=new URL(SK_BASE+path);if(o.auth!==false||o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','141');}
+  const u=new URL(SK_BASE+path);if(o.auth!==false||o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','143');}
   Object.entries(o.params||{}).forEach(([k,v])=>u.searchParams.set(k,v));const headers={};if(o.token)headers.Authorization='Bearer '+o.token;let body;if(o.form){body=new URLSearchParams(o.form);}
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),30000);try{const res=await fetch(u,{method:o.method||'GET',headers,body,signal:ctl.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});let data=null;try{data=await res.json();}catch(e){cvLog(e,"skRaw:6258");}return {status:res.status,ok:res.ok,data,retry:res.headers.get('Retry-After')};}
   catch(e){throw Error(e.name==='AbortError'?'Simkl took too long to respond':'Could not reach Simkl. Check your connection, or whether a browser setting is blocking the request.');}finally{clearTimeout(timer);}}
@@ -9529,7 +9431,7 @@ function bindE23(){
    const p=e23node('div',null,m);
    p.className='cinema-surface rounded-2xl p-4 space-y-3';
    p.style.cssText='max-width:900px;margin:auto';
-   e23node('h2','Leaving soon · Australia · v141',p).id='e23-heading';
+   e23node('h2','Leaving soon · Australia · v143',p).id='e23-heading';
    e23button(p,'Close',()=>{m.classList.add('hidden');btn.focus();});
    e23node('div',null,p).id='e23-body';
  m.addEventListener('keydown',e=>{if(e.key==='Escape'){m.classList.add('hidden');btn.focus();}if(e.key==='Tab'){const focus=[...m.querySelectorAll('button,input,select,a[href]')].filter(n=>!n.disabled&&n.getClientRects().length);const first=focus[0],last=focus[focus.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
@@ -11490,11 +11392,12 @@ function v69InitNL(){
       else showToast(n+' match'+(n===1?'':'es'));bar.hidden=true;
     };
     var x=v69Node('button','btn-sleek px-3 rounded-xl text-xs','Not now',bar);x.type='button';x.onclick=function(){bar.hidden=true;last=text;};
+    if(geminiKey&&r.left.length)cvNlAskButton(bar,text);
     bar.hidden=false;
   }
   orig.addEventListener('input',function(){
     clearTimeout(timer);var text=orig.value;
-    timer=setTimeout(function(){if(!text.trim()||text===last){if(!text.trim())bar.hidden=true;return;}var r=v69Parse(text);if(r.intent)show(r,text);else bar.hidden=true;},350);
+    timer=setTimeout(function(){if(!text.trim()||text===last){if(!text.trim())bar.hidden=true;return;}var r=v69Parse(text);if(r.intent)show(r,text);else if(geminiKey&&cvNlWords(text)>=3)cvNlOffer(bar,text);else bar.hidden=true;},350);
   });
 }
 function v69ArrKey(){return 'cv69_arrdata_'+getActiveProfile().uid;}
@@ -15314,7 +15217,7 @@ function v109SaveSt(s){var all=v109Ls(V109K.auto,{});all[getActiveProfile().uid]
 function v109Err(kind,msg){var e=new Error(msg);e.kind=kind;return e;}
 async function v109Raw(path,o){
   o=o||{};var cid=v109Cid();if(!/^[A-Za-z0-9_-]{16,128}$/.test(cid))throw v109Err('config','Simkl Client ID is missing');
-  var u=new URL('https://api.simkl.com'+path);if(o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','141');}
+  var u=new URL('https://api.simkl.com'+path);if(o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','143');}
   Object.keys(o.params||{}).forEach(function(k){u.searchParams.set(k,o.params[k]);});
   var headers={};if(o.token)headers.Authorization='Bearer '+o.token;var body=o.form?new URLSearchParams(o.form):undefined;
   var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort();},45000),res,data=null;
@@ -15669,7 +15572,7 @@ function v108HeadBtns(hb){
   var c=v83Btn('🍿 Fair night','btn-sleek px-3 py-2 rounded-xl text-xs font-bold',v108OpenFair,hb);c.id='v108-open-fair';v109Paint();
 }
 
-var V109SW="/* CineVault v141 service worker (generated by the app). Keeps the app itself available offline (network first, saved copy as fallback), plus alerts, notification taps, the morning digest and offline help pictures. */\nvar SHELL='cv-shell-v141',HELP=[];for(var i=1;i<=25;i++)HELP.push('help/help-'+(i<10?'0':'')+i+'.webp');\nfunction shellUrl(){return new URL('index.html',self.registration.scope).href;}\nself.addEventListener('install',function(e){e.waitUntil((async function(){try{var c=await caches.open('cv-help-1');await Promise.all(HELP.map(function(u){return c.add(u).catch(function(){});}));}catch(x){}try{var s=await caches.open(SHELL);await s.add(new Request(shellUrl(),{cache:'reload'}));}catch(x){}self.skipWaiting();})());});\nself.addEventListener('activate',function(e){e.waitUntil((async function(){try{var ks=await caches.keys();await Promise.all(ks.filter(function(k){return (k.indexOf('cv-help-')===0&&k!=='cv-help-1')||(k.indexOf('cv-shell-')===0&&k!==SHELL);}).map(function(k){return caches.delete(k);}));}catch(x){}await self.clients.claim();})());});\nself.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(r.mode==='navigate'&&u.origin===self.location.origin){e.respondWith(fetch(r).then(function(res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(SHELL).then(function(cc){cc.put(shellUrl(),cp);}).catch(function(){});}return res;}).catch(function(){return caches.match(shellUrl()).then(function(m){return m||Response.error();});}));return;}if(u.origin!==self.location.origin||u.pathname.indexOf('/help/help-')<0||u.pathname.slice(-5)!=='.webp')return;e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open('cv-help-1').then(function(c){c.put(r,cp);});}return res;});}));});\nself.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'CineVault',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||d.convId||'cinevault',data:{convId:d.convId||''}}));});\nself.addEventListener('notificationclick',function(e){e.notification.close();var convId=(e.notification.data||{}).convId||'';e.waitUntil((async function(){var all=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(var i=0;i<all.length;i++){if('focus' in all[i]){await all[i].focus();if(convId)all[i].postMessage({type:'open-chat',convId:convId});return;}}if(self.clients.openWindow)await self.clients.openWindow('./'+(convId?'#chat='+encodeURIComponent(convId):''));})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-digest')return;e.waitUntil((async function(){var c=await caches.open('cv-digest-v1'),u=new URL('cv-digest.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json(),n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');var list=(d.days&&d.days[k])||[];if(!list.length||n.getHours()<5||d.shown===k)return;d.shown=k;await c.put(u,new Response(JSON.stringify(d)));await self.registration.showNotification('Airing today',{body:list.slice(0,4).map(function(x){return x.title+' '+x.label;}).join(', ')+(list.length>4?' and '+(list.length-4)+' more':''),icon:'icon-192.png',tag:'cv-digest'});})());});\n";
+var V109SW="/* CineVault v143 service worker (generated by the app). Keeps the app itself available offline (network first, saved copy as fallback), plus alerts, notification taps, the morning digest and offline help pictures. */\nvar SHELL='cv-shell-v143',HELP=[];for(var i=1;i<=25;i++)HELP.push('help/help-'+(i<10?'0':'')+i+'.webp');\nfunction shellUrl(){return new URL('index.html',self.registration.scope).href;}\nself.addEventListener('install',function(e){e.waitUntil((async function(){try{var c=await caches.open('cv-help-1');await Promise.all(HELP.map(function(u){return c.add(u).catch(function(){});}));}catch(x){}try{var s=await caches.open(SHELL);await s.add(new Request(shellUrl(),{cache:'reload'}));}catch(x){}self.skipWaiting();})());});\nself.addEventListener('activate',function(e){e.waitUntil((async function(){try{var ks=await caches.keys();await Promise.all(ks.filter(function(k){return (k.indexOf('cv-help-')===0&&k!=='cv-help-1')||(k.indexOf('cv-shell-')===0&&k!==SHELL);}).map(function(k){return caches.delete(k);}));}catch(x){}await self.clients.claim();})());});\nself.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(r.mode==='navigate'&&u.origin===self.location.origin){e.respondWith(fetch(r).then(function(res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(SHELL).then(function(cc){cc.put(shellUrl(),cp);}).catch(function(){});}return res;}).catch(function(){return caches.match(shellUrl()).then(function(m){return m||Response.error();});}));return;}if(u.origin!==self.location.origin||u.pathname.indexOf('/help/help-')<0||u.pathname.slice(-5)!=='.webp')return;e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open('cv-help-1').then(function(c){c.put(r,cp);});}return res;});}));});\nself.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'CineVault',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||d.convId||'cinevault',data:{convId:d.convId||''}}));});\nself.addEventListener('notificationclick',function(e){e.notification.close();var convId=(e.notification.data||{}).convId||'';e.waitUntil((async function(){var all=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(var i=0;i<all.length;i++){if('focus' in all[i]){await all[i].focus();if(convId)all[i].postMessage({type:'open-chat',convId:convId});return;}}if(self.clients.openWindow)await self.clients.openWindow('./'+(convId?'#chat='+encodeURIComponent(convId):''));})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-digest')return;e.waitUntil((async function(){var c=await caches.open('cv-digest-v1'),u=new URL('cv-digest.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json(),n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');var list=(d.days&&d.days[k])||[];if(!list.length||n.getHours()<5||d.shown===k)return;d.shown=k;await c.put(u,new Response(JSON.stringify(d)));await self.registration.showNotification('Airing today',{body:list.slice(0,4).map(function(x){return x.title+' '+x.label;}).join(', ')+(list.length>4?' and '+(list.length-4)+' more':''),icon:'icon-192.png',tag:'cv-digest'});})());});\n";
 function v109Manifest(abs){var page=location.href.split('#')[0].split('?')[0];return {name:'Appel Family CineVault',short_name:'CineVault',description:'Your family’s private movie and TV vault',start_url:abs?page:'./',scope:abs?page.replace(/[^\/]*$/,''):'./',display:'standalone',background_color:'#121313',theme_color:'#121313',icons:[],share_target:{action:abs?page:'./',method:'GET',params:{title:'title',text:'text',url:'url'}}};}
 function v109Icon(sz){
     return new Promise(function(res){
@@ -16860,6 +16763,10 @@ check('Background activity is tracked',()=>{const a=cvActivity();return a.timers
 check('Silent-error log records and clears',()=>{const t=cvErrors().total;cvLog(new Error('self-test'),'cv:selftest');const ok=cvErrors().total===t+1&&cvErrors().entries.some(e=>e.ctx==='cv:selftest');cvErrorsForget('cv:selftest');return ok&&cvErrors().total===t&&!cvErrors().entries.some(e=>e.ctx==='cv:selftest');});
 check('Visibility events use one dispatcher',()=>Array.isArray(__cvVisHandlers)&&__cvVisHandlers.length>0);
 check('Connection status lines never show a key',()=>{const t=cvConnLine('tmdb')+cvConnLine('gemini');return typeof t==='string'&&(!geminiKey||t.indexOf(geminiKey)<0)&&(!tmdbCredential||t.indexOf(tmdbCredential)<0)&&!!document.getElementById('btn-ai-test-key')&&!!document.getElementById('btn-online-test-key');});
+check('Gemini key check accepts AIza and AQ. keys only',()=>validGeminiKey('AIza'+'A'.repeat(35))&&validGeminiKey('AQ.'+'a'.repeat(50))&&!validGeminiKey('AQ.short')&&!validGeminiKey('hello')&&!validGeminiKey('AQ.'+'a'.repeat(50)+' x')&&!validGeminiKey(''));
+check('AI suggestions are confirmed only on an exact title match',()=>{const mk=(t,y,f)=>({item:{title:t,altTitles:[],year:y,form:f},source:{id:'tmdb'}});const ai={title:'Dune',type:'movie',year:2021};return !!cvMatchSuggestion(ai,[mk('Dune',2021,'film')])&&!cvMatchSuggestion(ai,[mk('Dune: Part Two',2024,'film')])&&!cvMatchSuggestion(ai,[mk('Dune',1984,'film')])&&!cvMatchSuggestion(ai,[mk('Dune',2021,'series')]);});
+check('AI prompts hold no names and no built-in favourites',()=>{const t=cvTasteFor([{userData:{}}]),p=cvDiscoverPrompt(t,{mood:'',onlyBinge:false,subs:[]}),all=p.system+p.user,nm=String(getActiveProfile().name||'');return !t.hasSignal&&!/Chuck|White Collar|Good Place|Edge of Tomorrow/.test(all)&&(nm.length<3||all.indexOf(nm)<0);});
+check('AI filter reader keeps only allowed values',()=>{const r=cvNlClean({type:'bogus',status:'watched',stream:'ZZ',sort:'hack',minImdb:99,yearFrom:1800,quickBinge:'yes',quickMySubs:true,keywords:['Psych','<script>',7]});return r.filters.status==='watched'&&r.filters.quickMySubs===true&&!('type' in r.filters)&&!('stream' in r.filters)&&!('sort' in r.filters)&&!('minImdb' in r.filters)&&!('yearFrom' in r.filters)&&!('quickBinge' in r.filters)&&r.words.indexOf('Psych')>=0&&r.words.every(w=>!/[<>]/.test(w));});
 return out;}
 
 const CV_CONN_KEY = 'afcv_conn_status_v141';
@@ -16869,7 +16776,7 @@ function cvConnForget(which) { try { const o = cvConnLoad(); delete o[which]; lo
 function cvConnClean(text, secret) {
   let s = String(text === null || text === undefined ? '' : text).replace(/[\u0000-\u001f\u007f]/g, ' ');
   if (secret && secret.length > 6) s = s.split(secret).join('…');
-  return s.replace(/AIza[0-9A-Za-z_-]{20,}/g, '…').replace(/\s+/g, ' ').slice(0, 170).trim();
+  return s.replace(/AIza[0-9A-Za-z_-]{20,}/g, '…').replace(/AQ\.[0-9A-Za-z_-]{20,}/g, '…').replace(/\s+/g, ' ').slice(0, 170).trim();
 }
 async function cvConnFetch(url, opt) {
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000), t0 = performance.now();
@@ -16921,8 +16828,8 @@ async function cvTestGemini() {
 function cvConnLine(which) {
   const tm = which === 'tmdb', has = tm ? !!tmdbCredential : !!geminiKey, r = cvConnLoad()[which];
   if (!has) return tm ? 'TMDB: no credential saved (search uses the free public catalogues).' : 'Gemini: no key saved (suggestions use the built-in pool).';
-  const base = tm ? 'TMDB: credential saved (' + (tmdbCredential.length > 40 ? 'read access token' : 'API key') + ')' : 'Gemini: key saved · model ' + geminiModel;
-  const stale = !r || !r.at || (!tm && r.model !== geminiModel) || (tm && r.kind && r.kind !== (tmdbCredential.length > 40 ? 'read access token' : 'API key'));
+  const base = tm ? 'TMDB: credential saved (' + (tmdbCredential.length > 40 ? 'read access token' : 'API key') + ')' : 'Gemini: ' + (geminiIsBuiltin ? 'family key built in' : 'your own key saved') + ' · model ' + geminiModel;
+  const stale = !r || !r.at || (!tm && (r.model !== geminiModel || r.own !== !geminiIsBuiltin)) || (tm && r.kind && r.kind !== (tmdbCredential.length > 40 ? 'read access token' : 'API key'));
   if (stale) return base + ' · not tested yet.';
   return base + ' · last test ' + (r.ok ? 'PASSED ' : 'FAILED ') + v85Ago(r.at) + ': ' + r.msg;
 }
@@ -16935,6 +16842,7 @@ async function cvRunConnTest(which, btn) {
   try { r = await (which === 'tmdb' ? cvTestTmdb() : cvTestGemini()); }
   catch (e) { cvLog(e, 'cvRunConnTest'); r = { ok: false, code: 'error', ms: 0, at: Date.now(), msg: 'The test could not run: ' + cvConnClean(e && e.message, '') }; }
   r.msg = cvConnClean(r.msg, which === 'tmdb' ? tmdbCredential : geminiKey);
+  if (which === 'gemini') r.own = !geminiIsBuiltin;
   if (r.code !== 'nokey') cvConnSave(which, r);
   cvConnRefreshLines();
   if (r.code === 'nokey') document.querySelectorAll('[data-cv-conn="' + which + '"]').forEach(el => { el.textContent = r.msg; });
@@ -16947,6 +16855,216 @@ function cvConnPanel(box) {
     const p = v83El('p', 'v83-sm', cvConnLine(w), box); p.setAttribute('data-cv-conn', w); p.setAttribute('role', 'status'); p.setAttribute('aria-live', 'polite');
     const b = v83Btn('Test ' + (w === 'tmdb' ? 'TMDB' : 'Gemini'), 'v83-cbtn', () => cvRunConnTest(w, b), box); b.id = 'cv-test-' + w;
   });
+}
+
+/* ===== v143: Google AI that is verified, personal and understands plain English ===== */
+async function cvGeminiJson(payload, timeoutMs, attempts) {
+  if (!geminiKey) throw new Error('No Google AI key');
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(geminiModel) + ':generateContent', n = attempts || 2;
+  let last = null;
+  for (let i = 0; i < n; i++) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), timeoutMs || 25000);
+    try {
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey }, body: JSON.stringify(payload), signal: ctl.signal });
+      if (res.ok) {
+        const data = await res.json(), c = data && data.candidates && data.candidates[0];
+        const text = c && c.content && c.content.parts && c.content.parts[0] && c.content.parts[0].text;
+        return JSON.parse(text || 'null');
+      }
+      last = new Error('Google AI returned HTTP ' + res.status);
+      if (res.status !== 429 && res.status < 500) break;
+    } catch (e) { last = (e && e.name === 'AbortError') ? new Error('Google AI took too long to answer') : e; }
+    finally { clearTimeout(timer); }
+    if (i < n - 1) await new Promise(r => setTimeout(r, 800 * Math.pow(2, i)));
+  }
+  throw last || new Error('Google AI request failed');
+}
+function cvShuffled(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function cvTasteFor(profiles) {
+  const g = {}, ty = {}, dec = {}, loved = new Set(), rew = new Set(), liked = new Set(), dis = new Set();
+  let seen = 0;
+  (FULL_CATALOG || []).forEach(item => {
+    let id; try { id = canonicalId(item.id); } catch (e) { return; }
+    profiles.forEach(p => {
+      const st = p && p.userData && p.userData[id]; if (!st) return;
+      let w = 0;
+      if (st.sentiment === 'loved') w += 3; else if (st.sentiment === 'liked') w += 2; else if (st.sentiment === 'disliked') w -= 3;
+      if (st.watched) { w += 1; seen++; }
+      if ((st.watchCount || 0) >= 2) w += Math.min(3, st.watchCount - 1);
+      if (!st.watched && st.want) w += 0.5;
+      if (!w) return;
+      (item.genres || []).forEach(x => { g[x] = (g[x] || 0) + w; });
+      ty[item.type] = (ty[item.type] || 0) + w;
+      const d = Math.floor((item.year || 0) / 10) * 10; if (d >= 1950) dec[d] = (dec[d] || 0) + w;
+      if (st.sentiment === 'disliked') dis.add(item.title);
+      else if ((st.watchCount || 0) >= 2) rew.add(item.title);
+      else if (st.sentiment === 'loved') loved.add(item.title);
+      else if (st.sentiment === 'liked') liked.add(item.title);
+    });
+  });
+  const top = (o, n, fmt) => Object.entries(o).filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, n).map(e => fmt ? fmt(e[0]) : e[0]);
+  const tn = { movie: 'movies', tv: 'TV series', anime: 'anime' };
+  const t = { genres: top(g, 6), types: top(ty, 3, k => tn[k] || k), decades: top(dec, 3, k => k + 's'),
+    loved: cvShuffled([...loved]).slice(0, 20), rewatched: cvShuffled([...rew]).slice(0, 15), liked: cvShuffled([...liked]).slice(0, 15), disliked: cvShuffled([...dis]).slice(0, 10), seen };
+  t.hasSignal = t.genres.length > 0 || t.loved.length + t.rewatched.length + t.liked.length > 0;
+  return t;
+}
+function cvDiscoverPrompt(t, o) {
+  const system = 'You recommend films, TV series and anime for a family viewing app used in Australia. Only recommend real titles that were released before ' + new Date().toISOString().slice(0, 10) + '. Use each title\'s exact official English title and the year it first released. If you are not certain a title exists, leave it out. Never suggest two titles from the same franchise. Give each a one-sentence reason that refers to the viewer\'s tastes. Return exactly 12 suggestions.';
+  const p = [];
+  if (t.hasSignal) {
+    p.push('Taste summary, strongest first. Genres: ' + (t.genres.join(', ') || 'mixed') + '. Formats: ' + (t.types.join(', ') || 'mixed') + '. Decades: ' + (t.decades.join(', ') || 'mixed') + '.');
+    if (t.loved.length) p.push('Loved: ' + t.loved.join('; ') + '.');
+    if (t.rewatched.length) p.push('Watched more than once: ' + t.rewatched.join('; ') + '.');
+    if (t.liked.length) p.push('Liked: ' + t.liked.join('; ') + '.');
+    if (t.disliked.length) p.push('Did not like (avoid similar): ' + t.disliked.join('; ') + '.');
+    p.push('The app already removes anything in the viewer\'s library, so do not worry about repeats.');
+  } else p.push('This viewer has no rating history yet. Suggest widely acclaimed titles with broad family appeal across several genres.');
+  if (o.blend) p.push('The suggestions are for a family watching together, so choose titles most of them would enjoy.');
+  if (o.mood) p.push('Specific request: ' + String(o.mood).slice(0, 240));
+  if (o.onlyBinge) p.push('For TV and anime, only recommend completed, fully released series.');
+  if (o.subs && o.subs.length) p.push('Prefer titles available in Australia on: ' + o.subs.join(', ') + '.');
+  return { system, user: p.join('\n') };
+}
+const CV_VERIFY_IDS = ['tvmaze', 'tmdb', 'anilist'];
+function cvFormOk(item, kind) { if (kind === 'movie') return item.form === 'film'; if (kind === 'tv') return item.form === 'series'; return true; }
+function cvMatchSuggestion(ai, cands) {
+  const key = foldTitle(ai.title);
+  const rank = c => { const k = ONLINE_PRIORITY.indexOf(c.source.id); return k < 0 ? 99 : k; };
+  return cands.slice().sort((a, b) => rank(a) - rank(b)).find(c => cvFormOk(c.item, ai.type) && titleKeys(c.item).includes(key) && (!c.item.year || !ai.year || Math.abs(c.item.year - ai.year) <= 1)) || null;
+}
+async function cvVerifyOne(ai, signal) {
+  const sources = ONLINE_SOURCES.filter(s => CV_VERIFY_IDS.includes(s.id) && (!s.needsKey || tmdbCredential) && s.types.includes(ai.type));
+  if (!sources.length) return { state: 'unchecked' };
+  let ok = 0; const cands = [];
+  await Promise.all(sources.map(async s => { try { const items = await s.run([ai.title], makeSourceContext(signal, ai.type, s, true)); ok++; (items || []).forEach(item => cands.push({ item, source: s })); } catch (e) { /* counted as unchecked below */ } }));
+  if (!ok) return { state: 'unchecked' };
+  const hit = cvMatchSuggestion(ai, cands);
+  return hit ? { state: 'verified', item: hit.item, label: hit.source.label } : { state: 'notfound' };
+}
+async function cvVerifyAll(rows, signal, onProgress) {
+  const out = new Array(rows.length); let next = 0, done = 0;
+  const worker = async () => { while (next < rows.length) { const i = next++; try { out[i] = await cvVerifyOne(rows[i], signal); } catch (e) { out[i] = { state: 'unchecked' }; } done++; if (onProgress) onProgress(done, rows.length); } };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  return out;
+}
+const CV_AI_SUFFIX = ' · AI suggestion: scores and availability are not verified';
+function cvApplyVerified(ai, v) {
+  const it = v.item, reason = String(ai.reason || '').replace(CV_AI_SUFFIX, '');
+  return Object.assign({}, ai, { title: it.title || ai.title, year: it.year || ai.year, type: it.type || ai.type, genres: it.genres && it.genres.length ? it.genres : ai.genres,
+    posterUrl: it.posterUrl || ai.posterUrl || '', synopsis: it.synopsis || ai.synopsis, externalIds: it.externalIds || {}, sources: [v.label],
+    status: it.statusKnown && it.status ? it.status : ai.status, verified: true, reason: reason + ' · Title confirmed on ' + v.label + '; scores and availability are not from the AI' });
+}
+async function runAiWebDiscover() {
+  const statusEl = document.getElementById('ai-discover-status'), grid = document.getElementById('ai-discover-grid');
+  const mood = document.getElementById('ai-mood-input').value.trim();
+  const onlySubs = document.getElementById('rec-only-subs').checked, onlyBinge = document.getElementById('rec-only-binge').checked;
+  const blendEl = document.getElementById('ai-blend-family'), blend = !!(blendEl && blendEl.checked);
+  const prof = getActiveProfile(), profiles = blend ? Object.keys(profilesStore).map(k => profilesStore[k]) : [prof];
+  const subCodes = [...new Set([].concat(...profiles.map(p => (p && p.subs) || [])))];
+  const say = text => { statusEl.classList.remove('hidden'); statusEl.textContent = text; };
+  const fallback = text => { uiState.aiResults = getFallbackCuratedDiscoveries(mood, onlySubs, onlyBinge, subCodes); say(text); renderDiscoveredExternalCards(uiState.aiResults, grid, true); enrichExternalPosters(uiState.aiResults, grid); };
+  grid.innerHTML = '';
+  if (!geminiKey) { say('✨ Choosing from the bundled recommendation pool…'); await new Promise(r => setTimeout(r, 320)); fallback('Curated picks from the bundled recommendation pool — not a live AI request.'); return; }
+  say('✨ Asking Google AI for suggestions' + (blend ? ' for the whole family' : '') + '…');
+  try {
+    const taste = cvTasteFor(profiles), names = onlySubs ? subCodes.map(c => (AU_PLATFORMS[c] || {}).name).filter(Boolean) : [];
+    const pr = cvDiscoverPrompt(taste, { mood, onlyBinge, subs: names, blend });
+    const payload = { systemInstruction: { parts: [{ text: pr.system }] }, contents: [{ parts: [{ text: pr.user }] }],
+      generationConfig: { responseMimeType: 'application/json', responseSchema: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
+        title: { type: 'STRING' }, type: { type: 'STRING', enum: ['movie', 'tv', 'anime'] }, year: { type: 'INTEGER' }, genres: { type: 'ARRAY', items: { type: 'STRING' } },
+        releaseStatus: { type: 'STRING' }, seasons: { type: 'STRING' }, synopsis: { type: 'STRING' }, reason: { type: 'STRING' } }, required: ['title', 'type', 'year', 'reason'] } } } };
+    const parsed = await cvGeminiJson(payload, 25000, 2);
+    const all = sanitiseAiResults(parsed), rows = all.filter(r => !findInUserDatabase(r));
+    const owned = all.length - rows.length;
+    if (!rows.length) { fallback('Google AI only suggested titles you already have, so here are curated picks instead.'); return; }
+    say('Checking ' + rows.length + ' suggestions against TMDB, TVMaze and AniList…');
+    const ctl = new AbortController(), guard = setTimeout(() => ctl.abort(), 15000);
+    let res; try { res = await cvVerifyAll(rows, ctl.signal, (d, n) => say('Checking suggestions against TMDB, TVMaze and AniList… ' + d + ' of ' + n)); } finally { clearTimeout(guard); }
+    const keep = [], unchecked = []; let notFound = 0;
+    rows.forEach((r, i) => {
+      const v = res[i] || { state: 'unchecked' };
+      if (v.state === 'verified') { const m = cvApplyVerified(r, v); if (!findInUserDatabase(m) && !keep.some(k => foldTitle(k.title) === foldTitle(m.title))) keep.push(m); }
+      else if (v.state === 'notfound') notFound++;
+      else unchecked.push(Object.assign({}, r, { reason: String(r.reason || '').replace(CV_AI_SUFFIX, '') + ' · Could not be checked just now, so treat this as unconfirmed' }));
+    });
+    let list = keep.slice(0, 8);
+    if (list.length < 4 && unchecked.length) list = list.concat(unchecked.slice(0, 8 - list.length));
+    if (!list.length) { fallback('Google AI’s suggestions could not be confirmed, so here are curated picks instead.'); return; }
+    uiState.aiResults = list;
+    const shownUnchecked = list.filter(x => !x.verified).length;
+    say('✨ ' + list.length + ' suggestion' + (list.length === 1 ? '' : 's') + ': ' + (list.length - shownUnchecked) + ' confirmed on TMDB, TVMaze or AniList' + (shownUnchecked ? ', ' + shownUnchecked + ' unconfirmed' : '') + (notFound ? '; ' + notFound + ' removed because no source knew them' : '') + (owned ? '; ' + owned + ' already in your library' : '') + '.');
+    renderDiscoveredExternalCards(list, grid, true);
+    enrichExternalPosters(list, grid);
+  } catch (err) {
+    fallback('AI request failed (' + cvConnClean(err && err.message || err, geminiKey) + '). Showing curated picks instead.');
+  }
+}
+/* ---- plain-English search, read by Google AI only when you tap Ask AI ---- */
+const CV_NL_SORTS = ['imdb', 'rt', 'mc', 'rewatches', 'year_desc', 'mystars'];
+const CV_NL_STATUS = { unwatched: 'Unwatched', watched: 'Watched', want: 'On my watchlist', loved: 'Loved', liked: 'Liked', disliked: 'Didn’t like', owned: 'Owned', rewatched: 'Rewatched', 'track-watching': 'Watching', 'track-hold': 'On hold', 'track-dropped': 'Dropped' };
+const CV_NL_SORTNAME = { imdb: 'Best IMDb first', rt: 'Best Rotten Tomatoes first', mc: 'Best Metacritic first', rewatches: 'Most rewatched first', year_desc: 'Newest first', mystars: 'My ratings first' };
+function cvNlClean(o) {
+  const f = {}, chips = []; let words = [];
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return { filters: f, chips, words };
+  if (['movie', 'tv', 'anime'].indexOf(o.type) >= 0) { f.type = o.type; chips.push({ movie: 'Movies', tv: 'TV shows', anime: 'Anime' }[o.type]); }
+  if (typeof o.status === 'string' && Object.prototype.hasOwnProperty.call(CV_NL_STATUS, o.status)) { f.status = o.status; chips.push(CV_NL_STATUS[o.status]); }
+  if (o.release === 'Binge-Ready' || o.release === 'Ongoing') { f.release = o.release; chips.push(o.release === 'Ongoing' ? 'Ongoing' : 'Binge-ready'); }
+  if (typeof o.genre === 'string') { const gl = v69Genres(), k = gl.findIndex(x => x.toLowerCase() === o.genre.trim().toLowerCase()); if (k >= 0) { f.genre = gl[k]; chips.push(gl[k]); } }
+  if (typeof o.stream === 'string') { const c = o.stream.trim().toUpperCase(); if (Object.prototype.hasOwnProperty.call(AU_PLATFORMS, c)) { f.stream = c; chips.push('On ' + AU_PLATFORMS[c].name); } }
+  if (typeof o.sort === 'string' && CV_NL_SORTS.indexOf(o.sort) >= 0) { f.sort = o.sort; chips.push(CV_NL_SORTNAME[o.sort]); }
+  if (typeof o.minImdb === 'number' && isFinite(o.minImdb) && o.minImdb >= 5 && o.minImdb <= 9.5) { f.minImdb = Math.round(o.minImdb * 10) / 10; chips.push('IMDb ' + f.minImdb + '+'); }
+  const yr = new Date().getFullYear();
+  if (Number.isInteger(o.yearFrom) && o.yearFrom >= 1950 && o.yearFrom <= yr) { f.yearFrom = o.yearFrom; chips.push('From ' + o.yearFrom); }
+  if (o.quickMySubs === true) { f.quickMySubs = true; chips.push('On my services'); }
+  if (o.quickBinge === true) { f.quickBinge = true; chips.push('Binge-ready'); }
+  if (o.quickRewatched === true) { f.quickRewatched = true; chips.push('Rewatched'); }
+  if (Array.isArray(o.keywords)) words = o.keywords.filter(w => typeof w === 'string').map(w => w.replace(/[^\p{L}\p{N}' -]+/gu, ' ').replace(/\s+/g, ' ').trim()).filter(w => w.length >= 2 && w.length <= 30).slice(0, 3);
+  return { filters: f, chips: chips.filter((c, i) => chips.indexOf(c) === i), words };
+}
+async function cvNlAsk(text) {
+  const yr = new Date().getFullYear(), genres = v69Genres().join(', ');
+  const plats = Object.keys(AU_PLATFORMS).map(c => c + ' = ' + AU_PLATFORMS[c].name).join('; ');
+  const payload = { systemInstruction: { parts: [{ text: 'You turn a family member\'s request about what to watch into filters for a catalogue app. Use only the allowed values. Leave a field out when the request does not say it. Never invent titles. Put words into keywords only for a specific title, actor or character name the request mentions.' }] },
+    contents: [{ parts: [{ text: 'Request: "' + String(text).slice(0, 200).replace(/"/g, "'") + '"\nCurrent year: ' + yr + '\nAllowed genres: ' + genres + '\nStreaming codes: ' + plats }] }],
+    generationConfig: { responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: {
+      type: { type: 'STRING', enum: ['movie', 'tv', 'anime'] }, status: { type: 'STRING', enum: Object.keys(CV_NL_STATUS) }, release: { type: 'STRING', enum: ['Binge-Ready', 'Ongoing'] },
+      genre: { type: 'STRING' }, stream: { type: 'STRING' }, sort: { type: 'STRING', enum: CV_NL_SORTS }, minImdb: { type: 'NUMBER' }, yearFrom: { type: 'INTEGER' },
+      quickMySubs: { type: 'BOOLEAN' }, quickBinge: { type: 'BOOLEAN' }, quickRewatched: { type: 'BOOLEAN' }, keywords: { type: 'ARRAY', items: { type: 'STRING' } } } } } };
+  return cvNlClean(await cvGeminiJson(payload, 20000, 1));
+}
+function cvNlWords(text) { return String(text || '').trim().split(/\s+/).filter(Boolean).length; }
+function cvNlApply(r, bar) {
+  const s = r.words.join(' '); v69ApplyFilters(r.filters, s);
+  let n = getFilteredCatalog().length;
+  if (n === 0 && s) { v69ApplyFilters(r.filters, ''); n = getFilteredCatalog().length; showToast(n ? 'No exact matches for “' + s + '”, so I dropped those words.' : 'Nothing in your library matches. Tap Reset to clear the filters.'); }
+  else showToast(n === 0 ? 'Nothing in your library matches. Tap Reset to clear the filters.' : n + ' match' + (n === 1 ? '' : 'es'));
+  bar.hidden = true;
+}
+function cvNlShow(bar, r, text) {
+  bar.replaceChildren();
+  if (!r.chips.length && !r.words.length) { v69Node('span', 'v69-nl-t', '✨ AI could not turn that into filters. Your words are still searched normally.', bar); }
+  else {
+    v69Node('span', 'v69-nl-t', '✨ AI read this as: ' + r.chips.join(' · ') + (r.words.length ? ' + “' + r.words.join(' ') + '”' : ''), bar);
+    const go = v69Node('button', 'btn-sleek-primary px-3 rounded-xl text-xs', 'Apply as filters', bar); go.type = 'button'; go.onclick = () => cvNlApply(r, bar);
+  }
+  const x = v69Node('button', 'btn-sleek px-3 rounded-xl text-xs', 'Not now', bar); x.type = 'button'; x.onclick = () => { bar.hidden = true; };
+  bar.hidden = false;
+}
+const CV_NL_CACHE = new Map();
+async function cvNlRun(bar, text, btn) {
+  if (btn) btn.disabled = true;
+  const key = foldTitle(text);
+  bar.replaceChildren(); v69Node('span', 'v69-nl-t', '✨ Asking Google AI to read “' + String(text).slice(0, 80) + '”…', bar); bar.hidden = false;
+  try { let r = CV_NL_CACHE.get(key); if (!r) { r = await cvNlAsk(text); CV_NL_CACHE.set(key, r); } cvNlShow(bar, r, text); }
+  catch (e) { bar.replaceChildren(); v69Node('span', 'v69-nl-t', 'AI could not read that (' + cvConnClean(e && e.message || e, geminiKey) + '). Your words are still searched normally.', bar); const x = v69Node('button', 'btn-sleek px-3 rounded-xl text-xs', 'OK', bar); x.type = 'button'; x.onclick = () => { bar.hidden = true; }; }
+}
+function cvNlAskButton(bar, text) { const b = v69Node('button', 'btn-sleek px-3 rounded-xl text-xs', '✨ Ask AI', bar); b.type = 'button'; b.onclick = () => cvNlRun(bar, text, b); return b; }
+function cvNlOffer(bar, text) {
+  bar.replaceChildren(); v69Node('span', 'v69-nl-t', '✨ Want Google AI to turn that into filters?', bar);
+  cvNlAskButton(bar, text);
+  const x = v69Node('button', 'btn-sleek px-3 rounded-xl text-xs', 'Not now', bar); x.type = 'button'; x.onclick = () => { bar.hidden = true; };
+  bar.hidden = false;
 }
 function cvOpenDiagnostics(){
     const S=v85Full('cv-maintenance','App diagnostics and recovery');
@@ -17213,7 +17331,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
 <script id="v81-help-js">
 (function(){
   if(window.CineVaultHelp)return;
-  var VERSION='v141',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
+  var VERSION='v143',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
   function $(s,r){return (r||document).querySelector(s);}
   function norm(s){return String(s).toLowerCase().replace(/[^\p{L}\p{N}\s+']/gu,' ');}
   var SYN={backup:['export','restore','download'],sync:['cloud','publish'],user:['profile'],stars:['rating'],star:['rating'],movie:['film'],tv:['show'],password:['token'],phone:['mobile']};
