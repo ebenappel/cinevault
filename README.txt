@@ -1,3 +1,3 @@
-CineVault v129 update
+CineVault v130 update
 
 Upload index.html and sw.js to the root of the ebenappel/cinevault repository, replacing the old ones. Icons and manifest are unchanged.
