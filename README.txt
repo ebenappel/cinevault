@@ -1,16 +1,12 @@
-CineVault v133 - maintenance release (no feature changes)
+CineVault v137 update
 
-Includes all v131/v132 maintenance work: local self-test, fail-closed pre-import snapshot, consolidated Tools/cards/Up Next/Family/detail/setup/streaming-detail layers.
-New in v133:
-- Setup-status row extension merged into its function (v113Rows).
-- Tick-earlier prompt merged into episode toggling (v21ToggleEpisode).
-- Poster-update hook merged into rememberPoster.
-- Legacy AI aliases removed (v88BaseQs/v88BaseAI call named functions).
-- Eight separate visibility listeners now register through one ordered dispatcher; failures are isolated per handler.
-- Self-test expanded to 11 checks.
+Install: upload index.html, sw.js AND the whole help folder to the root of the ebenappel/cinevault repository (replace the old index.html and sw.js).
+Then open the app, go to Library Tools > App diagnostics and recovery, confirm it says v137, and tap Run self-test (14 checks).
 
-Verification: Node syntax; Chromium phone viewport with 5 Dec backup; old-vs-new behaviour comparison for episode toggle prompt, setup rows, poster hook, catalogue/family/watch screens and statistics matched. 11/11 self-tests passed; no page errors; recovery snapshot and simulated quota failure tested.
-
-Not changed/inspected only: eight MutationObservers, twenty interval timers (including a 1.5-second Plan patch timer), keyboard/popstate listeners and legacy v88 AI functions. Live Trakt/Simkl and long-running imports were not tested; provider requests were blocked in tests.
-
-Install: replace index.html and sw.js in the existing repository. Keep an external full backup. Run Library Tools > App diagnostics and recovery > Run self-test.
+Changes since v136 (no new viewing features, behaviour unchanged):
+- Catalogue filter split into four rule groups plus a separate sort step.
+- v86Gen (quiz questions): each question type is its own function.
+- Automatic Trakt/Simkl catch-up run (v110Apply): split into pick, apply-one-title, and finish steps.
+- p27clean (departure feed check): header, sources and rows checked separately.
+- v92Change (apply scan results): one function per field group.
+- buildCardHTML: more of the card HTML moved into smaller pieces.
