@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-<!-- CineVault v137 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
+<!-- CineVault v139 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
   <meta charset="UTF-8" />
-<meta name="cinevault-build" content="v137|2026-12-05" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' https: blob: data:; frame-src https:; worker-src 'self' blob:; manifest-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+
+<meta name="cinevault-build" content="v139|2026-12-05" />
 <script id="cv-activity">
 (function(){
-  window.CINEVAULT_BUILD={version:'v137',date:'2026-12-05'};
+  window.CINEVAULT_BUILD={version:'v139',date:'2026-12-05'};
   var A=window.__cvActivity={timers:{},obs:new Set(),keys:[],pops:[]};
   var si=window.setInterval,ci=window.clearInterval;
   window.setInterval=function(fn,ms){var id=si.apply(this,arguments);A.timers[id]=(ms|0);return id;};
@@ -93,7 +95,7 @@
   <meta name="description" content="CineVault Studio: watchlists, family recommendations, rewatches, Australian discovery and portable profiles." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <title>Appel Family CineVault — Studio 10.5 (v137)</title>
+  <title>Appel Family CineVault — Studio 10.5 (v139)</title>
   <link rel="preconnect" href="https://api.tvmaze.com" crossorigin /><link rel="dns-prefetch" href="https://itunes.apple.com" /><script>
 (function () {
   'use strict';
@@ -182,9 +184,7 @@
     var s = document.createElement('script'); s.src = 'https://cdn.tailwindcss.com/3.4.17'; s.async = true;
     s.onerror = function () { window.__cvNoTw = 1; }; document.head.appendChild(s);
   })();</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" /></noscript>
+  <noscript></noscript>
   <script>
     (window.__cvT = window.__cvT || {}).tw = performance.now();
     window.tailwind = window.tailwind || {};
@@ -2744,7 +2744,7 @@ html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
     </section>
 
   </main>
-<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v137). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
+<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v139). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
 
   <!-- ===================== DETAIL / PREVIEW MODAL ===================== -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden">
@@ -4283,6 +4283,10 @@ window.__cvT&&(window.__cvT.app=performance.now());/* APP SOURCE: REGION INDEX (
         .replace(/'/g, '&#39;');
     }
 
+    function escv(v) {
+      return esc(v === null || v === undefined || v === false ? '' : String(v));
+    }
+
     function stripHtml(html) {
       return String(html || '')
         .replace(/<[^>]*>/g, ' ')
@@ -4301,7 +4305,7 @@ window.__cvT&&(window.__cvT.app=performance.now());/* APP SOURCE: REGION INDEX (
       if (local && local.synopsis) return local.synopsis;
       const genres = Array.isArray(item.genres) && item.genres.length ? item.genres.join(', ') : 'drama';
       const kind = item.type === 'movie' ? 'feature film' : (item.type === 'anime' ? 'animated series' : 'television series');
-      return `A ${item.year || ''} ${genres.toLowerCase()} ${kind} available to track and rate in your Appel Family CineVault.`.trim();
+      return `A ${escv(item.year || '')} ${genres.toLowerCase()} ${kind} available to track and rate in your Appel Family CineVault.`.trim();
     }
 
     function normTitle(str) {
@@ -5014,20 +5018,32 @@ return __cvResult;
       return true;
     }
 
-    function catalogPassesQuick(item, st, mySubs) {
+    function catalogPassesSubscription(item, mySubs) {
       if (uiState.quickMySubs && mySubs.length > 0) {
         if (!item.streams.some(s => mySubs.includes(s))) return false;
       }
       if (uiState.quickBinge) {
         if ((item.type !== 'tv' && item.type !== 'anime') || item.status !== 'Binge-Ready') return false;
       }
+      return true;
+    }
+
+    function catalogPassesFlags(item, st) {
       if (uiState.quickRewatched && (st.watchCount || 0) < 2) return false;
       if (uiState.quickTieIn && (!item.linkGroup || (LINK_GROUPS[item.linkGroup] || []).length < 2)) return false;
       if (uiState.quickFamilyRec && !st.recBy) return false;
       if (uiState.quickAdded && !item.isCustom) return false;
+      return true;
+    }
+
+    function catalogPassesRanges(item) {
       if (uiState.minImdb && (item.imdb || 0) < uiState.minImdb) return false;
       if (uiState.yearFrom && (item.year || 0) < uiState.yearFrom) return false;
       return true;
+    }
+
+    function catalogPassesQuick(item, st, mySubs) {
+      return catalogPassesSubscription(item, mySubs) && catalogPassesFlags(item, st) && catalogPassesRanges(item);
     }
 
     function catalogPassesSearch(item, st, q, leavingSet) {
@@ -5085,7 +5101,7 @@ return __cvResult;
               <div class="min-w-0 flex-1 space-y-1">
                 <div class="cv-title-block" data-open-detail="${esc(item.id)}">
                   <h3 class="cv-readable-title">${esc(item.title)}</h3>${v113OpenIcon(item)}
-                  <div class="cv-title-meta">${tInfo.label} · ${item.year}${v106CertTag(item)} · ${esc(item.genres.join(' • '))}${item.seasons ? ' • '+esc(item.seasons) : ''}${v107MatchTag(item)}</div>
+                  <div class="cv-title-meta">${tInfo.label} · ${escv(item.year)}${v106CertTag(item)} · ${esc(item.genres.join(' • '))}${item.seasons ? ' • '+esc(item.seasons) : ''}${v107MatchTag(item)}</div>
                 </div>
                 ${v33CardStatus(item, st)}
                 <div class="flex flex-wrap gap-1">
@@ -5100,7 +5116,7 @@ return __cvResult;
               ${cardPart5({item})}
 
               <div class="flex items-center gap-1.5 flex-wrap text-[11px] font-bold tabular-nums">
-                <span data-keep class="px-2 py-0.5 rounded-lg bg-amber-400/12 text-amber-300 border border-amber-400/25">★ IMDb ${item.imdb ? item.imdb.toFixed(1) : 'N/A'}</span>
+                <span data-keep class="px-2 py-0.5 rounded-lg bg-amber-400/12 text-amber-300 border border-amber-400/25">★ IMDb ${item.imdb ? Number(item.imdb).toFixed(1) : 'N/A'}</span>
                 ${cardPart6({item})}
                 ${cardPart7({st})}
                 ${cardPart8({st})}
@@ -5160,7 +5176,7 @@ function cardRewatchControls(c){
   return (st.watchCount || 0) >= 2
         ? `<div class="step-control rounded-xl border-amber-400/40 bg-amber-500/15 text-amber-200 text-[11px] font-extrabold tabular-nums">
              <button type="button" data-action="dec-watch" data-id="${esc(item.id)}" aria-label="${esc('Remove one rewatch: '+item.title)}" class="px-2 py-1">−</button>
-             <span class="px-1.5">🔁 ${st.watchCount}x</span>
+             <span class="px-1.5">🔁 ${escv(st.watchCount)}x</span>
              <button type="button" data-action="inc-watch" data-id="${esc(item.id)}" aria-label="${esc('Add one rewatch: '+item.title)}" class="px-2 py-1">+</button>
            </div>`
         : `<button type="button" data-action="rewatch-2x" data-id="${esc(item.id)}" title="Mark as rewatched (2x)" aria-label="${esc('Mark rewatched twice: '+item.title)}" aria-pressed="false" class="card-action-btn cv-toggle cv-rewatch">🔁 2x</button>`;
@@ -5173,7 +5189,7 @@ function cardPart1(c){
 
 function cardPart2(c){
   const {st} = c;
-  return (st.watchCount || 0) >= 2 ? `<span class="px-2 py-0.5 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-black shadow tabular-nums">🔁 ${st.watchCount}x</span>` : '';
+  return (st.watchCount || 0) >= 2 ? `<span class="px-2 py-0.5 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-black shadow tabular-nums">🔁 ${escv(st.watchCount)}x</span>` : '';
 }
 
 function cardPart3(c){
@@ -5217,7 +5233,7 @@ function cardPart9(c){
 
 function cardPart10(c){
   const {item} = c;
-  return item.mc ? `<span class="px-2 py-0.5 rounded-lg ${getMetacriticClass(item.mc)}">MC ${item.mc}</span>` : '';
+  return item.mc ? `<span class="px-2 py-0.5 rounded-lg ${getMetacriticClass(item.mc)}">MC ${escv(item.mc)}</span>` : '';
 }
 
 function cardPart11(c){
@@ -5468,7 +5484,12 @@ function cardPart17(c){
         `;
       }
 
-      return `
+      return `${bdSec1({backBtn, item, poster, tInfo, st})}${bdSec2({item, synopsisText, st})}${bdSec3({st})}${bdSec4({jwUrl, item, mySubs, universeSectionHtml, st})}`;
+
+    }
+function bdSec1(c) {
+  const {backBtn, item, poster, tInfo, st} = c;
+  return `
         <!-- Sticky Frosted Navigation Bar -->
         <div class="sticky top-0 z-20 bg-vault-900/95 backdrop-blur-xl border-b border-white/10 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           ${backBtn}
@@ -5491,7 +5512,7 @@ function cardPart17(c){
 
             <div class="space-y-2.5 flex-1 min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-[11px] font-bold text-slate-200">${tInfo.icon} ${tInfo.label} • ${item.year}</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-[11px] font-bold text-slate-200">${tInfo.icon} ${tInfo.label} • ${escv(item.year)}</span>
                 ${v106CertChip(item)}
                 ${(item.type === 'tv' || item.type === 'anime')
                   ? (item.status === 'Binge-Ready'
@@ -5504,12 +5525,16 @@ function cardPart17(c){
               <p class="text-xs text-slate-400 leading-relaxed">${esc(item.genres.join(' • '))}</p>
 
               ${st.recBy ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-xs font-bold text-amber-200">💡 Recommended by ${esc(st.recBy)}</div>` : ''}
-
+`;
+}
+function bdSec2(c) {
+  const {item, synopsisText, st} = c;
+  return `
               <!-- Unified 3-Column Critic Score Strip -->
               <div class="grid grid-cols-3 gap-1.5 pt-1 tabular-nums">
                 <div class="px-2.5 py-1.5 rounded-xl bg-amber-400/10 border border-amber-400/25 text-center">
                   <div class="text-[10px] font-semibold text-amber-300/80 uppercase">IMDb</div>
-                  <div class="text-xs sm:text-sm font-black text-amber-300">${item.imdb ? item.imdb.toFixed(1) : 'N/A'}</div>
+                  <div class="text-xs sm:text-sm font-black text-amber-300">${item.imdb ? Number(item.imdb).toFixed(1) : 'N/A'}</div>
                   ${item.altRating ? `<div class="text-[10px] font-semibold text-sky-300" title="Rating from ${esc(item.altRating.s)}, shown because IMDb is not available">${esc(item.altRating.s)} ${Number(item.altRating.v).toFixed(1)}</div>` : ''}
                 </div>
                 <div class="px-2.5 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-center">
@@ -5518,7 +5543,7 @@ function cardPart17(c){
                 </div>
                 <div class="px-2.5 py-1.5 rounded-xl ${item.mc ? getMetacriticClass(item.mc) : 'bg-vault-950 border border-white/10 text-slate-400'} text-center">
                   <div class="text-[10px] font-semibold opacity-80 uppercase">Metacritic</div>
-                  <div class="text-xs sm:text-sm font-black">${item.mc || '—'}</div>
+                  <div class="text-xs sm:text-sm font-black">${escv(item.mc || '—')}</div>
                 </div>
               </div>
             </div>
@@ -5540,7 +5565,11 @@ function cardPart17(c){
               ${st.watched ? `<span class="text-[11px] font-bold text-emerald-400">Logged in Vault</span>` : ''}
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-2 gap-2.5">`;
+}
+function bdSec3(c) {
+  const {st} = c;
+  return `
               <button type="button" data-modal-act="watched" aria-pressed="${st.watched ? 'true' : 'false'}"
                 class="btn-sleek cv-toggle cv-watched min-h-[44px]">${st.watched ? 'Watched' : 'Mark watched'}</button>
               <button type="button" data-modal-act="want" aria-pressed="${st.want ? 'true' : 'false'}"
@@ -5563,7 +5592,7 @@ function cardPart17(c){
                 <div class="step-control rounded-xl tabular-nums">
                   <button type="button" data-modal-step="-1" aria-label="Decrease watch count"
                     class="w-9 h-9 text-sm font-black text-slate-200">−</button>
-                  <span class="px-3 text-xs font-black text-amber-300">${st.watchCount || 0}x</span>
+                  <span class="px-3 text-xs font-black text-amber-300">${escv(st.watchCount || 0)}x</span>
                   <button type="button" data-modal-step="1" aria-label="Increase watch count"
                     class="w-9 h-9 text-sm font-black text-slate-200">+</button>
                 </div>
@@ -5575,7 +5604,11 @@ function cardPart17(c){
                     class="pill-sleek min-w-[40px] h-9 px-2.5 rounded-xl text-xs font-extrabold ${(st.watchCount || 0) === n ? 'bg-amber-500 text-slate-950 border-amber-300 shadow-[0_0_16px_-3px_rgba(245,158,11,0.55)]' : 'text-slate-300'}">
                     ${n}x
                   </button>
-                `).join('')}
+                `).join('')}`;
+}
+function bdSec4(c) {
+  const {jwUrl, item, mySubs, universeSectionHtml, st} = c;
+  return `
               </div>
             </div>
           </section>
@@ -5619,8 +5652,7 @@ function cardPart17(c){
           ` : ''}
         </div>
       `;
-
-    }
+}
 
     function openDetailModal(id, pushHistory) {
       const item = CATALOG_BY_ID[id];
@@ -5703,7 +5735,13 @@ function cardPart17(c){
 
       const modal = document.getElementById('detail-modal');
       const scrollEl = document.getElementById('detail-modal-scroll');
-      document.getElementById('detail-modal-body').innerHTML = `
+      document.getElementById('detail-modal-body').innerHTML = `${pmSec1({recBy, dbBannerHtml, genres, poster, rawItem, tInfo, normType, relStatus})}${pmSec2({rawItem, synopsisText, recBy, memberTags, memberState, activeProfName, existing, myActivityTags, myExistingState, jwUrl, streams})}${pmSec3({myExistingState, recBy, existing})}`;
+
+      bindPreviewModal({modal, scrollEl, existing, rawItem, recBy, onAddedCallback, options});
+    }
+function pmSec1(c) {
+  const {recBy, dbBannerHtml, genres, poster, rawItem, tInfo, normType, relStatus} = c;
+  return `
         <div class="sticky top-0 z-20 bg-vault-900/95 backdrop-blur-xl border-b border-white/10 px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
           <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-bold text-slate-300">
             ${recBy ? '👨‍👩‍👧‍👦 Family Recommendation Preview' : '✨ Discovery Title Preview'}
@@ -5721,12 +5759,16 @@ function cardPart17(c){
           </div>
           <div class="space-y-2 flex-1">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-[11px] font-bold text-slate-200">${tInfo.icon} ${tInfo.label} • ${rawItem.year || 2024}</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-[11px] font-bold text-slate-200">${tInfo.icon} ${tInfo.label} • ${escv(rawItem.year || 2024)}</span>
               ${previewPart2({normType, relStatus, rawItem})}
             </div>
             <h2 class="text-xl sm:text-2xl font-black text-white">${esc(rawItem.title)}</h2>
             <p class="text-xs text-slate-400">${esc(genres.join(' • '))}</p>
-            <div class="flex flex-wrap gap-2 pt-1 text-xs font-bold tabular-nums">
+            <div class="flex flex-wrap gap-2 pt-1 text-xs font-bold tabular-nums">`;
+}
+function pmSec2(c) {
+  const {rawItem, synopsisText, recBy, memberTags, memberState, activeProfName, existing, myActivityTags, myExistingState, jwUrl, streams} = c;
+  return `
               <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/30">${esc(rawItem.ratingSource || 'IMDb')} ${previewPart3({rawItem})}</span>
               ${previewPart4({rawItem})}
               ${previewPart5({rawItem})}
@@ -5757,7 +5799,11 @@ function cardPart17(c){
           </div>
           <div class="flex flex-wrap gap-1.5">
             <button type="button" data-prev-quick="watched" aria-pressed="${myExistingState && myExistingState.watched ? 'true' : 'false'}"
-              class="btn-sleek cv-toggle cv-watched">${myExistingState && myExistingState.watched ? 'Watched' : 'Mark watched'}</button>
+              class="btn-sleek cv-toggle cv-watched">${myExistingState && myExistingState.watched ? 'Watched' : 'Mark watched'}</button>`;
+}
+function pmSec3(c) {
+  const {myExistingState, recBy, existing} = c;
+  return `
             <button type="button" data-prev-quick="want" aria-pressed="${myExistingState && myExistingState.want ? 'true' : 'false'}"
               class="btn-sleek cv-toggle cv-want">${myExistingState && myExistingState.want ? 'On watchlist' : '+ Want'}</button>
             <button type="button" data-prev-quick="rewatch2x" aria-pressed="${myExistingState && (myExistingState.watchCount || 0) >= 2 ? 'true' : 'false'}"
@@ -5776,9 +5822,7 @@ function cardPart17(c){
         </div>
         </div>
       `;
-
-      bindPreviewModal({modal, scrollEl, existing, rawItem, recBy, onAddedCallback, options});
-    }
+}
 
 function previewMemberTags(memberState) {
 let memberTags = [];
@@ -5786,7 +5830,7 @@ if (memberState) {
         if (memberState.sentiment === 'loved') memberTags.push('❤️ Loved It');
         if (memberState.sentiment === 'liked') memberTags.push('👍 Liked It');
         if (memberState.sentiment === 'disliked') memberTags.push('👎 Didn\'t Like');
-        if ((memberState.watchCount || 0) >= 2) memberTags.push(`🔁 Rewatched ${memberState.watchCount}x`);
+        if ((memberState.watchCount || 0) >= 2) memberTags.push(`🔁 Rewatched ${escv(memberState.watchCount)}x`);
         if (memberState.want) memberTags.push('🔖 On Their Watchlist');
         if (memberState.watched && memberTags.length === 0) memberTags.push('✅ Watched');
       }
@@ -5799,10 +5843,10 @@ if (myExistingState) {
         if (myExistingState.sentiment === 'loved') myActivityTags.push('❤️ Loved');
         if (myExistingState.sentiment === 'liked') myActivityTags.push('👍 Liked');
         if (myExistingState.sentiment === 'disliked') myActivityTags.push('👎 Didn\'t Like');
-        if ((myExistingState.watchCount || 0) >= 2) myActivityTags.push(`🔁 Rewatched ${myExistingState.watchCount}x`);
+        if ((myExistingState.watchCount || 0) >= 2) myActivityTags.push(`🔁 Rewatched ${escv(myExistingState.watchCount)}x`);
         else if (myExistingState.watched) myActivityTags.push('✅ Watched');
         if (myExistingState.want) myActivityTags.push('🔖 On Your Watchlist');
-        if (myExistingState.recBy) myActivityTags.push(`💡 Rec'd by ${myExistingState.recBy}`);
+        if (myExistingState.recBy) myActivityTags.push(`💡 Rec'd by ${escv(myExistingState.recBy)}`);
       }
 return myActivityTags;
 }
@@ -5855,7 +5899,7 @@ function previewPart4(c){
 
 function previewPart5(c){
   const {rawItem} = c;
-  return rawItem.mc ? `<span class="px-2.5 py-1 rounded-lg ${getMetacriticClass(rawItem.mc)}">Metacritic ${rawItem.mc}</span>` : '';
+  return rawItem.mc ? `<span class="px-2.5 py-1 rounded-lg ${getMetacriticClass(rawItem.mc)}">Metacritic ${escv(rawItem.mc)}</span>` : '';
 }
 
 function previewPart6(c){
@@ -5925,7 +5969,7 @@ function previewPart10(c){
 
 function previewPart11(c){
   const {myExistingState} = c;
-  return myExistingState && (myExistingState.watchCount || 0) >= 2 ? `Rewatched (${myExistingState.watchCount}x)` : 'Rewatched 2x';
+  return myExistingState && (myExistingState.watchCount || 0) >= 2 ? `Rewatched (${escv(myExistingState.watchCount)}x)` : 'Rewatched 2x';
 }
 
 function previewPart12(c){
@@ -6096,7 +6140,7 @@ modal.classList.remove('hidden');
         if (item.linkGroup && favoredGroups.has(item.linkGroup)) score += 6;
 
         let reason = 'Critically acclaimed pick';
-        if (st.recBy) reason = `💡 Recommended by ${st.recBy}`;
+        if (st.recBy) reason = `💡 Recommended by ${escv(st.recBy)}`;
         else if (item.linkGroup && favoredGroups.has(item.linkGroup)) reason = '🔗 Same universe as a favorite';
         else if (matchedGenres.length > 0) reason = `Matches your ${matchedGenres.slice(0, 2).join(' & ')} favorites`;
 
@@ -6152,7 +6196,7 @@ modal.classList.remove('hidden');
       const rewatchedTitles = [];
       FULL_CATALOG.forEach(item => {
         const st = getUserItemState(item.id);
-        if ((st.watchCount || 0) >= 2) rewatchedTitles.push(`${item.title} (${st.watchCount}x)`);
+        if ((st.watchCount || 0) >= 2) rewatchedTitles.push(`${item.title} (${escv(st.watchCount)}x)`);
         else if (st.sentiment === 'loved') lovedTitles.push(item.title);
       });
 
@@ -7056,6 +7100,7 @@ Use Australian streaming platform codes from: NF (Netflix), DP (Disney+), PV (Pr
       if (typeof text !== 'string' || text.length > 20000000) throw new Error('Backup exceeds 20 MB');
       const raw = JSON.parse(text);
       if (!raw || raw.kind !== 'full-backup') throw new Error('This is not a full CineVault backup');
+      if (raw.schemaVersion !== undefined && (!Number.isInteger(raw.schemaVersion) || raw.schemaVersion < 1 || raw.schemaVersion > SCHEMA_VERSION)) throw new Error('This backup uses schema version ' + String(raw.schemaVersion).slice(0, 12) + ', which this version of CineVault cannot read');
       if (!Array.isArray(raw.profiles) || !raw.profiles.length || raw.profiles.length > 50) throw new Error('Backup must contain 1–50 profiles');
       const profiles = Object.create(null);
       raw.profiles.forEach(entry => {
@@ -8736,19 +8781,36 @@ function v24Workspace(raw){
  if(!v24Record(raw))return null;if(JSON.stringify(raw).length>3000000)throw Error('Workspace backup exceeds 3 MB');
  const out={users:{},mute:{},leaving:{},theme:['system','light','dark'].includes(raw.theme)?raw.theme:'system'};
  if(typeof raw.list==='string')out.list=raw.list.slice(0,80);if(typeof raw.listSearch==='string')out.listSearch=raw.listSearch.slice(0,200);
- for(const [uid,u] of Object.entries(v24Record(raw.users)?raw.users:{}).slice(0,50)){
+ v24WorkspaceUsers({raw, out});
+ v24WorkspaceMute({raw, out});
+ v24WorkspaceLeaving({raw, out});
+ return out;
+}
+function v24WorkspaceUsers(c) {
+  const {raw, out} = c;
+for(const [uid,u] of Object.entries(v24Record(raw.users)?raw.users:{}).slice(0,50)){
  if(!/^p_[A-Za-z0-9_-]{8,100}$/.test(uid)||!v24Record(u))continue;const clean={lists:{},tags:{},queue:[]};
  for(const [name,ids] of Object.entries(v24Record(u.lists)?u.lists:{}).slice(0,200))if(name.trim()&&name.length<=80&&!['__proto__','constructor','prototype'].includes(name)&&Array.isArray(ids))clean.lists[name]=[...new Set(ids.filter(v24Key))].slice(0,5000);
  for(const [id,tags] of Object.entries(v24Record(u.tags)?u.tags:{}).slice(0,6000))if(v24Key(id)&&Array.isArray(tags))clean.tags[id]=[...new Set(tags.filter(t=>typeof t==='string'&&t.trim()).map(t=>t.trim().slice(0,40)))].slice(0,50);
  if(Array.isArray(u.queue))clean.queue=[...new Set(u.queue.filter(v24Key))].slice(0,5000);out.users[uid]=clean;}
- for(const [id,v] of Object.entries(v24Record(raw.mute)?raw.mute:{}).slice(0,1000))if(v24Key(id)&&v===true)out.mute[id]=true;
- for(const [id,v] of Object.entries(v24Record(raw.leaving)?raw.leaving:{}).slice(0,6000))if(v24Key(id)&&v24Record(v)&&v24Day(v.date)&&xSafeUrl(v.source))out.leaving[id]={date:v.date,source:xSafeUrl(v.source)};
- return out;
+}
+function v24WorkspaceMute(c) {
+  const {raw, out} = c;
+for(const [id,v] of Object.entries(v24Record(raw.mute)?raw.mute:{}).slice(0,1000))if(v24Key(id)&&v===true)out.mute[id]=true;
+}
+function v24WorkspaceLeaving(c) {
+  const {raw, out} = c;
+for(const [id,v] of Object.entries(v24Record(raw.leaving)?raw.leaving:{}).slice(0,6000))if(v24Key(id)&&v24Record(v)&&v24Day(v.date)&&xSafeUrl(v.source))out.leaving[id]={date:v.date,source:xSafeUrl(v.source)};
 }
 function v24Expiry(raw){
  if(!v24Record(raw))return null;if(JSON.stringify(raw).length>4000000)throw Error('Expiry backup exceeds 4 MB');
  const cfg=v24Record(raw.config)?raw.config:{};const result={config:{mode:cfg.mode==='rapid'?'rapid':'direct',auto:cfg.auto===true,lastAuto:Number.isFinite(cfg.lastAuto)?Math.max(0,Math.min(Date.now(),cfg.lastAuto)):0},cache:{}};
- for(const [id,r] of Object.entries(v24Record(raw.cache)?raw.cache:{}).slice(0,6000)){
+ v24ExpiryCache({raw, result});
+ return result;
+}
+function v24ExpiryCache(c) {
+  const {raw, result} = c;
+for(const [id,r] of Object.entries(v24Record(raw.cache)?raw.cache:{}).slice(0,6000)){
  if(!v24Key(id)||!v24Record(r)||r.country!=='AU'||!Number.isFinite(r.checked)||r.checked<946684800000||r.checked>Date.now()+300000)continue;
  const records=[];
    for(const o of Array.isArray(r.records)?r.records.slice(0,100):[]){
@@ -8757,7 +8819,6 @@ function v24Expiry(raw){
      if(!at&&o.soon!==true)continue;
      records.push({service:o.service.slice(0,100),addon:typeof o.addon==='string'?o.addon.slice(0,100):'',type:o.type,scope:typeof o.scope==='string'?o.scope.slice(0,80):'Whole title',at,soon:o.soon===true,link:e23url(o.link)});}
  result.cache[id]={checked:r.checked,title:String(r.title||'').slice(0,200),year:Number.isInteger(r.year)?r.year:0,matched:r.matched===true,provider:'Streaming Availability API',country:'AU',records:r.matched===true?records:[],providerId:String(r.providerId||'').slice(0,100)};}
- return result;
 }
 function v24SydneyDay(ms){
  /* v46: one formatter, and results cached per minute (a day never changes inside a minute). */
@@ -9214,7 +9275,7 @@ function xData(host){
  const skClientId=()=>String(skGet(SK_CFG,{}).clientId||'');
  let skAbort=null,skBusy=false,skMsg='';
  async function skRaw(path,o={}){const cid=skClientId();if(!/^[A-Za-z0-9_-]{16,128}$/.test(cid))throw Error('Enter your Simkl Client ID first');
-  const u=new URL(SK_BASE+path);if(o.auth!==false||o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','51');}
+  const u=new URL(SK_BASE+path);if(o.auth!==false||o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','139');}
   Object.entries(o.params||{}).forEach(([k,v])=>u.searchParams.set(k,v));const headers={};if(o.token)headers.Authorization='Bearer '+o.token;let body;if(o.form){body=new URLSearchParams(o.form);}
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),30000);try{const res=await fetch(u,{method:o.method||'GET',headers,body,signal:ctl.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});let data=null;try{data=await res.json();}catch(e){cvLog(e,"skRaw:6258");}return {status:res.status,ok:res.ok,data,retry:res.headers.get('Retry-After')};}
   catch(e){throw Error(e.name==='AbortError'?'Simkl took too long to respond':'Could not reach Simkl. Check your connection, or whether a browser setting is blocking the request.');}finally{clearTimeout(timer);}}
@@ -9453,7 +9514,7 @@ function bindE23(){
    const p=e23node('div',null,m);
    p.className='cinema-surface rounded-2xl p-4 space-y-3';
    p.style.cssText='max-width:900px;margin:auto';
-   e23node('h2','Leaving soon · Australia · v137',p).id='e23-heading';
+   e23node('h2','Leaving soon · Australia · v139',p).id='e23-heading';
    e23button(p,'Close',()=>{m.classList.add('hidden');btn.focus();});
    e23node('div',null,p).id='e23-body';
  m.addEventListener('keydown',e=>{if(e.key==='Escape'){m.classList.add('hidden');btn.focus();}if(e.key==='Tab'){const focus=[...m.querySelectorAll('button,input,select,a[href]')].filter(n=>!n.disabled&&n.getClientRects().length);const first=focus[0],last=focus[focus.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
@@ -9523,13 +9584,43 @@ function p27CleanSources(raw) {
 const sources=raw.sources.map(s=>{if(!v24Record(s)||typeof s.id!=='string'||!/^[-a-z0-9_]{1,60}$/i.test(s.id)||!p27link(s.url)||!['ok','error','disabled','unverified'].includes(s.status))throw Error('Invalid source status');const checked=Date.parse(s.checkedAt);return {id:s.id,name:String(s.name||s.id).slice(0,150),url:p27link(s.url),status:s.status,checkedAt:Number.isFinite(checked)&&checked<=Date.now()+300000?new Date(checked).toISOString():null,note:String(s.note||'').slice(0,300)};});
 return sources;
 }
+function p27RowIdentityBad(r, ids) {
+  return !v24Record(r) || typeof r.title !== 'string' || !r.title.trim() || !ids.has(r.sourceId);
+}
+function p27RowServiceBad(r) {
+  return !['movie', 'tv', 'anime', 'unknown'].includes(r.type) || typeof r.service !== 'string' || !r.service.trim() || !p27link(r.sourceUrl) || !['exact', 'relative', 'unknown'].includes(r.dateKind);
+}
+function p27RowDate(r) {
+  const date = r.dateKind === 'exact' ? p27date(r.date) : '';
+  if (r.dateKind === 'exact' && !date) throw Error('Invalid departure date');
+  return date;
+}
+function p27CheckYear(r) {
+  if (r.year !== null && r.year !== undefined && (!Number.isInteger(r.year) || r.year < 1800 || r.year > 2200)) throw Error('Invalid release year');
+}
+function p27RowFields(r, date) {
+  return {title: r.title.trim().slice(0, 400), year: r.year || null, type: r.type, service: r.service.trim().slice(0, 100), scope: String(r.scope || 'Scope not specified').slice(0, 150), dateKind: r.dateKind, date, reportedText: String(r.reportedText || '').slice(0, 300), sourceId: r.sourceId, sourceUrl: p27link(r.sourceUrl), serviceUrl: p27link(r.serviceUrl), observedAt: null};
+}
+function p27ApplyRelativeDays(r, row) {
+  if (r.relativeDays !== undefined && r.relativeDays !== null) {
+    if (!Number.isInteger(r.relativeDays) || r.relativeDays < 0 || r.relativeDays > 400) throw Error('Invalid relative day count');
+    if (r.dateKind === 'relative') row.relativeDays = r.relativeDays;
+  }
+}
+function p27RowObserved(r) {
+  const observed = Date.parse(r.observedAt);
+  if (!Number.isFinite(observed) || observed > Date.now() + 300000 || observed < 946684800000) throw Error('Invalid observation timestamp');
+  return new Date(observed).toISOString();
+}
 function p27CleanItem(r, ids, seen, items) {
-if(!v24Record(r)||typeof r.title!=='string'||!r.title.trim()||!ids.has(r.sourceId)||!['movie','tv','anime','unknown'].includes(r.type)||typeof r.service!=='string'||!r.service.trim()||!p27link(r.sourceUrl)||!['exact','relative','unknown'].includes(r.dateKind))throw Error('Invalid departure row; cache not replaced');
- const date=r.dateKind==='exact'?p27date(r.date):'';if(r.dateKind==='exact'&&!date)throw Error('Invalid departure date');
- if(r.year!==null&&r.year!==undefined&&(!Number.isInteger(r.year)||r.year<1800||r.year>2200))throw Error('Invalid release year');
- const row={title:r.title.trim().slice(0,400),year:r.year||null,type:r.type,service:r.service.trim().slice(0,100),scope:String(r.scope||'Scope not specified').slice(0,150),dateKind:r.dateKind,date,reportedText:String(r.reportedText||'').slice(0,300),sourceId:r.sourceId,sourceUrl:p27link(r.sourceUrl),serviceUrl:p27link(r.serviceUrl),observedAt:null};
- if(r.relativeDays!==undefined&&r.relativeDays!==null){if(!Number.isInteger(r.relativeDays)||r.relativeDays<0||r.relativeDays>400)throw Error('Invalid relative day count');if(r.dateKind==='relative')row.relativeDays=r.relativeDays;}
- const observed=Date.parse(r.observedAt);if(!Number.isFinite(observed)||observed>Date.now()+300000||observed<946684800000)throw Error('Invalid observation timestamp');row.observedAt=new Date(observed).toISOString();const key=JSON.stringify([row.title.toLowerCase(),row.year,row.type,row.service,row.scope,row.date,row.reportedText,row.sourceId]);if(!seen.has(key)){seen.add(key);items.push(row);}
+  if (p27RowIdentityBad(r, ids) || p27RowServiceBad(r)) throw Error('Invalid departure row; cache not replaced');
+  const date = p27RowDate(r);
+  p27CheckYear(r);
+  const row = p27RowFields(r, date);
+  p27ApplyRelativeDays(r, row);
+  row.observedAt = p27RowObserved(r);
+  const key = JSON.stringify([row.title.toLowerCase(), row.year, row.type, row.service, row.scope, row.date, row.reportedText, row.sourceId]);
+  if (!seen.has(key)) { seen.add(key); items.push(row); }
 }
 function p27load(){const r=StorageService.read(P27KEY,{})||{};let snapshot=null;try{if(r.snapshot)snapshot=p27clean(r.snapshot);}catch(e){cvLog(e,"p27load:6573");}return {url:p27url(r.url)||p27url(P27_DEFAULT_URL),paused:r.paused===true,lastFetch:Number.isFinite(r.lastFetch)?r.lastFetch:0,snapshot};}
 let P27=p27load(),p27busy=false,p27error='',p27attempt=0,p27filter={q:'',service:'all',type:'all',days:'all',mine:'all',date:'all'},p27focus=null;
@@ -9783,18 +9874,36 @@ function v32Health(){
  const ago=ms=>{const m=Math.max(0,Math.round((now-ms)/60000));if(m<2)return 'just now';if(m<90)return m+' min ago';const h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago';};
  const o={level:'idle',icon:'ℹ️',label:'Not connected',line:'',details:[],action:''};
  if(!P27.url){o.line='No feed address is set, so no departure reports can load.';return o;}
- if(!feed){
-     const off83=navigator.onLine===false||/failed to fetch|networkerror|load failed|network request failed/i.test(String(p27error||'')),bad83=!!p27error&&!off83;
+ if(!feed)return v32HealthNoFeed({o});
+ let {gen, age, rows, titles, ok, bad, off} = v32HealthStats({feed, now});
+ let {level, reasons} = v32HealthLevel({ok, bad, feed, age, off, now});
+ v32HealthLine({o, level, gen, ago, titles, rows, ok, feed, reasons});
+ // v39: one visible line per source, plus services that have no source yet
+ v32HealthSources({o, feed, rows, ago, now});
+ v32HealthMissing({rows, o});
+ v32HealthAction({o, level, bad});
+ return o;
+}
+function v32HealthNoFeed(c) {
+  const {o} = c;
+const off83=navigator.onLine===false||/failed to fetch|networkerror|load failed|network request failed/i.test(String(p27error||'')),bad83=!!p27error&&!off83;
      o.level=bad83?'bad':'idle';
      o.icon=bad83?'❌':'⏳';
      o.label=bad83?'Feed unavailable':(off83?'Not reached yet':'Waiting for first download');
      o.line=bad83?p27error:(off83?'The departures feed could not be reached yet (offline or blocked). It retries automatically; tap Refresh feed when you are online.':'The app has not downloaded the departures feed yet.');
      o.action=p27error?'Check your internet connection, then use Refresh. If it keeps failing, the feed address or GitHub Pages may be down.':'';
-     return o;}
- const gen=Date.parse(feed.generatedAt),age=now-gen,rows=feed.items.filter(p27active);
+     return o;
+}
+function v32HealthStats(c) {
+  const {feed, now} = c;
+const gen=Date.parse(feed.generatedAt),age=now-gen,rows=feed.items.filter(p27active);
  const titles=new Set(rows.map(r=>r.title.toLowerCase()+'|'+r.type)).size;
  const ok=feed.sources.filter(x=>x.status==='ok'),bad=feed.sources.filter(x=>x.status==='error'),off=feed.sources.filter(x=>x.status!=='ok'&&x.status!=='error');
- let level='ok';const reasons=[];
+  return {gen, age, rows, titles, ok, bad, off};
+}
+function v32HealthLevel(c) {
+  const {ok, bad, feed, age, off, now} = c;
+let level='ok';const reasons=[];
  if(!ok.length){level='bad';reasons.push(bad.length?'every source is failing':'no source is switched on');}
  if(bad.length&&ok.length){level='warn';reasons.push(bad.length+' of '+feed.sources.length+' sources failing');}
  if(age>72*3600000){level='bad';reasons.push('feed is more than 3 days old');}
@@ -9803,22 +9912,33 @@ function v32Health(){
  if(off.length&&ok.length&&level==='ok'){level='warn';reasons.push(off.length+' source(s) not verified');}
  const stale=feed.sources.filter(x=>x.status==='ok'&&x.checkedAt&&now-Date.parse(x.checkedAt)>36*3600000);
  if(stale.length&&level==='ok'){level='warn';reasons.push(stale.map(x=>x.name).join(', ')+' not checked for over 36 hours');}
- o.level=level;o.icon=level==='ok'?'✅':level==='warn'?'⚠️':'❌';o.label=level==='ok'?'Healthy':level==='warn'?'Needs attention':'Not working';
+  return {level, reasons};
+}
+function v32HealthLine(c) {
+  const {o, level, gen, ago, titles, rows, ok, feed, reasons} = c;
+o.level=level;o.icon=level==='ok'?'✅':level==='warn'?'⚠️':'❌';o.label=level==='ok'?'Healthy':level==='warn'?'Needs attention':'Not working';
  o.line=o.label+' · feed published '+e23date(gen)+' ('+ago(gen)+') · '+titles+' title'+(titles===1?'':'s')+' ('+rows.length+' report'+(rows.length===1?'':'s')+') · '+ok.length+' of '+feed.sources.length+' source'+(feed.sources.length===1?'':'s')+' healthy'+(P27.lastFetch>0?' · app checked '+ago(P27.lastFetch):'');
  if(reasons.length)o.details.push('Why: '+reasons.join('; ')+'.');
  feed.sources.forEach(x=>o.details.push(x.name+' — '+x.status+(x.checkedAt?' · last good check '+e23date(Date.parse(x.checkedAt)):'')+(x.note?' · '+x.note:'')));
- // v39: one visible line per source, plus services that have no source yet
- o.sources=feed.sources.map(x=>{const n=rows.filter(r=>r.sourceId===x.id).length,t=x.checkedAt?Date.parse(x.checkedAt):NaN,fresh=Number.isFinite(t)?ago(t):null;
+}
+function v32HealthSources(c) {
+  const {o, feed, rows, ago, now} = c;
+o.sources=feed.sources.map(x=>{const n=rows.filter(r=>r.sourceId===x.id).length,t=x.checkedAt?Date.parse(x.checkedAt):NaN,fresh=Number.isFinite(t)?ago(t):null;
   const lvl=x.status==='error'?'bad':x.status==='ok'?((Number.isFinite(t)&&now-t>36*3600000)?'warn':'ok'):'idle';
   const word=x.status==='ok'?(lvl==='warn'?'healthy but not checked recently':'healthy'):x.status==='error'?'failing, showing last good reports':'switched off or not verified';
   let text=x.name+' — '+word+' · '+n+' active report'+(n===1?'':'s')+' · '+(fresh?'last good check '+fresh:'never checked');
   if(x.status==='error'&&x.note)text+=' · '+String(x.note).slice(0,140);
   return {name:x.name,status:x.status,level:lvl,icon:lvl==='ok'?'✅':lvl==='warn'?'⚠️':lvl==='bad'?'❌':'⚪',text,n};});
- const seen=new Set(rows.map(r=>String(r.service).toLowerCase()));
+}
+function v32HealthMissing(c) {
+  const {rows, o} = c;
+const seen=new Set(rows.map(r=>String(r.service).toLowerCase()));
  o.missing=['Binge','Disney+','Paramount+','HBO Max'].filter(n=>![...seen].some(sv=>sv.includes(n.toLowerCase().replace('+',''))));
- if(p27error)o.details.push('Last refresh error: '+p27error);
+}
+function v32HealthAction(c) {
+  const {o, level, bad} = c;
+if(p27error)o.details.push('Last refresh error: '+p27error);
  if(level!=='ok')o.action=bad.length?'The source site may have changed or be down. The app keeps showing the last good reports. Send the source note above to your assistant, or re-run the “Publish CineVault public departures” workflow on GitHub.':'Use Refresh. If it stays like this, re-run the “Publish CineVault public departures” workflow on GitHub.';
- return o;
 }
 function v32HealthNode(host){
  const h=v32Health(),box=document.createElement('div');box.className='v32-health v32-'+h.level;box.setAttribute('role','group');box.setAttribute('aria-label','Departures feed health');
@@ -10081,7 +10201,16 @@ function v34Ago(ms){const d=Math.floor((Date.now()-ms)/86400000);if(d<=0){const 
 function v34Mb(n){return n>=1073741824?(n/1073741824).toFixed(1)+' GB':n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';}
 function v34Health(){
  const kv=window.__CV_KV,state=backupState(),now=Date.now(),idx=v34Index(),worthy=hasBackupWorthyData();
- const active=!!(kv&&kv.active),lastFile=state.at||0,notes=[];let level='ok';
+ const active=!!(kv&&kv.active),lastFile=state.at||0,notes=[];let {level} = v34Assess({notes, active, worthy, lastFile, now, state});
+ const quiet=!worthy&&level==='ok';
+ const label=quiet?'Nothing to protect yet':level==='ok'?'Protected':level==='warn'?'Needs attention':'At risk';
+ const persist=!v34Info||v34Info.persisted===null?'persistence unknown':(v34Info.persisted?'protected from automatic clearing':'not protected from automatic clearing');
+ const line=label+' · last backup file: '+(lastFile?v34Ago(lastFile):'never')+' · stored in '+(active?'IndexedDB':'plain browser storage')+' · '+persist+' · local snapshot: '+(idx[0]?v34Ago(idx[0].at):'none yet');
+ return {level,icon:quiet?'ℹ️':level==='ok'?'✅':level==='warn'?'⚠️':'❌',label,line,notes,idx,active,worthy,lastFile};
+}
+function v34Assess(c) {
+  const {notes, active, worthy, lastFile, now, state} = c;
+let level='ok';
  const raise=(l,t)=>{if(l==='bad'||level==='ok')level=l==='bad'?'bad':(level==='bad'?'bad':'warn');notes.push(t);};
  if(storageWarning)raise('bad',storageWarning);
  if(!active)raise('warn','IndexedDB is not available here, so data is kept in plain browser storage, which is smaller and easier to lose.');
@@ -10093,11 +10222,7 @@ function v34Health(){
  if(v34Info&&v34Info.supported&&v34Info.persisted===false)raise('warn','The browser has not promised to keep this data, so it could be cleared if the device runs low on space.');
  if(v34Info&&v34Info.quota&&v34Info.usage/v34Info.quota>0.8)raise('warn','Browser storage is more than 80% full.');
  if(!worthy&&level==='warn'){level='ok';notes.length=0;}
- const quiet=!worthy&&level==='ok';
- const label=quiet?'Nothing to protect yet':level==='ok'?'Protected':level==='warn'?'Needs attention':'At risk';
- const persist=!v34Info||v34Info.persisted===null?'persistence unknown':(v34Info.persisted?'protected from automatic clearing':'not protected from automatic clearing');
- const line=label+' · last backup file: '+(lastFile?v34Ago(lastFile):'never')+' · stored in '+(active?'IndexedDB':'plain browser storage')+' · '+persist+' · local snapshot: '+(idx[0]?v34Ago(idx[0].at):'none yet');
- return {level,icon:quiet?'ℹ️':level==='ok'?'✅':level==='warn'?'⚠️':'❌',label,line,notes,idx,active,worthy,lastFile};
+  return {level};
 }
 function v34Key(){const h=v34Health();return [h.level,h.line,h.notes.join('|'),v34Info&&v34Info.usage,v34Test()];}
 function v34Test(){return v34TestText;}
@@ -10206,7 +10331,19 @@ function e23shelf(host){
    p27select(filters,'Departure window','days',[['all','All upcoming / unknown'],['7','Next 7 days (relative wording approximate)'],['14','Next 14 days (relative wording approximate)'],['30','Next 30 days (relative wording approximate)']]);
    p27select(filters,'My catalogue','mine',[['all','All reported titles'],['saved','In my catalogue'],['want','My Want list'],['queue','Watch next'],['unwatched','Not marked Watched']]);
    p27select(filters,'Date information','date',[['all','All date information'],['exact','Exact date reported'],['relative','Relative wording only'],['unknown','Date unknown']]);
- const result=rows.filter(r=>{
+ let {result} = e23ShelfFilter({rows});
+ e23node('p',result.length+' matching reports · '+new Set(result.map(r=>r.title.toLowerCase()+'|'+r.year+'|'+r.type)).size+' distinct title matches. Multiple services/scopes/sources may appear separately.',host);const grid=e23node('div',null,host);grid.className='f26-results';if(!result.length)e23node('p',feed?'No reports match these filters. This is not proof that nothing is leaving.':'Your public list will appear here after deployment. Manual dates remain available below.',grid);
+ e23ShelfCards({result, grid, feed});
+ const coverage=e23node('details',null,host);
+   e23node('summary','Source coverage and update status',coverage);
+   for(const source of feed?.sources||[])e23node('p',source.name+' · '+source.status+(source.checkedAt?' · '+e23date(Date.parse(source.checkedAt)):'')+(source.note?' · '+source.note:''),coverage);
+   const manual=e23node('details',null,host);
+   e23node('summary','Your manually entered dates',manual);
+   v24ManualShelf(manual);
+   if(focused){q.focus({preventScroll:true});if(caret!==null)q.setSelectionRange(caret,caret);}}
+function e23ShelfFilter(c) {
+  const {rows} = c;
+const result=rows.filter(r=>{
      const local=p27local(r),type=local?.type||r.type,st=local?getUserItemState(local.id):null;
      if(p27filter.q&&!(r.title+' '+r.service).toLowerCase().includes(p27filter.q.toLowerCase()))return false;
      if(p27filter.service!=='all'&&r.service!==p27filter.service)return false;
@@ -10218,8 +10355,11 @@ function e23shelf(host){
      if(p27filter.mine==='queue'&&(!local||!xUser().queue.includes(local.id)))return false;
      if(p27filter.mine==='unwatched'&&st?.watched)return false;
      return true;}).sort((a,b)=>(a.date||p27approx(a)||'9999').localeCompare(b.date||p27approx(b)||'9999')||a.title.localeCompare(b.title));
- e23node('p',result.length+' matching reports · '+new Set(result.map(r=>r.title.toLowerCase()+'|'+r.year+'|'+r.type)).size+' distinct title matches. Multiple services/scopes/sources may appear separately.',host);const grid=e23node('div',null,host);grid.className='f26-results';if(!result.length)e23node('p',feed?'No reports match these filters. This is not proof that nothing is leaving.':'Your public list will appear here after deployment. Manual dates remain available below.',grid);
- for(const r of result){
+  return {result};
+}
+function e23ShelfCards(c) {
+  const {result, grid, feed} = c;
+for(const r of result){
      const card=e23node('article',null,grid);
      card.className='f26-card';
      const local=p27local(r);
@@ -10242,13 +10382,7 @@ function e23shelf(host){
    link.rel='noopener noreferrer';
    if(r.serviceUrl){const sl=e23node('a','Open on '+r.service+' ↗',card);sl.href=r.serviceUrl;sl.target='_blank';sl.rel='noopener noreferrer';}
    if(local)e23button(card,'Open title',()=>{document.getElementById('e23-modal').classList.add('hidden');openDetailModal(local.id,false);});}
- const coverage=e23node('details',null,host);
-   e23node('summary','Source coverage and update status',coverage);
-   for(const source of feed?.sources||[])e23node('p',source.name+' · '+source.status+(source.checkedAt?' · '+e23date(Date.parse(source.checkedAt)):'')+(source.note?' · '+source.note:''),coverage);
-   const manual=e23node('details',null,host);
-   e23node('summary','Your manually entered dates',manual);
-   v24ManualShelf(manual);
-   if(focused){q.focus({preventScroll:true});if(caret!==null)q.setSelectionRange(caret,caret);}}
+}
 
     function visibleExternalResults(src) { return src === 'ai' ? uiState.aiResults : uiState.onlineResults.slice(0, onlineState.shown); }
 
@@ -10267,7 +10401,7 @@ function e23shelf(host){
                 </div>
                 <div class="min-w-0 flex-1 space-y-1">
                   <div class="flex items-center justify-between gap-1.5">
-                    <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold text-slate-200 truncate">${tInfo.icon} ${tInfo.label} • ${item.year}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold text-slate-200 truncate">${tInfo.icon} ${tInfo.label} • ${escv(item.year)}</span>
                     <span class="text-[10px] font-semibold text-sky-300 shrink-0 group-hover:underline">👁️ Preview</span>
                   </div>
                   <h3 class="font-display font-extrabold text-sm text-white leading-snug line-clamp-2 group-hover:text-rose-200 transition-colors">${esc(item.title)}</h3>
@@ -10491,111 +10625,7 @@ let __cvResult;cvCore:{
       sortFamilyFeed(feedItems);
       const shownSlice = feedItems.slice(0, uiState.familyShown); window.__v96FeedSlice = shownSlice;
       updateFamilyMoreControls(feedItems.length, shownSlice.length);
-      feedGrid.innerHTML = shownSlice.map((entry, idx) => {
-        const { memberName, item, state } = entry;
-        const localMatch = findInUserDatabase(item);
-        const myState = localMatch ? getUserItemState(localMatch.id) : null;
-        const alreadyRec = myState && myState.recBy === memberName;
-        const poster = (localMatch && (posterCache[localMatch.id] || localMatch.posterUrl)) || posterCache[item.id] || item.posterUrl || '';
-        const synopsisText = getItemSynopsis(localMatch || item);
-
-        const tags = [];
-        if (state.sentiment === 'loved') tags.push('❤️ Loved');
-        if (state.sentiment === 'liked') tags.push('👍 Liked');
-        if ((state.watchCount || 0) >= 2) tags.push(`🔁 Rewatched ${state.watchCount}x`);
-        if (state.want) tags.push('🔖 Watchlist');
-        if (state.watched && tags.length === 0) tags.push('✅ Watched');
-
-        const myTags = [];
-        if (myState) {
-          if (myState.sentiment === 'loved') myTags.push('❤️ Loved');
-          if (myState.sentiment === 'liked') myTags.push('👍 Liked');
-          if (myState.sentiment === 'disliked') myTags.push('👎 Didn\'t Like');
-          if ((myState.watchCount || 0) >= 2) myTags.push(`🔁 ${myState.watchCount}x`);
-          else if (myState.watched) myTags.push('✅ Watched');
-          if (myState.want) myTags.push('🔖 Watchlist');
-          if (myState.recBy) myTags.push(`💡 Rec'd by ${myState.recBy}`);
-        }
-
-        const dbBadgePill = localMatch
-          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-extrabold text-emerald-300">
-               ✓ In Your Database <span class="font-semibold text-emerald-400/80">(${localMatch.isCustom ? 'Custom Added' : 'Base Vault'})</span>
-             </span>`
-          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/35 text-[10px] font-extrabold text-amber-200">
-               ➕ Not in Your Database
-             </span>`;
-
-        const myActivityStrip = localMatch
-          ? `<div class="px-2.5 py-2 rounded-xl bg-sky-500/10 border border-sky-400/25 text-[11px] space-y-1">
-               <div class="flex flex-wrap items-center justify-between gap-1">
-                 <span class="font-bold text-sky-300">🙋 Your Activity:</span>
-                 ${dbBadgePill}
-               </div>
-               <div class="font-semibold ${myTags.length ? 'text-slate-200' : 'text-slate-400'}">
-                 ${myTags.length ? esc(myTags.join(' • ')) : 'Unwatched in your vault'}
-               </div>
-             </div>`
-          : `<div class="px-2.5 py-2 rounded-xl bg-vault-950/85 border border-white/10 text-[11px] space-y-1">
-               <div class="flex flex-wrap items-center justify-between gap-1">
-                 <span class="font-semibold text-slate-400">🙋 Your Activity:</span>
-                 ${dbBadgePill}
-               </div>
-               <div class="text-slate-500">Not watched, rated, or added to your database yet</div>
-             </div>`;
-
-        const footerCtaHtml = localMatch
-          ? (alreadyRec
-              ? `<span class="flex-1 text-center text-xs font-bold text-emerald-300">✓ In Database (💡 ${esc(memberName)})</span>`
-              : `<button type="button" data-frec-idx="${idx}" class="btn-sleek flex-1 py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-400/35 text-xs font-bold text-emerald-200 truncate">
-                   ✓ In Database • + Watchlist (💡 ${esc(memberName)})
-                 </button>`)
-          : `<button type="button" data-frec-idx="${idx}" class="btn-sleek-primary flex-1 py-2 px-3 rounded-xl text-xs font-bold truncate">
-               + Add to Database (Rec'd by ${esc(memberName)})
-             </button>`;
-
-        return `
-          <article data-fpreview-idx="${idx}"
-            class="editorial-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group ${localMatch ? 'border-emerald-500/25' : ''}">
-            <div>
-              <div class="flex gap-3 p-3.5 pb-2">
-                <div class="w-16 h-24 rounded-xl bg-gradient-to-br ${getGenreGradient(item.genres)} overflow-hidden shrink-0 border border-white/10">
-                  ${poster
-                    ? `<img decoding="async" src="${esc(poster || 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=')}" alt="${esc(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />`
-                    : `<div class="w-full h-full flex items-center justify-center text-2xl">${getTypeLabel(normalizeItemType(item.type)).icon}</div>`}
-                </div>
-                <div class="min-w-0 flex-1 space-y-1">
-                  <div class="flex items-center justify-between gap-1.5">
-                    <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/35 text-[10px] font-bold text-amber-200 truncate">
-                      👤 ${esc(memberName)}
-                    </span>
-                    <span class="text-[10px] font-semibold text-sky-300 shrink-0 group-hover:underline">👁️ Preview</span>
-                  </div>
-                  <h3 class="font-display font-extrabold text-sm text-white leading-snug line-clamp-2 group-hover:text-amber-200 transition-colors">
-                    ${esc(item.title)} <span class="text-xs font-normal text-slate-400">(${item.year})</span>
-                  </h3>
-                  <div class="text-[11px] font-semibold text-slate-300 truncate">${tags.join(' • ')}</div>
-                  <div class="text-[11px] text-slate-400 truncate">${esc((item.genres || []).join(' • '))} • IMDb ${item.imdb}</div>
-                </div>
-              </div>
-
-              <div class="px-3.5 pb-3 space-y-2">
-                ${synopsisText ? `<p class="text-xs text-slate-300/85 leading-relaxed line-clamp-2">${esc(synopsisText)}</p>` : ''}
-                ${myActivityStrip}
-                ${state.notes ? `<blockquote class="p-2.5 rounded-xl bg-vault-950 border-l-2 border-rose-500 text-xs text-slate-300 italic line-clamp-2">"${esc(state.notes)}"</blockquote>` : ''}
-                ${myState && myState.notes ? `<div class="text-[11px] text-sky-300/90 truncate">📝 Your note: "${esc(myState.notes)}"</div>` : ''}
-              </div>
-            </div>
-
-            <div class="px-3.5 py-2.5 bg-white/[0.015] border-t border-white/[0.06] flex items-center gap-1.5">
-              <button type="button" data-fpreview-btn="${idx}"
-                class="btn-sleek py-2 px-3 rounded-xl text-xs font-bold text-slate-200">
-                👁️ View
-              </button>
-              ${footerCtaHtml}
-            </div>
-          </article>
-        `;
-      }).join('');
+      feedGrid.innerHTML = shownSlice.map((entry, idx) => familyFeedCard(entry, idx)).join('');
 
       feedGrid.querySelectorAll('[data-fpreview-idx]').forEach(card => {
         card.onclick = e => {
@@ -10631,6 +10661,138 @@ let __cvResult;cvCore:{
 }
 try{v113PaintStale();}catch(e){cvLog(e,"renderFamilyHub:7671");}
 return __cvResult;
+}
+function familyFeedCard(entry, idx) {
+
+        const { memberName, item, state } = entry;
+        const localMatch = findInUserDatabase(item);
+        const myState = localMatch ? getUserItemState(localMatch.id) : null;
+        const alreadyRec = myState && myState.recBy === memberName;
+        const poster = (localMatch && (posterCache[localMatch.id] || localMatch.posterUrl)) || posterCache[item.id] || item.posterUrl || '';
+        const synopsisText = getItemSynopsis(localMatch || item);
+
+        let {tags} = familyFeedTags({state});
+
+        let {myTags} = familyFeedMyTags({myState});
+
+        let {dbBadgePill} = familyFeedDbBadge({localMatch});
+
+        let {myActivityStrip} = familyFeedActivity({localMatch, dbBadgePill, myTags});
+
+        let {footerCtaHtml} = familyFeedFooter({localMatch, alreadyRec, memberName, idx});
+
+        return `
+          <article data-fpreview-idx="${idx}"
+            class="editorial-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group ${localMatch ? 'border-emerald-500/25' : ''}">
+            <div>
+              <div class="flex gap-3 p-3.5 pb-2">
+                <div class="w-16 h-24 rounded-xl bg-gradient-to-br ${getGenreGradient(item.genres)} overflow-hidden shrink-0 border border-white/10">
+                  ${poster
+                    ? `<img decoding="async" src="${esc(poster || 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=')}" alt="${esc(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />`
+                    : `<div class="w-full h-full flex items-center justify-center text-2xl">${getTypeLabel(normalizeItemType(item.type)).icon}</div>`}
+                </div>
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/35 text-[10px] font-bold text-amber-200 truncate">
+                      👤 ${esc(memberName)}
+                    </span>
+                    <span class="text-[10px] font-semibold text-sky-300 shrink-0 group-hover:underline">👁️ Preview</span>
+                  </div>
+                  <h3 class="font-display font-extrabold text-sm text-white leading-snug line-clamp-2 group-hover:text-amber-200 transition-colors">
+                    ${esc(item.title)} <span class="text-xs font-normal text-slate-400">(${escv(item.year)})</span>
+                  </h3>
+                  <div class="text-[11px] font-semibold text-slate-300 truncate">${tags.join(' • ')}</div>
+                  <div class="text-[11px] text-slate-400 truncate">${esc((item.genres || []).join(' • '))} • IMDb ${escv(item.imdb)}</div>
+                </div>
+              </div>
+
+              <div class="px-3.5 pb-3 space-y-2">
+                ${synopsisText ? `<p class="text-xs text-slate-300/85 leading-relaxed line-clamp-2">${esc(synopsisText)}</p>` : ''}
+                ${myActivityStrip}
+                ${state.notes ? `<blockquote class="p-2.5 rounded-xl bg-vault-950 border-l-2 border-rose-500 text-xs text-slate-300 italic line-clamp-2">"${esc(state.notes)}"</blockquote>` : ''}
+                ${myState && myState.notes ? `<div class="text-[11px] text-sky-300/90 truncate">📝 Your note: "${esc(myState.notes)}"</div>` : ''}
+              </div>
+            </div>
+
+            <div class="px-3.5 py-2.5 bg-white/[0.015] border-t border-white/[0.06] flex items-center gap-1.5">
+              <button type="button" data-fpreview-btn="${idx}"
+                class="btn-sleek py-2 px-3 rounded-xl text-xs font-bold text-slate-200">
+                👁️ View
+              </button>
+              ${footerCtaHtml}
+            </div>
+          </article>
+        `;
+      
+}
+function familyFeedTags(c) {
+  const {state} = c;
+const tags = [];
+        if (state.sentiment === 'loved') tags.push('❤️ Loved');
+        if (state.sentiment === 'liked') tags.push('👍 Liked');
+        if ((state.watchCount || 0) >= 2) tags.push(`🔁 Rewatched ${escv(state.watchCount)}x`);
+        if (state.want) tags.push('🔖 Watchlist');
+        if (state.watched && tags.length === 0) tags.push('✅ Watched');
+  return {tags};
+}
+function familyFeedMyTags(c) {
+  const {myState} = c;
+const myTags = [];
+        if (myState) {
+          if (myState.sentiment === 'loved') myTags.push('❤️ Loved');
+          if (myState.sentiment === 'liked') myTags.push('👍 Liked');
+          if (myState.sentiment === 'disliked') myTags.push('👎 Didn\'t Like');
+          if ((myState.watchCount || 0) >= 2) myTags.push(`🔁 ${escv(myState.watchCount)}x`);
+          else if (myState.watched) myTags.push('✅ Watched');
+          if (myState.want) myTags.push('🔖 Watchlist');
+          if (myState.recBy) myTags.push(`💡 Rec'd by ${escv(myState.recBy)}`);
+        }
+  return {myTags};
+}
+function familyFeedDbBadge(c) {
+  const {localMatch} = c;
+const dbBadgePill = localMatch
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-extrabold text-emerald-300">
+               ✓ In Your Database <span class="font-semibold text-emerald-400/80">(${localMatch.isCustom ? 'Custom Added' : 'Base Vault'})</span>
+             </span>`
+          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/35 text-[10px] font-extrabold text-amber-200">
+               ➕ Not in Your Database
+             </span>`;
+  return {dbBadgePill};
+}
+function familyFeedActivity(c) {
+  const {localMatch, dbBadgePill, myTags} = c;
+const myActivityStrip = localMatch
+          ? `<div class="px-2.5 py-2 rounded-xl bg-sky-500/10 border border-sky-400/25 text-[11px] space-y-1">
+               <div class="flex flex-wrap items-center justify-between gap-1">
+                 <span class="font-bold text-sky-300">🙋 Your Activity:</span>
+                 ${dbBadgePill}
+               </div>
+               <div class="font-semibold ${myTags.length ? 'text-slate-200' : 'text-slate-400'}">
+                 ${myTags.length ? esc(myTags.join(' • ')) : 'Unwatched in your vault'}
+               </div>
+             </div>`
+          : `<div class="px-2.5 py-2 rounded-xl bg-vault-950/85 border border-white/10 text-[11px] space-y-1">
+               <div class="flex flex-wrap items-center justify-between gap-1">
+                 <span class="font-semibold text-slate-400">🙋 Your Activity:</span>
+                 ${dbBadgePill}
+               </div>
+               <div class="text-slate-500">Not watched, rated, or added to your database yet</div>
+             </div>`;
+  return {myActivityStrip};
+}
+function familyFeedFooter(c) {
+  const {localMatch, alreadyRec, memberName, idx} = c;
+const footerCtaHtml = localMatch
+          ? (alreadyRec
+              ? `<span class="flex-1 text-center text-xs font-bold text-emerald-300">✓ In Database (💡 ${esc(memberName)})</span>`
+              : `<button type="button" data-frec-idx="${idx}" class="btn-sleek flex-1 py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-400/35 text-xs font-bold text-emerald-200 truncate">
+                   ✓ In Database • + Watchlist (💡 ${esc(memberName)})
+                 </button>`)
+          : `<button type="button" data-frec-idx="${idx}" class="btn-sleek-primary flex-1 py-2 px-3 rounded-xl text-xs font-bold truncate">
+               + Add to Database (Rec'd by ${esc(memberName)})
+             </button>`;
+  return {footerCtaHtml};
 }
 
 
@@ -11455,16 +11617,14 @@ async function v80LoadButton(){
     v80Choose(local,cands);
   }catch(e){v76Say('Could not look up cloud copies: '+(e&&e.message||e));}
 }
-async function v76Check(force,manual){
-  try{
-    if(v76Open){if(manual)v76Say('A cloud copy question is already open.');return;}
-    if(!cloudReady()){if(manual)v76Say('Connect to Family Cloud first: enter the database URL, then tap Connect & retrieve feed.');return;}
-    if(v76SplashUp()){if(!manual)setTimeout(function(){v79Auto(true);},1500);else v76Say('Please wait until the app has finished opening, then try again.');return;}
-    var now=Date.now(),gap=Math.max(15000,v79Min()*60000);if(!force&&!manual&&now-v76Last<gap)return;v76Last=now;
-    var local=getActiveProfile();if(!local)return;
-    if(manual)v76Say('Checking the cloud copies…');
-    var cands=await v80Cands(local);
-    if(!cands.length){v78Mark('no cloud copy yet');if(manual)v76Say('No cloud copy of '+local.name+' was found yet. Use “Publish my profile” to create one.');return;}
+function v76Blocked(force,manual){
+    if(v76Open){if(manual)v76Say('A cloud copy question is already open.');return true;}
+    if(!cloudReady()){if(manual)v76Say('Connect to Family Cloud first: enter the database URL, then tap Connect & retrieve feed.');return true;}
+    if(v76SplashUp()){if(!manual)setTimeout(function(){v79Auto(true);},1500);else v76Say('Please wait until the app has finished opening, then try again.');return true;}
+    var now=Date.now(),gap=Math.max(15000,v79Min()*60000);if(!force&&!manual&&now-v76Last<gap)return true;v76Last=now;
+    return false;
+}
+function v76FindOffers(local,cands){
     var lRev=String(local.syncRevision||''),lu=Number(local.updatedAt)||0,lE=v76Entries(local),lB=v76Bytes(local),offers=[];
     cands.forEach(function(c){
       if(c.entries===0)return;
@@ -11472,13 +11632,18 @@ async function v76Check(force,manual){
       var newer=c.updatedAt>lu+1000,larger=c.entries>lE||(lB>0?c.bytes>lB*1.02:c.bytes>0);
       if(newer||larger)offers.push({c:c,newer:newer,larger:larger});
     });
-    if(!offers.length){
+    return {offers:offers,lRev:lRev,lu:lu,lE:lE};
+}
+function v76ReportNoOffers(cands,lRev,lE,manual){
+
       var own=cands.filter(function(c){return c.own;})[0];
       if(own&&own.revision&&own.revision===lRev){v78Mark('up to date');if(manual)v76Say('Up to date: this device already matches your cloud copy.');}
       else if(cands.every(function(c){return c.entries===0;})){v78Mark('cloud copy is empty');if(manual)v76Say('The cloud copy is empty, so there is nothing to load.');}
       else{var top=cands[0];v78Mark('this device is current');if(manual)v76Say('This device is current: no cloud copy is newer or larger (largest cloud copy '+top.entries+' titles, this device '+lE+').');}
       return;
-    }
+    
+}
+function v76Offer(local,cands,offers,lu,lE,manual){
     offers.sort(function(a,b){return b.c.entries-a.c.entries||b.c.updatedAt-a.c.updatedAt;});
     var best=offers[0],bc=best.c,why=best.newer&&best.larger?'newer and larger':best.newer?'newer':'larger';
     var sig=bc.uid+'|'+bc.revision+'|'+bc.updatedAt+'|'+bc.entries+'|'+cands.length;
@@ -11486,6 +11651,18 @@ async function v76Check(force,manual){
     v78Mark('cloud copy is '+why+' – offered');
     if(manual)v76Say('A cloud copy is '+why+'.');
     v76Popup(local,{newer:best.newer,larger:best.larger,cu:bc.updatedAt,lu:lu,cE:bc.entries,lE:lE,other:!bc.own,count:cands.length,cands:cands,best:bc},sig);
+
+}
+async function v76Check(force,manual){
+  try{
+    if(v76Blocked(force,manual))return;
+    var local=getActiveProfile();if(!local)return;
+    if(manual)v76Say('Checking the cloud copies…');
+    var cands=await v80Cands(local);
+    if(!cands.length){v78Mark('no cloud copy yet');if(manual)v76Say('No cloud copy of '+local.name+' was found yet. Use “Publish my profile” to create one.');return;}
+    var found=v76FindOffers(local,cands);
+    if(!found.offers.length){v76ReportNoOffers(cands,found.lRev,found.lE,manual);return;}
+    v76Offer(local,cands,found.offers,found.lu,found.lE,manual);
   }catch(e){v78Mark('check failed ('+String(e&&e.message||e).slice(0,60)+')');if(manual)v76Say('Could not check the cloud copy: '+(e&&e.message||e));}
 }
 function v76Popup(local,i,sig){
@@ -11604,11 +11781,14 @@ var V83QR=(function(){
     var k=Math.floor(Math.abs(dark*20-size*size*10)/(size*size));p+=k*10;
     return p;
   }
-  function encode(text,level,forceMask){
+  function qrFit(text,level){
     var bytes=Array.from(new TextEncoder().encode(text)),ver=0,lv=level||'M',tries=lv==='M'?['M','L']:[lv];
     for(var t=0;t<tries.length&&!ver;t++){for(var v=1;v<=10;v++){if(4+(v<10?8:16)+8*bytes.length<=cap(tries[t],v)*8){ver=v;lv=tries[t];break;}}}
     if(!ver)throw new Error('Too much data for a QR code');
-    var capBits=cap(lv,ver)*8,bits=[];
+    return {bytes:bytes,ver:ver,lv:lv};
+  }
+  function qrCodewords(fit){
+    var bytes=fit.bytes,ver=fit.ver,lv=fit.lv,capBits=cap(lv,ver)*8,bits=[];
     function push(val,n){for(var i=n-1;i>=0;i--)bits.push((val>>>i)&1);}
     push(4,4);push(bytes.length,ver<10?8:16);bytes.forEach(function(b){push(b,8);});
     push(0,Math.min(4,capBits-bits.length));while(bits.length%8)bits.push(0);
@@ -11619,29 +11799,59 @@ var V83QR=(function(){
     var maxD=Math.max.apply(null,blocks.map(function(b){return b.d.length;})),all=[];
     for(i=0;i<maxD;i++)blocks.forEach(function(b){if(i<b.d.length)all.push(b.d[i]);});
     for(i=0;i<ecLen;i++)blocks.forEach(function(b){all.push(b.e[i]);});
-    var size=17+4*ver,m=[],fn=[];for(i=0;i<size;i++){m.push(new Array(size).fill(false));fn.push(new Array(size).fill(false));}
-    function setFn(x,y,v){if(x<0||y<0||x>=size||y>=size)return;m[y][x]=!!v;fn[y][x]=true;}
-    for(i=0;i<size;i++){setFn(6,i,i%2===0);setFn(i,6,i%2===0);}
-    function finder(cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var d=Math.max(Math.abs(dx),Math.abs(dy));setFn(cx+dx,cy+dy,d!==2&&d!==4);}}
-    finder(3,3);finder(size-4,3);finder(3,size-4);
+    return all;
+  }
+  function qrGrid(ver){
+    var size=17+4*ver,m=[],fn=[];
+    for(var i=0;i<size;i++){m.push(new Array(size).fill(false));fn.push(new Array(size).fill(false));}
+    return {size:size,m:m,fn:fn};
+  }
+  function qrSet(g,x,y,v){if(x<0||y<0||x>=g.size||y>=g.size)return;g.m[y][x]=!!v;g.fn[y][x]=true;}
+  function qrFinder(g,cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var d=Math.max(Math.abs(dx),Math.abs(dy));qrSet(g,cx+dx,cy+dy,d!==2&&d!==4);}}
+  function qrAlignment(g,ver){
     var al=ALIGN[ver],n=al.length;
-    for(i=0;i<n;i++)for(var j=0;j<n;j++){if((i===0&&j===0)||(i===0&&j===n-1)||(i===n-1&&j===0))continue;for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)setFn(al[i]+dx,al[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);}
-    function drawFormat(mask){var data=(FMT[lv]<<3)|mask,rem=data;for(var k=0;k<10;k++)rem=(rem<<1)^((rem>>>9)*0x537);var b=((data<<10)|rem)^0x5412;
-      for(var k=0;k<=5;k++)setFn(8,k,bit(b,k));setFn(8,7,bit(b,6));setFn(8,8,bit(b,7));setFn(7,8,bit(b,8));for(k=9;k<15;k++)setFn(14-k,8,bit(b,k));
-      for(k=0;k<8;k++)setFn(size-1-k,8,bit(b,k));for(k=8;k<15;k++)setFn(8,size-15+k,bit(b,k));setFn(8,size-8,true);}
-    drawFormat(0);
-    if(ver>=7){var rem=ver;for(i=0;i<12;i++)rem=(rem<<1)^((rem>>>11)*0x1F25);var vb=(ver<<12)|rem;for(i=0;i<18;i++){var a=size-11+i%3,bb=Math.floor(i/3);setFn(a,bb,bit(vb,i));setFn(bb,a,bit(vb,i));}}
-    var idx=0,total=all.length*8;
-    for(var right=size-1;right>=1;right-=2){if(right===6)right=5;for(var vert=0;vert<size;vert++){for(var jj=0;jj<2;jj++){var x=right-jj,up=((right+1)&2)===0,y=up?size-1-vert:vert;if(!fn[y][x]&&idx<total){m[y][x]=bit(all[idx>>>3],7-(idx&7));idx++;}}}}
-    function masked(mask){var c=m.map(function(r){return r.slice();});
-      for(var y=0;y<size;y++)for(var x=0;x<size;x++){if(fn[y][x])continue;var inv;
-        switch(mask){case 0:inv=(x+y)%2===0;break;case 1:inv=y%2===0;break;case 2:inv=x%3===0;break;case 3:inv=(x+y)%3===0;break;case 4:inv=(Math.floor(x/3)+Math.floor(y/2))%2===0;break;case 5:inv=x*y%2+x*y%3===0;break;case 6:inv=(x*y%2+x*y%3)%2===0;break;default:inv=((x+y)%2+x*y%3)%2===0;}
-        if(inv)c[y][x]=!c[y][x];}
-      return c;}
-    function withFormat(mask){var base=m;var c=masked(mask);var save=m;m=c;drawFormat(mask);var out=m;m=save;return out;}
+    for(var i=0;i<n;i++)for(var j=0;j<n;j++){if((i===0&&j===0)||(i===0&&j===n-1)||(i===n-1&&j===0))continue;for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)qrSet(g,al[i]+dx,al[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);}
+  }
+  function qrFormat(g,lv,mask){
+    var data=(FMT[lv]<<3)|mask,rem=data,size=g.size;for(var k=0;k<10;k++)rem=(rem<<1)^((rem>>>9)*0x537);var b=((data<<10)|rem)^0x5412;
+    for(var k=0;k<=5;k++)qrSet(g,8,k,bit(b,k));qrSet(g,8,7,bit(b,6));qrSet(g,8,8,bit(b,7));qrSet(g,7,8,bit(b,8));for(k=9;k<15;k++)qrSet(g,14-k,8,bit(b,k));
+    for(k=0;k<8;k++)qrSet(g,size-1-k,8,bit(b,k));for(k=8;k<15;k++)qrSet(g,8,size-15+k,bit(b,k));qrSet(g,8,size-8,true);
+  }
+  function qrVersionInfo(g,ver){
+    if(ver<7)return;var size=g.size,rem=ver;
+    for(var i=0;i<12;i++)rem=(rem<<1)^((rem>>>11)*0x1F25);
+    var vb=(ver<<12)|rem;
+    for(i=0;i<18;i++){var a=size-11+i%3,bb=Math.floor(i/3);qrSet(g,a,bb,bit(vb,i));qrSet(g,bb,a,bit(vb,i));}
+  }
+  function qrFunctionPatterns(g,ver,lv){
+    var size=g.size;
+    for(var i=0;i<size;i++){qrSet(g,6,i,i%2===0);qrSet(g,i,6,i%2===0);}
+    qrFinder(g,3,3);qrFinder(g,size-4,3);qrFinder(g,3,size-4);
+    qrAlignment(g,ver);qrFormat(g,lv,0);qrVersionInfo(g,ver);
+  }
+  function qrPlaceData(g,all){
+    var size=g.size,idx=0,total=all.length*8;
+    for(var right=size-1;right>=1;right-=2){if(right===6)right=5;for(var vert=0;vert<size;vert++){for(var jj=0;jj<2;jj++){var x=right-jj,up=((right+1)&2)===0,y=up?size-1-vert:vert;if(!g.fn[y][x]&&idx<total){g.m[y][x]=bit(all[idx>>>3],7-(idx&7));idx++;}}}}
+  }
+  function qrMaskTest(mask,x,y){
+    switch(mask){case 0:return (x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;case 3:return (x+y)%3===0;case 4:return (Math.floor(x/3)+Math.floor(y/2))%2===0;case 5:return x*y%2+x*y%3===0;case 6:return (x*y%2+x*y%3)%2===0;default:return ((x+y)%2+x*y%3)%2===0;}
+  }
+  function qrMasked(g,mask){
+    var size=g.size,c=g.m.map(function(r){return r.slice();});
+    for(var y=0;y<size;y++)for(var x=0;x<size;x++){if(g.fn[y][x])continue;if(qrMaskTest(mask,x,y))c[y][x]=!c[y][x];}
+    return c;
+  }
+  function qrWithFormat(g,lv,mask){var c=qrMasked(g,mask),save=g.m;g.m=c;qrFormat(g,lv,mask);var out=g.m;g.m=save;return out;}
+  function qrBestMask(g,lv,forceMask){
     var best=null,bestP=1e9,bestM=0;
-    for(var mk=0;mk<8;mk++){if(forceMask!==undefined&&forceMask!==null&&mk!==forceMask)continue;var c=withFormat(mk),p=penalty(c,size);if(p<bestP){bestP=p;best=c;bestM=mk;}}
-    return {size:size,version:ver,level:lv,mask:bestM,modules:best};
+    for(var mk=0;mk<8;mk++){if(forceMask!==undefined&&forceMask!==null&&mk!==forceMask)continue;var c=qrWithFormat(g,lv,mk),p=penalty(c,g.size);if(p<bestP){bestP=p;best=c;bestM=mk;}}
+    return {modules:best,mask:bestM};
+  }
+  function encode(text,level,forceMask){
+    var fit=qrFit(text,level),all=qrCodewords(fit),g=qrGrid(fit.ver);
+    qrFunctionPatterns(g,fit.ver,fit.lv);qrPlaceData(g,all);
+    var best=qrBestMask(g,fit.lv,forceMask);
+    return {size:g.size,version:fit.ver,level:fit.lv,mask:best.mask,modules:best.modules};
   }
   function draw(canvas,text,px){
     var q=encode(text,'M'),quiet=4,cells=q.size+quiet*2,scale=Math.max(2,Math.floor((px||240)/cells));
@@ -11912,6 +12122,18 @@ function v85CloudPutEvent(ev){
   var b={uid:ev.uid,name:ev.name,k:ev.k,t:ev.t,title:ev.title,at:ev.at};['stars','ep','n','score','of','bh','tot','sn','cr','em'].forEach(function(k){if(ev[k]!==undefined)b[k]=ev[k];});
   cloudRequest('feed/'+ev.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(){v85FeedErr='';}).catch(function(e){v85FeedErr=(e&&e.message)||String(e);});
 }
+function v85CleanEventFields(d,clean){
+  if(Number.isInteger(d.stars))clean.stars=d.stars;
+          if(typeof d.ep==='string')clean.ep=d.ep.slice(0,20);
+          if(Number.isInteger(d.n))clean.n=d.n;
+          if(Number.isInteger(d.score))clean.score=d.score;
+          if(Number.isInteger(d.of))clean.of=d.of;
+          if(Number.isInteger(d.bh)&&d.bh>=0&&d.bh<10000)clean.bh=d.bh;
+          if(Number.isInteger(d.tot)&&d.tot>=0&&d.tot<10000)clean.tot=d.tot;
+          if(typeof d.sn==='string')clean.sn=d.sn.replace(/[\u0000-\u001f\u007f]/g,'').slice(0,60);
+          if(typeof d.cr==='boolean')clean.cr=d.cr;
+          if(typeof d.em==='string'&&V114_EMO.indexOf(d.em)>-1)clean.em=d.em;
+}
 async function v85CloudPull(){
   if(!cloudReady()||navigator.onLine===false||v85Pulling||document.hidden)return false;v85Pulling=true;
   try{
@@ -11923,16 +12145,7 @@ async function v85CloudPull(){
       var d=data[id];if(!d||typeof d!=='object'||!/^e[a-z0-9]{4,30}$/.test(id)||typeof d.uid!=='string'||typeof d.k!=='string'||typeof d.t!=='string')return;
       var clean={id:id,uid:d.uid.slice(0,120),name:String(d.name||'Someone').slice(0,64),k:d.k.slice(0,12),t:d.t.slice(0,60),title:String(d.title||'').slice(0,200),at:Number(d.at)||0};
       if(!clean.at)return;
-        if(Number.isInteger(d.stars))clean.stars=d.stars;
-        if(typeof d.ep==='string')clean.ep=d.ep.slice(0,20);
-        if(Number.isInteger(d.n))clean.n=d.n;
-        if(Number.isInteger(d.score))clean.score=d.score;
-        if(Number.isInteger(d.of))clean.of=d.of;
-        if(Number.isInteger(d.bh)&&d.bh>=0&&d.bh<10000)clean.bh=d.bh;
-        if(Number.isInteger(d.tot)&&d.tot>=0&&d.tot<10000)clean.tot=d.tot;
-        if(typeof d.sn==='string')clean.sn=d.sn.replace(/[\u0000-\u001f\u007f]/g,'').slice(0,60);
-        if(typeof d.cr==='boolean')clean.cr=d.cr;
-        if(typeof d.em==='string'&&V114_EMO.indexOf(d.em)>-1)clean.em=d.em;
+        v85CleanEventFields(d,clean);
       var ex=f.events.find(function(e){return e.id===id;});if(ex)Object.keys(clean).forEach(function(k){ex[k]=clean[k];});else f.events.push(clean);
       var r=d.r&&typeof d.r==='object'&&!Array.isArray(d.r)?d.r:{},cur=f.react[id]||{};
       Object.keys(r).forEach(function(uu){if(typeof r[uu]==='string'&&V85_EMO.indexOf(r[uu])>-1)cur[uu]=r[uu];});
@@ -12648,11 +12861,25 @@ function v87Money(n){return n>=1e9?'$'+(Math.round(n/1e8)/10)+' billion':'$'+Mat
 function v88LegacyQs(T,f,opt,n){
   var list=[],tn=T.title;function P(x){if(x){x.tid=T.id;list.push(x);}}
   var cast=v87Cast(f);
-  if(cast.pairs.length>=4){var mains=cast.pairs.slice(0,8),pr=v86Rand(mains),pr2=v86Rand(mains.filter(function(p){return p!==pr;})),acts=cast.pairs.map(function(p){return p[0];}),chars=cast.pairs.map(function(p){return p[1];});
+  v88QsCast({cast, P, tn});
+  var tv=f.tv;
+  v88QsTv({tv, P, tn});
+  var tm=f.tmdb;
+  v88QsTmdb({tm, P, tn});
+  var w=f.wiki;
+  let {k} = v88QsWiki({w, opt, tn, P});
+  let {out} = v88QsSelect({list, k, n});
+  return out;
+}
+function v88QsCast(c) {
+  const {cast, P, tn} = c;
+if(cast.pairs.length>=4){var mains=cast.pairs.slice(0,8),pr=v86Rand(mains),pr2=v86Rand(mains.filter(function(p){return p!==pr;})),acts=cast.pairs.map(function(p){return p[0];}),chars=cast.pairs.map(function(p){return p[1];});
     P(v87Q(cast.src,'cast','Who plays '+pr[1]+' in “'+tn+'”?',pr[0],v86Pick(acts.filter(function(a){return a!==pr[0];}),3),pr[0]+' plays '+pr[1]+'.'));
     if(pr2)P(v87Q(cast.src,'castc','Which character does '+pr2[0]+' play in “'+tn+'”?',pr2[1],v86Pick(chars.filter(function(c){return c!==pr2[1];}),3),pr2[0]+' plays '+pr2[1]+'.'));}
-  var tv=f.tv;
-  if(tv){
+}
+function v88QsTv(c) {
+  const {tv, P, tn} = c;
+if(tv){
     if(tv.network)P(v87Q('TVmaze','network','Which network or service first aired “'+tn+'”?',tv.network,v86Pick(V87_NETS.filter(function(x){return x!==tv.network;}),3),tn+' first aired on '+tv.network+'.'));
     var pm=/^(\d{4})-(\d{2})-(\d{2})/.exec(tv.premiered);if(pm){var mi=+pm[2]-1;P(v87Q('TVmaze','month','In which month did “'+tn+'” first air?',V87_MONTHS[mi],v86Pick(V87_MONTHS.filter(function(m,i){return i!==mi;}),3),'It premiered on '+tv.premiered+'.'));}
     if(tv.status==='Ended'&&tv.ended){var ey=+tv.ended.slice(0,4);P(v87Q('TVmaze','ended','In which year did “'+tn+'” finish airing?',ey,v87Nums(ey,[-3,-2,-1,1,2,3]).filter(function(y){return y<=new Date().getFullYear();}),'It ended in '+ey+'.'));}
@@ -12667,15 +12894,19 @@ function v88LegacyQs(T,f,opt,n){
       var ep=v86Rand(eps.filter(function(e){return e[2]>1;}));
       if(ep&&sk.length>=3)P(v87Q('TVmaze','epseason','Which season is the episode “'+ep[0]+'” from, in “'+tn+'”?','Season '+ep[1],v86Pick(sk.filter(function(s){return s!==ep[1];}),3).map(function(s){return 'Season '+s;}),'“'+ep[0]+'” is season '+ep[1]+', episode '+ep[2]+'.'));}
   }
-  var tm=f.tmdb;
-  if(tm){
+}
+function v88QsTmdb(c) {
+  const {tm, P, tn} = c;
+if(tm){
     if(tm.directors.length)P(v87Q('TMDb','director','Who directed “'+tn+'”?',tm.directors[0],v86Pick(V87_DIRS.filter(function(x){return tm.directors.indexOf(x)<0;}),3),tm.directors.join(' and ')+' directed it.'));
     if(tm.runtime>=60)P(v87Q('TMDb','mrun','About how long is “'+tn+'” in minutes?',tm.runtime,v87Nums(tm.runtime,[-25,-15,-10,10,15,25,35]),'It runs about '+tm.runtime+' minutes.'));
     [['budget','Roughly what was the production budget of “'+tn+'”?','The budget was about '],['revenue','Roughly how much did “'+tn+'” earn at the box office worldwide?','It earned about ']].forEach(function(b){var v=tm[b[0]];if(v>=1e6){var cor=v87Money(v),ws=[0.4,0.6,1.7,2.6].map(function(m){return v87Money(v*m);});P(v87Q('TMDb',b[0],b[1],cor,ws,b[2]+cor+'.'));}});
     if(tm.studio.length)P(v87Q('TMDb','studio','Which company was involved in making “'+tn+'”?',tm.studio[0],v86Pick(V87_STUDIOS.filter(function(x){return tm.studio.indexOf(x)<0;}),3),'Production companies include '+tm.studio.join(', ')+'.'));
   }
-  var w=f.wiki;
-  if(w){
+}
+function v88QsWiki(c) {
+  const {w, opt, tn, P} = c;
+if(w){
     var txt=[];Object.keys(w.secs).forEach(function(k){if(k==='intro'||V87_SEC_OK.test(k)||(opt.spoil&&V87_PLOT.test(k)))txt.push(w.secs[k]);});
     var body=txt.join('\n').replace(/\([^)]*\)/g,''),sents=[],seenS={};
     body.split(/\n+/).forEach(function(par){(par.match(/[A-Z][^.!?]{40,220}[.!?](?=\s|$)/g)||[]).forEach(function(x){x=x.trim();if(!seenS[x]){seenS[x]=1;sents.push(x);}});});
@@ -12691,10 +12922,14 @@ function v88LegacyQs(T,f,opt,n){
       var an=v86Rand(cands),wc=an.split(' ').length,wr=v86Pick(nameList.filter(function(x){return x!==an&&x.split(' ').length===wc&&s3.indexOf(x)<0&&an.indexOf(x)<0&&x.indexOf(an)<0;}),3);if(wr.length<3)continue;
       var mk3=cl(s3,an);if(!mk3)continue;var q3=v87Q('Wikipedia','wname','Complete this fact about “'+tn+'”:\n“'+mk3+'”',an,wr,'Wikipedia says: “'+s3+'”');if(q3){P(q3);c2++;}}
   }
-  var by={};list.forEach(function(x){(by[x.kind]=by[x.kind]||[]).push(x);});var kinds=v86Shuffle(Object.keys(by)),out=[],round=0,wk=kinds.filter(function(k){return by[k][0].src==='Wikipedia';});
+  return {k};
+}
+function v88QsSelect(c) {
+  const {list, k, n} = c;
+var by={};list.forEach(function(x){(by[x.kind]=by[x.kind]||[]).push(x);});var kinds=v86Shuffle(Object.keys(by)),out=[],round=0,wk=kinds.filter(function(k){return by[k][0].src==='Wikipedia';});
   wk.slice(0,2).forEach(function(kd){if(out.length<n)out.push(by[kd][0]);});
   while(out.length<n&&round<3){kinds.forEach(function(kd){if(out.length<n&&by[kd][round]&&out.indexOf(by[kd][round])<0)out.push(by[kd][round]);});round++;}
-  return out;
+  return {out};
 }
 async function v88LegacyAI(T,f,n,spoil){
   if(typeof geminiKey!=='string'||!geminiKey)return [];
@@ -13192,7 +13427,18 @@ function v90Deep(T,f,opt){
  var out=[],title=T.title,tm=f.tmdb,tv=f.tv,wiki=f.wiki,today=new Date().toISOString().slice(0,10),thisYear=new Date().getFullYear();
  function add(src,kind,prompt,ans,wrongs,why,spoiler){if(spoiler&&!opt.spoil)return;var q=v87Q(src,kind,prompt,String(ans),wrongs.map(String).filter(function(w){return w!==String(ans);}),why);if(q){q.tid=T.id;q.spoiler=!!spoiler;out.push(q);}}
  var eps=(tv&&tv.eps||[]).filter(function(e){return e[0]&&e[3]&&e[3]<=today;}).sort(function(a,b){return a[1]-b[1]||a[2]-b[2];});
- if(eps.length>=10){
+ let {s} = v90DeepEpisodes({eps, add, title, thisYear, tv});
+ var te=tm&&tm.eps||[],cast=tm&&tm.cast||[];
+ v90DeepTmdbEps({te, add, title, cast});
+ v90DeepCastRank({cast, add, title, out, T});
+ v90DeepOddChar({cast, add, title});
+ v90DeepWikiChars({wiki, cast, tv, s, out, add, title});
+ v90DeepFilmography({tm, title, add});
+ return out;
+}
+function v90DeepEpisodes(c) {
+  const {eps, add, title, thisYear, tv} = c;
+if(eps.length>=10){
   var names=eps.map(function(e){return e[0];}),seasons={};eps.forEach(function(e){(seasons[e[1]]=seasons[e[1]]||[]).push(e);});var sk=Object.keys(seasons).map(Number).sort(function(a,b){return a-b;});
   var mid=eps.filter(function(e,i){return i>0&&i<eps.length-1&&eps[i-1][1]===e[1]&&eps[i+1][1]===e[1];});
   if(mid.length){var e1=v86Rand(mid),i1=eps.indexOf(e1),nx=eps[i1+1];add('TVmaze','ep_next','Which episode of “'+title+'” comes right after “'+e1[0]+'” (season '+e1[1]+', episode '+e1[2]+')?',nx[0],v90Names(names,[e1[0],nx[0]],5),'“'+nx[0]+'” is S'+nx[1]+'E'+nx[2]+'.');
@@ -13203,8 +13449,11 @@ function v90Deep(T,f,opt){
   var rated=eps.filter(function(e){return e[6]>0;});if(rated.length>=8){var rp=v86Pick(rated,4).sort(function(a,b){return b[6]-a[6];});if(rp.length===4&&rp[0][6]-rp[1][6]>=0.3)add('TVmaze','top_rated','Which of these “'+title+'” episodes has the highest TVmaze rating?',rp[0][0],rp.slice(1).map(function(e){return e[0];}),'“'+rp[0][0]+'” is rated '+rp[0][6]+' on TVmaze; the others range '+rp[3][6]+'–'+rp[1][6]+'.');}
   var timed=eps.filter(function(e){return e[5]>0;});if(timed.length>=8){var tp=v86Pick(timed,4).sort(function(a,b){return b[5]-a[5];});if(tp.length===4&&tp[0][5]-tp[1][5]>=8)add('TVmaze','longest_ep','Which of these “'+title+'” episodes has the longest running time?',tp[0][0],tp.slice(1).map(function(e){return e[0];}),'“'+tp[0][0]+'” runs '+tp[0][5]+' minutes.');}
  }
- var te=tm&&tm.eps||[],cast=tm&&tm.cast||[];
- if(te.length>=8){
+  return {s};
+}
+function v90DeepTmdbEps(c) {
+  const {te, add, title, cast} = c;
+if(te.length>=8){
   var dc={},wc={},sl=Array.from(new Set(te.map(function(e){return e.season;}))).sort().join(' and ');
   te.forEach(function(e){e.directors.forEach(function(d){dc[d]=(dc[d]||0)+1;});e.writers.forEach(function(w){wc[w]=(wc[w]||0)+1;});});
   [['directed',dc,'director'],['wrote',wc,'writer']].forEach(function(x){var arr=Object.keys(x[1]).sort(function(a,b){return x[1][b]-x[1][a];});if(arr.length>=4&&x[1][arr[0]]>=2&&x[1][arr[0]]>x[1][arr[1]])add('TMDb','top_'+x[2],'Across season '+sl+' of “'+title+'”, who '+x[0]+' the most episodes?',arr[0],arr.slice(1,6).concat(V87_DIRS),arr[0]+' '+x[0]+' '+x[1][arr[0]]+' of the '+te.length+' episodes in those seasons.');});
@@ -13222,20 +13471,31 @@ function v90Deep(T,f,opt){
       add('TMDb','summary_cloze','Fill in the blank in the summary of “'+e.name+'” (S'+e.season+'E'+e.number+' of '+title+'):\n“'+masked+'”',w,pn.filter(function(x){return x!==w;}),'The summary names '+w+'.',true);
       return true;});
  }
- if(cast.some(function(c){return c[2]>0;})){
+}
+function v90DeepCastRank(c) {
+  const {cast, add, title, out, T} = c;
+if(cast.some(function(c){return c[2]>0;})){
   var rk=cast.filter(function(c){return c[2]>0;}).sort(function(a,b){return b[2]-a[2];});
   if(rk.length>=5&&rk[0][2]-rk[1][2]>=3)add('TMDb','char_most','Which character appears in the most episodes of “'+title+'”?',rk[0][1],rk.slice(1,6).map(function(c){return c[1];}),rk[0][0]+' plays '+rk[0][1]+' in '+rk[0][2]+' episodes.');
   if(rk.length>=4){var top=rk.slice(0,8),a=v86Rand(top),bs=top.filter(function(c){return c!==a&&Math.abs(c[2]-a[2])>=4;});if(bs.length){var b=v86Rand(bs),hi=a[2]>b[2]?a:b,lo=hi===a?b:a;out.push(v90Two('TMDb','char_vs',T.id,'Who appears in more episodes of “'+title+'”: '+a[1]+' or '+b[1]+'?',hi[1],lo[1],hi[1]+' appears in '+hi[2]+' episodes and '+lo[1]+' in '+lo[2]+'.'));}
     var c4=v86Rand(top);add('TMDb','appearances','Roughly how many episodes does “'+c4[1]+'” appear in across “'+title+'”?',c4[2],scaleInts(c4[2]),c4[0]+' plays '+c4[1]+' in '+c4[2]+' episodes.');}
  }
- if(cast.length>=5){var outsider=v90Names(V90_CHARS,cast.map(function(c){return c[1];}),1)[0];if(outsider)add('TMDb','odd_char','Which of these characters is NOT in “'+title+'”?',outsider,cast.slice(0,6).map(function(c){return c[1];}),outsider+' is from a different story; the others are in “'+title+'”.');}
- if(wiki&&wiki.secs){
+}
+function v90DeepOddChar(c) {
+  const {cast, add, title} = c;
+if(cast.length>=5){var outsider=v90Names(V90_CHARS,cast.map(function(c){return c[1];}),1)[0];if(outsider)add('TMDb','odd_char','Which of these characters is NOT in “'+title+'”?',outsider,cast.slice(0,6).map(function(c){return c[1];}),outsider+' is from a different story; the others are in “'+title+'”.');}
+}
+function v90DeepWikiChars(c) {
+  const {wiki, cast, tv, s, out, add, title} = c;
+if(wiki&&wiki.secs){
   var txt=['Characters','Cast and characters','Cast','Premise'].map(function(k){return wiki.secs[k];}).filter(Boolean).join('\n').replace(/\([^)]*\)/g,''),chars=(cast.length?cast:(tv&&tv.cast||[])).map(function(c){return c[1];}).filter(Boolean),sents=v86Shuffle(txt.match(/[A-Z][^.!?\n]{50,230}[.!?]/g)||[]),used=0;
   sents.forEach(function(s){if(used>=2)return;var cands=chars.filter(function(ch){return s.split(ch).length===2;});if(!cands.length)return;var ch=v86Rand(cands),toks=ch.split(/\s+/).filter(function(w){return w.length>=4;}),m=s;toks.concat([ch]).forEach(function(t){m=m.replace(new RegExp('\\b'+v86EscRe(t)+'\\b','g'),'_____');});if(toks.some(function(t){return m.indexOf(t)>=0;}))return;
     var before=out.length;add('Wikipedia','char_desc','Which “'+title+'” character does this describe?\n“'+m+'”',ch,chars.filter(function(x){return x!==ch;}),'Wikipedia says: “'+s+'”',V90_SPOIL.test(s));if(out.length>before)used++;});
  }
- (tm&&tm.credits||[]).forEach(function(c){var all={};(c.all||[]).forEach(function(x){all[x]=1;});var pool=FULL_CATALOG.map(function(i){return i.title;}).filter(function(t){return !all[foldTitle(t)]&&foldTitle(t)!==foldTitle(title);}),right=v86Rand(c.titles);add('TMDb','filmography','Which of these titles has '+c.actor+' (who plays '+c.character+' in “'+title+'”) also appeared in?',right,v86Pick(pool,5),c.actor+' also appears in '+right+'.');});
- return out;
+}
+function v90DeepFilmography(c) {
+  const {tm, title, add} = c;
+(tm&&tm.credits||[]).forEach(function(c){var all={};(c.all||[]).forEach(function(x){all[x]=1;});var pool=FULL_CATALOG.map(function(i){return i.title;}).filter(function(t){return !all[foldTitle(t)]&&foldTitle(t)!==foldTitle(title);}),right=v86Rand(c.titles);add('TMDb','filmography','Which of these titles has '+c.actor+' (who plays '+c.character+' in “'+title+'”) also appeared in?',right,v86Pick(pool,5),c.actor+' also appears in '+right+'.');});
 }
 function scaleInts(n){var c={};[0.6,0.75,0.85,1.2,1.4,1.7].forEach(function(f){var x=Math.max(1,Math.round(n*f));if(x!==n)c[x]=1;});return v86Pick(Object.keys(c).map(Number),3);}
 function v87Qs(T,f,opt,n){
@@ -13728,23 +13988,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* ===== v93: download the family feed as CSV or JSON ===== */
 function v93Cell(v){var s=v==null?'':String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
-function v93Rows(o){
-  var prof=getActiveProfile(),cur=sanitizeKey(prof.name),srcs=[],q=(uiState.familySearch||'').trim().toLowerCase(),rows=[];
-  Object.keys(familyShares||{}).forEach(function(k){var s=familyShares[k];if(!s||sanitizeKey(s.profileName)===cur)return;if(o.filtered&&uiState.familySelectedMember!=='all'&&uiState.familySelectedMember!==k)return;srcs.push({name:s.profileName,data:s.userData||{},custom:s.customItems||[]});});
-  if(o.me)srcs.push({name:prof.name,data:prof.userData||{},custom:prof.customItems||[],me:true});
-  srcs.forEach(function(s){
-    var map={};BASE_CATALOG.forEach(function(b){map[b.id]=b;});s.custom.forEach(function(c){map[c.id]=c;});
-    Object.keys(s.data).forEach(function(id){
-      var st=s.data[id],it=map[id];if(!it||!st)return;
-      if(!st.watched&&!st.want&&!st.sentiment&&!st.notes)return;
-      if(o.filtered&&!s.me){
+function v93RowFilteredOut(st,it,s,q){
         var f=uiState.familySentiment;
-        if(f==='loved'&&st.sentiment!=='loved')return;if(f==='liked'&&st.sentiment!=='liked')return;
-        if(f==='rewatched'&&(st.watchCount||0)<2)return;if(f==='want'&&!st.want)return;if(f==='watched'&&!st.watched)return;
-        if(q&&!(it.title+' '+s.name+' '+(it.synopsis||'')+' '+(st.notes||'')).toLowerCase().includes(q))return;
-      }
-      var rating=st.sentiment==='loved'?'Loved':st.sentiment==='liked'?'Liked':st.sentiment==='disliked'?"Didn't like":'';
-      rows.push({
+        if(f==='loved'&&st.sentiment!=='loved')return true;if(f==='liked'&&st.sentiment!=='liked')return true;
+        if(f==='rewatched'&&(st.watchCount||0)<2)return true;if(f==='want'&&!st.want)return true;if(f==='watched'&&!st.watched)return true;
+        if(q&&!(it.title+' '+s.name+' '+(it.synopsis||'')+' '+(st.notes||'')).toLowerCase().includes(q))return true;
+
+  return false;
+}
+function v93RowObject(s,it,st,o){
+  var rating=st.sentiment==='loved'?'Loved':st.sentiment==='liked'?'Liked':st.sentiment==='disliked'?"Didn't like":'';
+  return {
           member:s.name,
           title:it.title,
           type:it.type,
@@ -13761,7 +14015,19 @@ function v93Rows(o){
           otherRating:it.altRating?it.altRating.s+' '+it.altRating.v:'',
           streaming:(it.streams||[]).map(function(c){return (AU_PLATFORMS[c]&&AU_PLATFORMS[c].name)||c;}).join('; '),
           inMyDatabase:!!findInUserDatabase(it),
-          owned:!!st.owned});
+          owned:!!st.owned};
+}
+function v93Rows(o){
+  var prof=getActiveProfile(),cur=sanitizeKey(prof.name),srcs=[],q=(uiState.familySearch||'').trim().toLowerCase(),rows=[];
+  Object.keys(familyShares||{}).forEach(function(k){var s=familyShares[k];if(!s||sanitizeKey(s.profileName)===cur)return;if(o.filtered&&uiState.familySelectedMember!=='all'&&uiState.familySelectedMember!==k)return;srcs.push({name:s.profileName,data:s.userData||{},custom:s.customItems||[]});});
+  if(o.me)srcs.push({name:prof.name,data:prof.userData||{},custom:prof.customItems||[],me:true});
+  srcs.forEach(function(s){
+    var map={};BASE_CATALOG.forEach(function(b){map[b.id]=b;});s.custom.forEach(function(c){map[c.id]=c;});
+    Object.keys(s.data).forEach(function(id){
+      var st=s.data[id],it=map[id];if(!it||!st)return;
+      if(!st.watched&&!st.want&&!st.sentiment&&!st.notes)return;
+      if(o.filtered&&!s.me&&v93RowFilteredOut(st,it,s,q))return;
+      rows.push(v93RowObject(s,it,st,o));
     });
   });
   rows.sort(function(a,b){return String(a.member).localeCompare(String(b.member))||String(a.title).localeCompare(String(b.title));});
@@ -15033,7 +15299,7 @@ function v109SaveSt(s){var all=v109Ls(V109K.auto,{});all[getActiveProfile().uid]
 function v109Err(kind,msg){var e=new Error(msg);e.kind=kind;return e;}
 async function v109Raw(path,o){
   o=o||{};var cid=v109Cid();if(!/^[A-Za-z0-9_-]{16,128}$/.test(cid))throw v109Err('config','Simkl Client ID is missing');
-  var u=new URL('https://api.simkl.com'+path);if(o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','133');}
+  var u=new URL('https://api.simkl.com'+path);if(o.query!==false){u.searchParams.set('client_id',cid);u.searchParams.set('app-name','cinevault');u.searchParams.set('app-version','139');}
   Object.keys(o.params||{}).forEach(function(k){u.searchParams.set(k,o.params[k]);});
   var headers={};if(o.token)headers.Authorization='Bearer '+o.token;var body=o.form?new URLSearchParams(o.form):undefined;
   var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort();},45000),res,data=null;
@@ -15388,7 +15654,7 @@ function v108HeadBtns(hb){
   var c=v83Btn('🍿 Fair night','btn-sleek px-3 py-2 rounded-xl text-xs font-bold',v108OpenFair,hb);c.id='v108-open-fair';v109Paint();
 }
 
-var V109SW="/* CineVault v137 service worker (generated by the app). Handles alerts, notification taps, the morning digest and offline help pictures. */\nvar HELP=[];for(var i=1;i<=25;i++)HELP.push('help/help-'+(i<10?'0':'')+i+'.webp');\nself.addEventListener('install',function(e){e.waitUntil((async function(){try{var c=await caches.open('cv-help-1');await Promise.all(HELP.map(function(u){return c.add(u).catch(function(){});}));}catch(x){}self.skipWaiting();})());});\nself.addEventListener('activate',function(e){e.waitUntil((async function(){try{var ks=await caches.keys();await Promise.all(ks.filter(function(k){return k.indexOf('cv-help-')===0&&k!=='cv-help-1';}).map(function(k){return caches.delete(k);}));}catch(x){}await self.clients.claim();})());});\nself.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(u.origin!==self.location.origin||u.pathname.indexOf('/help/help-')<0||u.pathname.slice(-5)!=='.webp')return;e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open('cv-help-1').then(function(c){c.put(r,cp);});}return res;});}));});\nself.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'CineVault',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||d.convId||'cinevault',data:{convId:d.convId||''}}));});\nself.addEventListener('notificationclick',function(e){e.notification.close();var convId=(e.notification.data||{}).convId||'';e.waitUntil((async function(){var all=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(var i=0;i<all.length;i++){if('focus' in all[i]){await all[i].focus();if(convId)all[i].postMessage({type:'open-chat',convId:convId});return;}}if(self.clients.openWindow)await self.clients.openWindow('./'+(convId?'#chat='+encodeURIComponent(convId):''));})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-digest')return;e.waitUntil((async function(){var c=await caches.open('cv-digest-v1'),u=new URL('cv-digest.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json(),n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');var list=(d.days&&d.days[k])||[];if(!list.length||n.getHours()<5||d.shown===k)return;d.shown=k;await c.put(u,new Response(JSON.stringify(d)));await self.registration.showNotification('Airing today',{body:list.slice(0,4).map(function(x){return x.title+' '+x.label;}).join(', ')+(list.length>4?' and '+(list.length-4)+' more':''),icon:'icon-192.png',tag:'cv-digest'});})());});\n";
+var V109SW="/* CineVault v139 service worker (generated by the app). Keeps the app itself available offline (network first, saved copy as fallback), plus alerts, notification taps, the morning digest and offline help pictures. */\nvar SHELL='cv-shell-v139',HELP=[];for(var i=1;i<=25;i++)HELP.push('help/help-'+(i<10?'0':'')+i+'.webp');\nfunction shellUrl(){return new URL('index.html',self.registration.scope).href;}\nself.addEventListener('install',function(e){e.waitUntil((async function(){try{var c=await caches.open('cv-help-1');await Promise.all(HELP.map(function(u){return c.add(u).catch(function(){});}));}catch(x){}try{var s=await caches.open(SHELL);await s.add(new Request(shellUrl(),{cache:'reload'}));}catch(x){}self.skipWaiting();})());});\nself.addEventListener('activate',function(e){e.waitUntil((async function(){try{var ks=await caches.keys();await Promise.all(ks.filter(function(k){return (k.indexOf('cv-help-')===0&&k!=='cv-help-1')||(k.indexOf('cv-shell-')===0&&k!==SHELL);}).map(function(k){return caches.delete(k);}));}catch(x){}await self.clients.claim();})());});\nself.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(r.mode==='navigate'&&u.origin===self.location.origin){e.respondWith(fetch(r).then(function(res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(SHELL).then(function(cc){cc.put(shellUrl(),cp);}).catch(function(){});}return res;}).catch(function(){return caches.match(shellUrl()).then(function(m){return m||Response.error();});}));return;}if(u.origin!==self.location.origin||u.pathname.indexOf('/help/help-')<0||u.pathname.slice(-5)!=='.webp')return;e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open('cv-help-1').then(function(c){c.put(r,cp);});}return res;});}));});\nself.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'CineVault',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||d.convId||'cinevault',data:{convId:d.convId||''}}));});\nself.addEventListener('notificationclick',function(e){e.notification.close();var convId=(e.notification.data||{}).convId||'';e.waitUntil((async function(){var all=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(var i=0;i<all.length;i++){if('focus' in all[i]){await all[i].focus();if(convId)all[i].postMessage({type:'open-chat',convId:convId});return;}}if(self.clients.openWindow)await self.clients.openWindow('./'+(convId?'#chat='+encodeURIComponent(convId):''));})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-digest')return;e.waitUntil((async function(){var c=await caches.open('cv-digest-v1'),u=new URL('cv-digest.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json(),n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');var list=(d.days&&d.days[k])||[];if(!list.length||n.getHours()<5||d.shown===k)return;d.shown=k;await c.put(u,new Response(JSON.stringify(d)));await self.registration.showNotification('Airing today',{body:list.slice(0,4).map(function(x){return x.title+' '+x.label;}).join(', ')+(list.length>4?' and '+(list.length-4)+' more':''),icon:'icon-192.png',tag:'cv-digest'});})());});\n";
 function v109Manifest(abs){var page=location.href.split('#')[0].split('?')[0];return {name:'Appel Family CineVault',short_name:'CineVault',description:'Your family’s private movie and TV vault',start_url:abs?page:'./',scope:abs?page.replace(/[^\/]*$/,''):'./',display:'standalone',background_color:'#121313',theme_color:'#121313',icons:[],share_target:{action:abs?page:'./',method:'GET',params:{title:'title',text:'text',url:'url'}}};}
 function v109Icon(sz){
     return new Promise(function(res){
@@ -15969,11 +16235,24 @@ async function v122TrLibrary(a,d,force){
   var plays=[],since=new Date(cut90).toISOString();
   for(var pg=1;pg<=8;pg++){var rh=await v114TrApi('/sync/history?start_at='+encodeURIComponent(since)+'&page='+pg+'&limit=100');ok(rh,'history');var arr=Array.isArray(rh.data)?rh.data:[];plays=plays.concat(arr);if(arr.length<100||(rh.pages&&pg>=rh.pages))break;await v122Sleep(250);}
   var shows={};
-  plays.forEach(function(x){if(!x)return;var at=Date.parse(x.watched_at||'')||0;if(!at)return;
+  v122TrGroupShows({plays, items, shows});
+  var list=Object.keys(shows).map(function(k){return shows[k];}).filter(function(e){return e.lw>cut45;}).sort(function(p,q){return q.lw-p.lw;}).slice(0,12);
+  let {e} = await v122TrBuildItems({list, cut14, items});
+  for(var w=0;w<60&&V109.busy;w++)await v122Sleep(1000);
+  v122TrSaveItems({items});
+  d.wsig=sig;d.wok=now;d.wn=Object.keys(items).length;d.wErr='';
+  try{v110Apply(false);}catch(e){cvLog(e,"v122TrLibrary:13031");}try{v109Publish(true);}catch(e){cvLog(e,"v122TrLibrary:13031");}
+  try{await v126TraktBackfill(false);}catch(e){cvLog(e,"v122TrLibrary:13032");}
+}
+function v122TrGroupShows(c) {
+  const {plays, items, shows} = c;
+plays.forEach(function(x){if(!x)return;var at=Date.parse(x.watched_at||'')||0;if(!at)return;
     if(x.type==='movie'&&x.movie&&typeof x.movie.title==='string'){var m=x.movie,k='trakt:m:'+((m.ids&&m.ids.trakt)||m.title),o=items[k];if(!o)items[k]={ty:'movie',title:m.title.slice(0,160),year:Number(m.year)||0,s:'completed',lw:at,ep:'',nx:'',cu:false,r:0};else if(at>o.lw)o.lw=at;}
     else if(x.type==='episode'&&x.show&&typeof x.show.title==='string'&&x.episode){var sh=x.show,sk=(sh.ids&&sh.ids.trakt)||sh.title,e=shows[sk]||(shows[sk]={show:sh,lw:0,eps:[]});if(at>e.lw)e.lw=at;e.eps.push([x.episode.season|0,x.episode.number|0,at]);}});
-  var list=Object.keys(shows).map(function(k){return shows[k];}).filter(function(e){return e.lw>cut45;}).sort(function(p,q){return q.lw-p.lw;}).slice(0,12);
-  for(var i=0;i<list.length;i++){
+}
+async function v122TrBuildItems(c) {
+  const {list, cut14, items} = c;
+for(var i=0;i<list.length;i++){
     var e=list[i],sh=e.show,id=sh.ids&&sh.ids.trakt,v={ty:'tv',title:sh.title.slice(0,160),year:Number(sh.year)||0,s:'watching',lw:e.lw,ep:'',nx:'',cu:false,r:0};
     var ews=e.eps.filter(function(t){return t[0]>0&&t[2]>cut14;}).sort(function(a1,b1){return b1[2]-a1[2];});if(ews.length)v.ew=ews.slice(0,40);
     var lat=e.eps.filter(function(t){return t[0]>0;}).sort(function(a1,b1){return b1[2]-a1[2];})[0];if(lat)v.ep=v111Ep(lat[0],lat[1]);
@@ -15985,12 +16264,12 @@ async function v122TrLibrary(a,d,force){
         var ne=p.next_episode;v.nx=ne&&ne.number?v111Ep(ne.season|0,ne.number|0):'';v.cu=!ne;}}
     items['trakt:s:'+(id||sh.title)]=v;
   }
-  for(var w=0;w<60&&V109.busy;w++)await v122Sleep(1000);
-  var st=v109St(),keep=st.items||{};Object.keys(keep).forEach(function(k){if(k.indexOf('trakt:')===0)delete keep[k];});
+  return {e};
+}
+function v122TrSaveItems(c) {
+  const {items} = c;
+var st=v109St(),keep=st.items||{};Object.keys(keep).forEach(function(k){if(k.indexOf('trakt:')===0)delete keep[k];});
   Object.keys(items).forEach(function(k){keep[k]=items[k];});v109Prune(keep);st.items=keep;v109SaveSt(st);
-  d.wsig=sig;d.wok=now;d.wn=Object.keys(items).length;d.wErr='';
-  try{v110Apply(false);}catch(e){cvLog(e,"v122TrLibrary:13031");}try{v109Publish(true);}catch(e){cvLog(e,"v122TrLibrary:13031");}
-  try{await v126TraktBackfill(false);}catch(e){cvLog(e,"v122TrLibrary:13032");}
 }
 
 /* ===== v123: Set my place, next episode follows your latest tick, Watching now artwork fix ===== */
@@ -16830,7 +17109,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
 <script id="v81-help-js">
 (function(){
   if(window.CineVaultHelp)return;
-  var VERSION='v137',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
+  var VERSION='v139',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
   function $(s,r){return (r||document).querySelector(s);}
   function norm(s){return String(s).toLowerCase().replace(/[^\p{L}\p{N}\s+']/gu,' ');}
   var SYN={backup:['export','restore','download'],sync:['cloud','publish'],user:['profile'],stars:['rating'],star:['rating'],movie:['film'],tv:['show'],password:['token'],phone:['mobile']};
