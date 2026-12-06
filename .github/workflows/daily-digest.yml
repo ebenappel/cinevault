@@ -2,6 +2,7 @@ name: CineVault daily digest
 
 # Sends one ntfy notification a day: new episodes of followed shows, season finales and premieres,
 # and (with a Movie of the Night key) new and leaving-soon titles on your services.
+# It also keeps an encrypted copy of the last 7 digests on a branch called digest-data, so the app can show them.
 # Secrets needed (Settings > Secrets and variables > Actions): NTFY_TOPIC, CV_FOLLOW_JSON, MOTN_API_KEY (optional).
 
 on:
@@ -22,7 +23,7 @@ on:
           - test-ping
 
 permissions:
-  contents: write   # only used for the once-a-month keep-alive commit below
+  contents: write   # used for the encrypted digest branch and the once-a-month keep-alive commit
 
 concurrency:
   group: cinevault-digest
@@ -55,6 +56,15 @@ jobs:
           SITE_URL: ${{ vars.CV_SITE_URL }}
         run: node digest/digest.mjs
 
+      - name: Load the saved digests
+        if: github.event_name == 'schedule' || inputs.mode != 'test-ping'
+        continue-on-error: true
+        run: |
+          mkdir -p digest-out
+          if git fetch -q --depth=1 origin digest-data; then
+            git show FETCH_HEAD:digests.enc > digest-out/digests.enc || rm -f digest-out/digests.enc
+          fi
+
       - name: Build and send the digest
         if: github.event_name == 'schedule' || inputs.mode != 'test-ping'
         env:
@@ -63,7 +73,26 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           MOTN_API_KEY: ${{ secrets.MOTN_API_KEY }}
           SITE_URL: ${{ vars.CV_SITE_URL }}
-        run: node digest/digest.mjs
+          DIGEST_OUT_DIR: digest-out
+        run: node digest/run-and-save.mjs
+
+      - name: Publish the encrypted copy for the app
+        if: success() && (github.event_name == 'schedule' || inputs.mode != 'test-ping')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f digest-out/digests.enc ]; then
+            cd digest-out
+            git init -q
+            git checkout -q -b digest-data
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add digests.enc
+            git commit -q -m "Encrypted digest history"
+            git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" digest-data
+            echo "Encrypted copy published."
+          fi
 
       - name: Tell me if the digest failed
         if: failure()
