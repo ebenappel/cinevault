@@ -42,6 +42,12 @@ export function saveHistory(dir, topic, entry) {
   fs.writeFileSync(file, encryptHistory(addHistory(prev, entry), topic));
 }
 
+// The notification shows at most 5 items. The app copy also keeps the rest, so the app can show everything.
+export function makeEntry(r, now = Date.now()) {
+  const extra = ((r.plan && r.plan.rest) || []).slice(0, 40).map((s) => String(s).slice(0, 220));
+  return { id: "g" + now, at: now, pv: !!r.preview, title: r.msg.title, lines: r.msg.message.split("\n"), x: extra };
+}
+
 async function main() {
   const r = await run();
   // The repository is public, so the log only says how many items there were, never which titles.
@@ -51,8 +57,7 @@ async function main() {
   const dir = process.env.DIGEST_OUT_DIR, topic = process.env.NTFY_TOPIC;
   if (r.sent && dir && topic) {
     try {
-      const now = Date.now();
-      saveHistory(dir, topic, { id: "g" + now, at: now, pv: !!r.preview, title: r.msg.title, lines: r.msg.message.split("\n") });
+      saveHistory(dir, topic, makeEntry(r));
       console.log("Encrypted copy for the app is ready.");
     } catch (e) { console.log("Could not prepare the encrypted copy: " + (e && e.message)); }
   }

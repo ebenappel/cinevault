@@ -148,8 +148,11 @@ export function compose({ episodes, streaming, pick, follow, now, sent = {} }) {
   const chosen = []; let round = 0;
   while (chosen.length < CAP && order.some((k) => cats[k].length > round)) { for (const k of order) { if (cats[k][round] && chosen.length < CAP) chosen.push({ k, ...cats[k][round] }); } round++; }
   const total = order.reduce((n, k) => n + cats[k].length, 0), more = total - chosen.length;
+  // Items that did not fit in the notification. The app shows them in its Today's digest card.
+  const picked = new Set(chosen.map((c) => c.k + "|" + c.key)), rest = [];
+  for (const k of order) for (const x of cats[k]) if (!picked.has(k + "|" + x.key)) rest.push(icon[k] + x.text);
   if (dayName(now) !== "Sunday") leavingOther = 0;
-  return { chosen: chosen.map((c) => ({ ...c, line: icon[c.k] + c.text })), more, leavingOther, total };
+  return { chosen: chosen.map((c) => ({ ...c, line: icon[c.k] + c.text })), more, rest, leavingOther, total };
 }
 
 export function message({ plan, notes, now }) {
@@ -237,7 +240,7 @@ if (isMain && process.env.PING === "true") {
     .then(() => console.log("Test notification sent.")).catch((e) => { console.error("Test failed: " + (e && e.message)); process.exit(1); });
 } else if (isMain) {
   run().then((r) => {
-    // Public repositories have public logs, so the log only says how many items there were, never which titles.
+    // The repository is public, so the log only says how many items there were, never which titles.
     const summary = r.reason ? "Nothing sent: " + r.reason + "." : (r.dry ? "Dry run: " : r.preview ? "Preview sent to your phone: " : "Digest sent: ") + r.plan.chosen.length + " item(s) shown, " + r.plan.more + " more in the app" + (r.notes.length ? ", " + r.notes.length + " source problem(s)" : "") + ".";
     console.log(summary);
     if (process.env.SHOW_TEXT === "true") console.log(r.msg.title + "\n" + r.msg.message);
