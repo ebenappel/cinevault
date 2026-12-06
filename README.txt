@@ -1,52 +1,37 @@
-CINEVAULT v145 - UPDATE PACK
-Built 6 December 2026. Replaces v139 to v144 (v145 includes everything from all of them).
-
-THIS BUILD HAS NO GOOGLE AI KEY IN IT
-No Google key is built in. Until you add one, Discover uses the bundled curated picks.
-Reminder: v141 to v144 contained the old key. Copies already on GitHub Pages and in the repository history still show it, so delete or rotate that old key in Google AI Studio.
+CINEVAULT v147 - UPDATE PACK
+Built Sunday 6 December 2026, 1:10 PM AEDT. Replaces v139 to v146 (v147 includes everything from all of them).
+All file times in this zip are Sydney local time.
 
 WHAT TO UPLOAD
   index.html   (replace the one in the repository root)
   sw.js        (replace the one in the repository root)
-Do NOT upload the help/ folder again; it has not changed since v135.
+Do NOT upload the help/ folder again. The daily-digest files are in the separate digest-pack zip.
 On GitHub: Add file > Upload files, drop index.html and sw.js, then Commit changes to main.
-Wait a minute or two for GitHub Pages. Open the app, close it fully and open it once more so the new service worker takes over.
+Wait a minute or two for GitHub Pages. Open the app, close it fully and open it once more.
 
 HOW TO CHECK THE INSTALL
-  1. Library Tools > App diagnostics and recovery says v145.
-  2. The page title reads: Appel Family CineVault - Studio 10.5 (v145).
-  3. The first line of sw.js says: CineVault v145 service worker.
-  4. Run self-test in that panel: all 21 checks pass.
+  1. Library Tools > App diagnostics and recovery says v147.
+  2. The page title reads: Appel Family CineVault - Studio 10.5 (v147).
+  3. The first line of sw.js says: CineVault v147 service worker.
+  4. Run self-test in that panel: all 26 checks pass.
 
-ADDING YOUR NEW KEY
-  Discover > Curated and AI > AI settings. Paste the key, leave "Remember on this device" ticked (now ticked by default), tap Use this key, then Test key.
-  Both AIza... and AQ.... keys are accepted.
-
-BACKING UP THE KEY
-  Plan > Setup status > Move settings > Save to a file (choose a passphrase of 8+ characters). The file is locked with that passphrase and holds your Google AI key and model, plus your TMDB, OMDb, Trakt, Simkl, Movie of the Night, departures and Family Cloud settings.
-  To restore: Move settings > Restore from file. Your key comes back and the app reloads.
-  The normal full backup (cinevault-full-backup .json) deliberately does NOT contain keys.
-  A key goes into Move settings only if "Remember on this device" is ticked. If unticked, it lives only until the page closes and is not backed up.
-
-FIXES IN v145 FOR THE KEY BACKUP (found while testing)
-  - The app keeps its data in the browser's IndexedDB store, but Move settings only looked in localStorage. Keys saved normally were therefore not found and not backed up. It now reads from the app's own store first.
-  - Restoring now writes into the same store. Before, a restored key could be ignored if an older key was already saved.
-  - A removed (empty) key is no longer saved as a blank entry that could wipe a good key on another phone.
-  - New self-tests check the key and model are on the backup list and that backup reads the app store.
-
-CARRIED FROM v144
-  - Poster fix: artwork goes into the card's own poster box, so titles no longer stack one letter per line.
-  - When Google refuses a key (HTTP 401/403) the message points you to Test key.
+WHAT IS NEW IN v147
+  DAILY DIGEST SETUP (Plan > Setup status > "Daily digest (GitHub + ntfy)")
+    - Make my private topic: a long random ntfy topic (cv- plus 24 letters and numbers).
+    - Copy my topic, and Send a test alert to confirm the ntfy app receives it.
+    - Copy my follow list / Save follow list as a file: the titles you are watching or want, for every profile on this phone, plus your streaming services. Titles only: no profile names, ratings or history. Yours is about 140 shows and 1 movie (8 KB).
+    - The topic is kept in Move settings backups. The follow list is not stored anywhere by the app; make a fresh one when you want to update the digest.
+  Carried from v146: full backup keeps the Firebase address, family code and push key (never tokens); backup file names use your local date.
 
 CHECKS RUN ON THIS BUILD (simulated Chromium phone, no internet)
-  - Self-test 21/21, no page errors, no Content-Security-Policy violations.
-  - Key round trip with a made-up AQ. key: saved, listed in Move settings, written to a passphrase-locked file (key not readable in the file), wrong passphrase rejected, restored over a different saved key, still active after a reload. With "Remember" unticked the key was not stored and not backed up.
-  - Index and sw.js searched: no Google key present.
+  - Self-test 26/26, no page errors, no Content-Security-Policy violations.
+  - Catalog and Watch screens identical to v145.
+  - With your 5 December backup: follow list built (142 shows, 130 of them "watching", 1 movie, 8 KB); topic made and kept; test alert sent in the right format to a simulated ntfy; follow list copied to the clipboard as valid JSON with no topic in it.
 NOT CHECKED
-  - Real Google, TMDB, TVMaze and AniList replies, real phone rendering, and the Android file picker for Save and Restore.
+  - The real ntfy service and app, real phones.
 
 FILES IN THIS ZIP
   README.txt   this file
-  v145.txt     version and file fingerprints
-  index.html   sha256 fd69099fb192c7772d10bf333a542a3da3c0cdfa25eaf45607340579b8884a19
-  sw.js        sha256 98dcf15142ebb826d3b9d08685cb002e256460cfed61f8c5e58c527bca22466c
+  v147.txt     version and file fingerprints
+  index.html   sha256 874864606cf80bf9541612bca313ebf1b5d5b8b0526c8ceb88923f1c14b1f98c
+  sw.js        sha256 9635e3ef8487a98b2d84b905226d849dd8a1cd89b6ce5eca539e73ab9664fe39
