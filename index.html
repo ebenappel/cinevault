@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-<!-- CineVault v156 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
+<!-- CineVault v157 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
   <meta charset="UTF-8" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' https: blob: data:; frame-src https:; worker-src 'self' blob:; manifest-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
 
-<meta name="cinevault-build" content="v156|2026-12-10" />
+<meta name="cinevault-build" content="v157|2026-12-10" />
 <script id="cv-activity">
 (function(){
-  window.CINEVAULT_BUILD={version:'v156',date:'2026-12-10'};
+  window.CINEVAULT_BUILD={version:'v157',date:'2026-12-10'};
   var A=window.__cvActivity={timers:{},obs:new Set(),keys:[],pops:[]};
   var si=window.setInterval,ci=window.clearInterval;
   window.setInterval=function(fn,ms){var id=si.apply(this,arguments);A.timers[id]=(ms|0);return id;};
@@ -95,7 +95,7 @@
   <meta name="description" content="CineVault Studio: watchlists, family recommendations, rewatches, Australian discovery and portable profiles." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <title>Appel Family CineVault — Studio 10.5 (v156)</title>
+  <title>Appel Family CineVault — Studio 10.5 (v157)</title>
   <link rel="preconnect" href="https://api.tvmaze.com" crossorigin /><link rel="dns-prefetch" href="https://itunes.apple.com" /><script>
 (function () {
   'use strict';
@@ -2504,7 +2504,7 @@ html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
       <div id="dpanel-ai" class="hidden space-y-4">
         <div class="cinema-surface rounded-2xl p-4 space-y-3">
           <div>
-            <h2 class="text-base font-extrabold text-white">Curated discoveries beyond your list</h2>
+            <h2 class="text-base font-extrabold text-white">Curated picks beyond your list</h2>
             <p class="text-xs text-slate-400">Selects 8 curated recommendations for <strong id="ai-prof-label" class="text-white">Eben</strong>'s favorites &amp; rewatches. Tap any card to preview before adding.</p>
           </div>
           <div class="flex flex-col sm:flex-row gap-2">
@@ -2523,6 +2523,7 @@ html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
             <button type="button" data-mood="Smart action thrillers & heist movies like Edge of Tomorrow, Nobody & Knives Out" class="ai-mood-chip pill-sleek px-3 py-1 rounded-full text-[11px] font-semibold">💥 Smart Action &amp; Heists</button>
           </div>
         </div>
+        <p class="text-xs text-slate-400">AI suggestions are optional. Without a key, this feature uses curated picks. Check Australian availability separately in the title details.</p><button type="button" class="btn-sleek" id="v157-discover-settings">Discovery settings</button>
         <details class="cv-note">
           <summary class="cursor-pointer font-semibold">AI settings (optional)</summary>
           <div class="space-y-3 mt-3">
@@ -2558,8 +2559,8 @@ html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
       <div id="dpanel-online" class="hidden space-y-4">
         <div class="cinema-surface rounded-2xl p-4 space-y-3">
           <div>
-            <h2 class="text-base font-extrabold text-white">🌐 Live Online Movie, Anime &amp; TV Search</h2>
-            <p class="text-xs text-slate-400" id="online-source-help">Searches several public catalogues together and merges duplicates: TVMaze, AniList, MyAnimeList, iTunes (AU first, then US), Wikidata and, optionally, TMDB. Each source reports success or failure, so a quiet failure is never shown as “no matches”.</p>
+            <h2 class="text-base font-extrabold text-white">Live catalogue search</h2>
+            <p class="text-xs text-slate-400" id="online-source-help">Live catalogue results are not recommendations or proof of Australian streaming availability. Searches several public catalogues together and merges duplicates: TVMaze, AniList, MyAnimeList, iTunes (AU first, then US), Wikidata and, optionally, TMDB. Each source reports success or failure, so a quiet failure is never shown as “no matches”.</p>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border border-white/10 bg-white/[0.03]">
             <div class="min-w-0 flex-1">
@@ -2754,7 +2755,7 @@ html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
     </section>
 
   </main>
-<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v156). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
+<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v157). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
 
   <!-- ===================== DETAIL / PREVIEW MODAL ===================== -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden">
@@ -9485,7 +9486,7 @@ function bindE23(){
    const p=e23node('div',null,m);
    p.className='cinema-surface rounded-2xl p-4 space-y-3';
    p.style.cssText='max-width:900px;margin:auto';
-   e23node('h2','Leaving soon · Australia · v156',p).id='e23-heading';
+   e23node('h2','Leaving soon · Australia · v157',p).id='e23-heading';
    e23button(p,'Close',()=>{m.classList.add('hidden');btn.focus();});
    e23node('div',null,p).id='e23-body';
  m.addEventListener('keydown',e=>{if(e.key==='Escape'){m.classList.add('hidden');btn.focus();}if(e.key==='Tab'){const focus=[...m.querySelectorAll('button,input,select,a[href]')].filter(n=>!n.disabled&&n.getClientRects().length);const first=focus[0],last=focus[focus.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
@@ -15626,7 +15627,7 @@ function v108HeadBtns(hb){
   var c=v83Btn('🍿 Fair night','btn-sleek px-3 py-2 rounded-xl text-xs font-bold',v108OpenFair,hb);c.id='v108-open-fair';v109Paint();
 }
 
-var V109SW="/* CineVault v156 service worker (generated by the app). Keeps the app itself available offline (network first, saved copy as fallback), plus alerts, notification taps, the morning digest and offline help pictures. */\nvar SHELL='cv-shell-v156',HELP=[];for(var i=1;i<=25;i++)HELP.push('help/help-'+(i<10?'0':'')+i+'.webp');\nfunction shellUrl(){return new URL('index.html',self.registration.scope).href;}\nself.addEventListener('install',function(e){e.waitUntil((async function(){try{var c=await caches.open('cv-help-1');await Promise.all(HELP.map(function(u){return c.add(u).catch(function(){});}));}catch(x){}try{var s=await caches.open(SHELL);await s.add(new Request(shellUrl(),{cache:'reload'}));}catch(x){}self.skipWaiting();})());});\nself.addEventListener('activate',function(e){e.waitUntil((async function(){try{var ks=await caches.keys();await Promise.all(ks.filter(function(k){return (k.indexOf('cv-help-')===0&&k!=='cv-help-1')||(k.indexOf('cv-shell-')===0&&k!==SHELL);}).map(function(k){return caches.delete(k);}));}catch(x){}await self.clients.claim();})());});\nself.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(r.mode==='navigate'&&u.origin===self.location.origin){e.respondWith(fetch(r).then(function(res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(SHELL).then(function(cc){cc.put(shellUrl(),cp);}).catch(function(){});}return res;}).catch(function(){return caches.match(shellUrl()).then(function(m){return m||Response.error();});}));return;}if(u.origin!==self.location.origin||u.pathname.indexOf('/help/help-')<0||u.pathname.slice(-5)!=='.webp')return;e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open('cv-help-1').then(function(c){c.put(r,cp);});}return res;});}));});\nself.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'CineVault',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||d.convId||'cinevault',data:{convId:d.convId||''}}));});\nself.addEventListener('notificationclick',function(e){e.notification.close();var convId=(e.notification.data||{}).convId||'';e.waitUntil((async function(){var all=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(var i=0;i<all.length;i++){if('focus' in all[i]){await all[i].focus();if(convId)all[i].postMessage({type:'open-chat',convId:convId});return;}}if(self.clients.openWindow)await self.clients.openWindow('./'+(convId?'#chat='+encodeURIComponent(convId):''));})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-digest')return;e.waitUntil((async function(){var c=await caches.open('cv-digest-v1'),u=new URL('cv-digest.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json(),n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');var list=(d.days&&d.days[k])||[];if(!list.length||n.getHours()<5||d.shown===k)return;d.shown=k;await c.put(u,new Response(JSON.stringify(d)));await self.registration.showNotification('Airing today',{body:list.slice(0,4).map(function(x){return x.title+' '+x.label;}).join(', ')+(list.length>4?' and '+(list.length-4)+' more':''),icon:'icon-192.png',tag:'cv-digest'});})());});\n";
+var V109SW="/* CineVault v157 service worker (generated by the app). Keeps the app itself available offline (network first, saved copy as fallback), plus alerts, notification taps, the morning digest and offline help pictures. */\nvar SHELL='cv-shell-v157',HELP=[];for(var i=1;i<=25;i++)HELP.push('help/help-'+(i<10?'0':'')+i+'.webp');\nfunction shellUrl(){return new URL('index.html',self.registration.scope).href;}\nself.addEventListener('install',function(e){e.waitUntil((async function(){try{var c=await caches.open('cv-help-1');await Promise.all(HELP.map(function(u){return c.add(u).catch(function(){});}));}catch(x){}try{var s=await caches.open(SHELL);await s.add(new Request(shellUrl(),{cache:'reload'}));}catch(x){}self.skipWaiting();})());});\nself.addEventListener('activate',function(e){e.waitUntil((async function(){try{var ks=await caches.keys();await Promise.all(ks.filter(function(k){return (k.indexOf('cv-help-')===0&&k!=='cv-help-1')||(k.indexOf('cv-shell-')===0&&k!==SHELL);}).map(function(k){return caches.delete(k);}));}catch(x){}await self.clients.claim();})());});\nself.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(r.mode==='navigate'&&u.origin===self.location.origin){e.respondWith(fetch(r).then(function(res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(SHELL).then(function(cc){cc.put(shellUrl(),cp);}).catch(function(){});}return res;}).catch(function(){return caches.match(shellUrl()).then(function(m){return m||Response.error();});}));return;}if(u.origin!==self.location.origin||u.pathname.indexOf('/help/help-')<0||u.pathname.slice(-5)!=='.webp')return;e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open('cv-help-1').then(function(c){c.put(r,cp);});}return res;});}));});\nself.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'CineVault',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||d.convId||'cinevault',data:{convId:d.convId||''}}));});\nself.addEventListener('notificationclick',function(e){e.notification.close();var convId=(e.notification.data||{}).convId||'';e.waitUntil((async function(){var all=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(var i=0;i<all.length;i++){if('focus' in all[i]){await all[i].focus();if(convId)all[i].postMessage({type:'open-chat',convId:convId});return;}}if(self.clients.openWindow)await self.clients.openWindow('./'+(convId?'#chat='+encodeURIComponent(convId):''));})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-digest')return;e.waitUntil((async function(){var c=await caches.open('cv-digest-v1'),u=new URL('cv-digest.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json(),n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');var list=(d.days&&d.days[k])||[];if(!list.length||n.getHours()<5||d.shown===k)return;d.shown=k;await c.put(u,new Response(JSON.stringify(d)));await self.registration.showNotification('Airing today',{body:list.slice(0,4).map(function(x){return x.title+' '+x.label;}).join(', ')+(list.length>4?' and '+(list.length-4)+' more':''),icon:'icon-192.png',tag:'cv-digest'});})());});\n\nself.addEventListener(\"message\", e => { if (e.data === \"cv-release-version\" && e.ports[0]) e.ports[0].postMessage(\"v157\"); });\n";
 function v109Manifest(abs){var page=location.href.split('#')[0].split('?')[0];return {name:'Appel Family CineVault',short_name:'CineVault',description:'Your family’s private movie and TV vault',start_url:abs?page:'./',scope:abs?page.replace(/[^\/]*$/,''):'./',display:'standalone',background_color:'#121313',theme_color:'#121313',icons:[],share_target:{action:abs?page:'./',method:'GET',params:{title:'title',text:'text',url:'url'}}};}
 function v109Icon(sz){
     return new Promise(function(res){
@@ -16238,7 +16239,7 @@ function v150Status() {
   let t = ''; try { t = v113SummaryText(); } catch (x) { cvLog(x, 'v150Status'); }
   if (t && e.textContent !== t) e.textContent = t;
 }
-function v150Open() {
+function v150Open(event) {
   const S = v85Full('v150-settings', 'Settings'); if (!S) return;
   const det = v150Det(), ai = v150AiDet();
   const box = v83El('div', 'v85-box v86-qbox', null, S.ov), bar = v83El('div', 'v85-bar', null, box);
@@ -16246,7 +16247,7 @@ function v150Open() {
   v83El('p', 'v86-lead', 'Connections, backups, keys and alerts. Cloud, Chat and My Subs are in More too.', box);
   v155SettingsSearch(box); v156Backup(box);
   box.appendChild(det); const was = det.open; det.open = true; if (was) v113BuildSetup(det.querySelector('.v113-body'));
-  if (ai) box.appendChild(ai);
+  if (ai) { box.appendChild(ai); if (event === "discovery") { ai.open = true; ai.querySelector("summary").focus(); } }
   S.onClose = function () { const t = v150Stash(); t.appendChild(det); if (ai) t.appendChild(ai); v150Status(); };
 }
 function v150Menu() {
@@ -16275,6 +16276,7 @@ function v150Tidy() {
   if (!open) { if (det.parentNode !== stash) stash.appendChild(det); if (ai && ai.parentNode !== stash) stash.appendChild(ai); }
 }
 function v150Boot() {
+  const ds = document.getElementById("v157-discover-settings"); if (ds) ds.onclick = () => v150Open("discovery");
   try { v150Tidy(); } catch (e) { cvLog(e, 'v150Boot'); }
   let n = 0;
   setInterval(function () { if (document.hidden) return; try { v150Tidy(); if (++n % 3 === 0) v150Status(); } catch (e) { cvLog(e, 'v150Tick'); } }, 1500);
@@ -16344,7 +16346,16 @@ async function v155SwLine() {
   try {
     if (!('serviceWorker' in navigator)) return 'Offline copy: not supported in this browser.';
     const reg = await navigator.serviceWorker.getRegistration(), keys = window.caches ? await caches.keys() : [], v = CINEVAULT_BUILD.version;
-    return 'Page ' + v + '. Offline worker: ' + (reg ? (reg.active ? 'active' : 'installing or waiting') : 'not installed') + '. Offline copy for ' + v + ': ' + (keys.indexOf('cv-shell-' + v) >= 0 ? 'saved' : 'not saved yet (open the app once online, then reopen)') + '.';
+    const worker = navigator.serviceWorker.controller || (reg && reg.active);
+    const reported = worker ? await new Promise(resolve => {
+      const ch = new MessageChannel(); const finish = value => { clearTimeout(timer); ch.port1.close(); resolve(value); };
+      const timer = setTimeout(() => finish('not reported'), 700);
+      ch.port1.onmessage = e => finish(/^v\d+$/.test(e.data) ? e.data : 'not reported');
+      try { worker.postMessage('cv-release-version', [ch.port2]); } catch (_) { finish('not reported'); }
+    }) : 'not installed';
+    const digest = v149Inbox()[0];
+    const info = ' Digest workflow build and data schema: not reported by the current producer. Latest digest entry: ' + (digest ? (digest.preview ? 'preview, ' : '') + v149When(digest.at) : 'none saved') + '. Last app check: ' + (V149.checked ? v149When(V149.checked) : 'not checked this session') + '.';
+    return 'Page ' + v + '. Worker build: ' + reported + '. Offline worker: '  + (reg ? (reg.active ? 'active' : 'installing or waiting') : 'not installed') + '. Offline copy for ' + v + ': ' + (keys.indexOf('cv-shell-' + v) >= 0 ? 'saved' : 'not saved yet (open the app once online, then reopen)') + '.' + info;
   } catch (e) { return 'Offline worker state could not be read.'; }
 }
 (function () { const st = document.createElement('style'); st.id = 'v155-css';
@@ -17778,7 +17789,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
 <script id="v81-help-js">
 (function(){
   if(window.CineVaultHelp)return;
-  var VERSION='v156',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
+  var VERSION='v157',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
   function $(s,r){return (r||document).querySelector(s);}
   function norm(s){return String(s).toLowerCase().replace(/[^\p{L}\p{N}\s+']/gu,' ');}
   var SYN={backup:['export','restore','download'],sync:['cloud','publish'],user:['profile'],stars:['rating'],star:['rating'],movie:['film'],tv:['show'],password:['token'],phone:['mobile']};
