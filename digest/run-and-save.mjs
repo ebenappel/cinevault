@@ -43,16 +43,22 @@ export function saveHistory(dir, topic, entry) {
 }
 
 // The notification shows at most 5 items. The app copy also keeps the rest, so the app can show everything.
-// Entry field m reports the build, data format, generation time and honest limits to the app (counts only, no titles).
-export function makeEntry(r, now = Date.now()) {
+// Entry field m reports build, data format, times, source states and follow-list age to the app (counts and states only, no titles).
+export function makeEntry(r, now = Date.now(), env = process.env) {
   const rest = (r.plan && r.plan.rest) || [];
   const extra = rest.slice(0, 40).map((s) => String(s).slice(0, 220));
+  let fa = 0, fc = 0;
+  try { const o = JSON.parse(env.CV_FOLLOW_JSON || "{}"); fa = Date.parse(o.g) || 0; fc = (Array.isArray(o.shows) ? o.shows.length : 0) + (Array.isArray(o.movies) ? o.movies.length : 0); } catch { /* follow list unreadable */ }
+  const notes = Array.isArray(r.notes) ? r.notes : [], text = notes.join(" ");
   const m = {
-    w: "digest-2026-12-10", s: 2, gen: now, pub: 0,
-    src: Array.isArray(r.notes) ? r.notes.length : 0,
+    w: "digest-2026-12-10b", s: 3, gen: now, pub: 0,
+    src: notes.length,
     shown: r.plan && Array.isArray(r.plan.chosen) ? r.plan.chosen.length : 0,
     more: r.plan && Number.isFinite(r.plan.more) ? r.plan.more : 0,
     kept: extra.length, cut: Math.max(0, rest.length - 40),
+    fa, fc,
+    ep: /episode/i.test(text) ? "partial" : "ok",
+    sv: !String(env.MOTN_API_KEY || "").trim() ? "off" : /streaming/i.test(text) ? "problem" : "ok",
   };
   return { id: "g" + now, at: now, pv: !!r.preview, title: r.msg.title, lines: r.msg.message.split("\n"), x: extra, m };
 }
