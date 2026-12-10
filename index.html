@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-<!-- CineVault v154 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
+<!-- CineVault v156 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
   <meta charset="UTF-8" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' https: blob: data:; frame-src https:; worker-src 'self' blob:; manifest-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
 
-<meta name="cinevault-build" content="v154|2026-12-06" />
+<meta name="cinevault-build" content="v156|2026-12-10" />
 <script id="cv-activity">
 (function(){
-  window.CINEVAULT_BUILD={version:'v154',date:'2026-12-06'};
+  window.CINEVAULT_BUILD={version:'v156',date:'2026-12-10'};
   var A=window.__cvActivity={timers:{},obs:new Set(),keys:[],pops:[]};
   var si=window.setInterval,ci=window.clearInterval;
   window.setInterval=function(fn,ms){var id=si.apply(this,arguments);A.timers[id]=(ms|0);return id;};
@@ -95,7 +95,7 @@
   <meta name="description" content="CineVault Studio: watchlists, family recommendations, rewatches, Australian discovery and portable profiles." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <title>Appel Family CineVault — Studio 10.5 (v154)</title>
+  <title>Appel Family CineVault — Studio 10.5 (v156)</title>
   <link rel="preconnect" href="https://api.tvmaze.com" crossorigin /><link rel="dns-prefetch" href="https://itunes.apple.com" /><script>
 (function () {
   'use strict';
@@ -2754,7 +2754,7 @@ html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
     </section>
 
   </main>
-<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v154). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
+<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v156). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
 
   <!-- ===================== DETAIL / PREVIEW MODAL ===================== -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden">
@@ -9485,7 +9485,7 @@ function bindE23(){
    const p=e23node('div',null,m);
    p.className='cinema-surface rounded-2xl p-4 space-y-3';
    p.style.cssText='max-width:900px;margin:auto';
-   e23node('h2','Leaving soon · Australia · v154',p).id='e23-heading';
+   e23node('h2','Leaving soon · Australia · v156',p).id='e23-heading';
    e23button(p,'Close',()=>{m.classList.add('hidden');btn.focus();});
    e23node('div',null,p).id='e23-body';
  m.addEventListener('keydown',e=>{if(e.key==='Escape'){m.classList.add('hidden');btn.focus();}if(e.key==='Tab'){const focus=[...m.querySelectorAll('button,input,select,a[href]')].filter(n=>!n.disabled&&n.getClientRects().length);const first=focus[0],last=focus[focus.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
@@ -15626,7 +15626,7 @@ function v108HeadBtns(hb){
   var c=v83Btn('🍿 Fair night','btn-sleek px-3 py-2 rounded-xl text-xs font-bold',v108OpenFair,hb);c.id='v108-open-fair';v109Paint();
 }
 
-var V109SW="/* CineVault v154 service worker (generated by the app). Keeps the app itself available offline (network first, saved copy as fallback), plus alerts, notification taps, the morning digest and offline help pictures. */\nvar SHELL='cv-shell-v154',HELP=[];for(var i=1;i<=25;i++)HELP.push('help/help-'+(i<10?'0':'')+i+'.webp');\nfunction shellUrl(){return new URL('index.html',self.registration.scope).href;}\nself.addEventListener('install',function(e){e.waitUntil((async function(){try{var c=await caches.open('cv-help-1');await Promise.all(HELP.map(function(u){return c.add(u).catch(function(){});}));}catch(x){}try{var s=await caches.open(SHELL);await s.add(new Request(shellUrl(),{cache:'reload'}));}catch(x){}self.skipWaiting();})());});\nself.addEventListener('activate',function(e){e.waitUntil((async function(){try{var ks=await caches.keys();await Promise.all(ks.filter(function(k){return (k.indexOf('cv-help-')===0&&k!=='cv-help-1')||(k.indexOf('cv-shell-')===0&&k!==SHELL);}).map(function(k){return caches.delete(k);}));}catch(x){}await self.clients.claim();})());});\nself.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(r.mode==='navigate'&&u.origin===self.location.origin){e.respondWith(fetch(r).then(function(res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(SHELL).then(function(cc){cc.put(shellUrl(),cp);}).catch(function(){});}return res;}).catch(function(){return caches.match(shellUrl()).then(function(m){return m||Response.error();});}));return;}if(u.origin!==self.location.origin||u.pathname.indexOf('/help/help-')<0||u.pathname.slice(-5)!=='.webp')return;e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open('cv-help-1').then(function(c){c.put(r,cp);});}return res;});}));});\nself.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'CineVault',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||d.convId||'cinevault',data:{convId:d.convId||''}}));});\nself.addEventListener('notificationclick',function(e){e.notification.close();var convId=(e.notification.data||{}).convId||'';e.waitUntil((async function(){var all=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(var i=0;i<all.length;i++){if('focus' in all[i]){await all[i].focus();if(convId)all[i].postMessage({type:'open-chat',convId:convId});return;}}if(self.clients.openWindow)await self.clients.openWindow('./'+(convId?'#chat='+encodeURIComponent(convId):''));})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-digest')return;e.waitUntil((async function(){var c=await caches.open('cv-digest-v1'),u=new URL('cv-digest.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json(),n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');var list=(d.days&&d.days[k])||[];if(!list.length||n.getHours()<5||d.shown===k)return;d.shown=k;await c.put(u,new Response(JSON.stringify(d)));await self.registration.showNotification('Airing today',{body:list.slice(0,4).map(function(x){return x.title+' '+x.label;}).join(', ')+(list.length>4?' and '+(list.length-4)+' more':''),icon:'icon-192.png',tag:'cv-digest'});})());});\n";
+var V109SW="/* CineVault v156 service worker (generated by the app). Keeps the app itself available offline (network first, saved copy as fallback), plus alerts, notification taps, the morning digest and offline help pictures. */\nvar SHELL='cv-shell-v156',HELP=[];for(var i=1;i<=25;i++)HELP.push('help/help-'+(i<10?'0':'')+i+'.webp');\nfunction shellUrl(){return new URL('index.html',self.registration.scope).href;}\nself.addEventListener('install',function(e){e.waitUntil((async function(){try{var c=await caches.open('cv-help-1');await Promise.all(HELP.map(function(u){return c.add(u).catch(function(){});}));}catch(x){}try{var s=await caches.open(SHELL);await s.add(new Request(shellUrl(),{cache:'reload'}));}catch(x){}self.skipWaiting();})());});\nself.addEventListener('activate',function(e){e.waitUntil((async function(){try{var ks=await caches.keys();await Promise.all(ks.filter(function(k){return (k.indexOf('cv-help-')===0&&k!=='cv-help-1')||(k.indexOf('cv-shell-')===0&&k!==SHELL);}).map(function(k){return caches.delete(k);}));}catch(x){}await self.clients.claim();})());});\nself.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(r.mode==='navigate'&&u.origin===self.location.origin){e.respondWith(fetch(r).then(function(res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(SHELL).then(function(cc){cc.put(shellUrl(),cp);}).catch(function(){});}return res;}).catch(function(){return caches.match(shellUrl()).then(function(m){return m||Response.error();});}));return;}if(u.origin!==self.location.origin||u.pathname.indexOf('/help/help-')<0||u.pathname.slice(-5)!=='.webp')return;e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open('cv-help-1').then(function(c){c.put(r,cp);});}return res;});}));});\nself.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'CineVault',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||d.convId||'cinevault',data:{convId:d.convId||''}}));});\nself.addEventListener('notificationclick',function(e){e.notification.close();var convId=(e.notification.data||{}).convId||'';e.waitUntil((async function(){var all=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(var i=0;i<all.length;i++){if('focus' in all[i]){await all[i].focus();if(convId)all[i].postMessage({type:'open-chat',convId:convId});return;}}if(self.clients.openWindow)await self.clients.openWindow('./'+(convId?'#chat='+encodeURIComponent(convId):''));})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-digest')return;e.waitUntil((async function(){var c=await caches.open('cv-digest-v1'),u=new URL('cv-digest.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json(),n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');var list=(d.days&&d.days[k])||[];if(!list.length||n.getHours()<5||d.shown===k)return;d.shown=k;await c.put(u,new Response(JSON.stringify(d)));await self.registration.showNotification('Airing today',{body:list.slice(0,4).map(function(x){return x.title+' '+x.label;}).join(', ')+(list.length>4?' and '+(list.length-4)+' more':''),icon:'icon-192.png',tag:'cv-digest'});})());});\n";
 function v109Manifest(abs){var page=location.href.split('#')[0].split('?')[0];return {name:'Appel Family CineVault',short_name:'CineVault',description:'Your family’s private movie and TV vault',start_url:abs?page:'./',scope:abs?page.replace(/[^\/]*$/,''):'./',display:'standalone',background_color:'#121313',theme_color:'#121313',icons:[],share_target:{action:abs?page:'./',method:'GET',params:{title:'title',text:'text',url:'url'}}};}
 function v109Icon(sz){
     return new Promise(function(res){
@@ -16062,13 +16062,13 @@ function v147Setup(body) {
   }, sec).id = 'v147-test';
   const lst = v83El('p', 'v83-sm', '', sec);
   v83Btn('Copy my follow list', 'btn-sleek px-3 py-2 rounded-xl text-xs font-bold', async () => {
-    const f = v147FollowList(), text = JSON.stringify(f);
+    const f = v147FollowList(), text = JSON.stringify(f); v155Stamp();
     lst.textContent = f.shows.length + ' shows and ' + f.movies.length + ' movies (' + Math.round(text.length / 1000) + ' KB, titles only: no names, ratings or history).';
     out.textContent = (await v147Copy(text)) ? 'Copied. Paste it into the GitHub secret CV_FOLLOW_JSON.' : 'This browser would not copy. Use Save as a file, or select the text in the box below.';
     box.value = text; box.hidden = false;
   }, sec).id = 'v147-copy-follow';
   v83Btn('Save follow list as a file', 'btn-sleek px-3 py-2 rounded-xl text-xs font-bold', () => {
-    const f = v147FollowList(); downloadJSON(f, 'cinevault-digest-follow-' + v146Stamp() + '.json');
+    const f = v147FollowList(); v155Stamp(); downloadJSON(f, 'cinevault-digest-follow-' + v146Stamp() + '.json');
     lst.textContent = f.shows.length + ' shows and ' + f.movies.length + ' movies saved. Delete the file after pasting it into GitHub.';
   }, sec).id = 'v147-save-follow';
   const box = v83El('textarea', 'v114-in', '', sec); box.readOnly = true; box.hidden = true; box.rows = 4; box.setAttribute('aria-label', 'Text to copy'); box.id = 'v147-box';
@@ -16082,7 +16082,8 @@ function v149Clean(x) {
   if (!x || !(Number(x.at) > 0) || !Array.isArray(x.lines)) return null;
   return { id: String(x.id || x.at).slice(0, 40), at: Number(x.at), preview: !!x.preview, title: String(x.title || '').slice(0, 120),
     lines: x.lines.map(s => String(s).trim()).filter(Boolean).slice(0, 12).map(s => s.slice(0, 220)),
-    extra: Array.isArray(x.extra) ? x.extra.map(s => String(s).trim()).filter(Boolean).slice(0, 40).map(s => s.slice(0, 220)) : [] };
+    extra: Array.isArray(x.extra) ? x.extra.map(s => String(s).trim()).filter(Boolean).slice(0, 40).map(s => s.slice(0, 220)) : [],
+    omit: (Number(x.omit) || 0) + Math.max(0, x.lines.filter(q => String(q).trim()).length - 12) + (Array.isArray(x.extra) ? Math.max(0, x.extra.filter(q => String(q).trim()).length - 40) : 0) };
 }
 function v149Parse(text) {
   const out = [];
@@ -16106,7 +16107,7 @@ function v149Merge(old, add) {
   });
   return kept.slice(0, 8);
 }
-function v149Inbox() { return v149Merge(StorageService.read(V149_KEY, []), []); }
+function v149Inbox() { try { v155Isolate(); } catch (e) { cvLog(e, 'v155Isolate'); } return v149Merge(StorageService.read(V149_KEY, []), []); }
 function v149B64(s) { const b = atob(String(s)), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
 async function v149Open(text, topic) {
   const o = JSON.parse(text); if (!o || o.v !== 1) throw new Error('unknown format');
@@ -16160,6 +16161,7 @@ function v149Paint() {
     v83El('p', 'text-xs text-slate-400', (d.preview ? 'Preview \u00b7 ' : '') + (old ? 'Latest: ' : 'Received ') + v149When(d.at) + (old ? '. Nothing newer has been sent.' : ''), card);
     const all = v149Full(d), LIM = 4, many = all.length > LIM, expanded = V149.open;
     (many && !expanded ? all.slice(0, LIM) : all).forEach(t => v83El('div', 'text-sm text-slate-200', t, card));
+    if (d.omit > 0) v83El('p', 'text-xs text-amber-300', d.omit + ' more item' + (d.omit === 1 ? ' was' : 's were') + ' left out of this card because of its size limits. The phone notification may list others.', card);
     if (many) {
       const tg = v83Btn(expanded ? 'Show less \u25b4' : 'Show all ' + all.length + ' lines \u25be', 'btn-sleek px-3 py-1.5 rounded-xl text-xs font-bold', () => { V149.open = !V149.open; v149Paint(); }, card);
       tg.id = 'v149-expand'; tg.setAttribute('aria-expanded', expanded ? 'true' : 'false'); tg.setAttribute('aria-controls', 'v149-digest');
@@ -16170,6 +16172,9 @@ function v149Paint() {
     }
   }
   if (V149.err) v83El('p', 'text-xs text-amber-300', 'Could not check everything just now (' + V149.err + '). Showing what is saved on this phone.', card);
+  if (V155.note) v83El('p', 'text-xs text-amber-300', V155.note, card);
+  if (V149.checked) v83El('p', 'text-xs text-slate-500', 'Last checked ' + v149When(V149.checked) + '.', card);
+  { const fa = v155FollowAge(); v83El('p', 'text-xs ' + (fa.warn ? 'text-amber-300' : 'text-slate-500'), fa.text, card); }
   const b = v83Btn(V149.busy ? 'Checking\u2026' : 'Check now', 'btn-sleek px-3 py-2 rounded-xl text-xs font-bold', () => v149Fetch(true), card); b.id = 'v149-check'; b.disabled = V149.busy;
   v83El('p', 'text-xs text-slate-500', 'The GitHub job keeps an encrypted copy of the last 7 digests that only your topic can open. CineVault reads it and keeps what it finds on this phone. Digests are not backed up or shared.', card);
 }
@@ -16239,6 +16244,7 @@ function v150Open() {
   const box = v83El('div', 'v85-box v86-qbox', null, S.ov), bar = v83El('div', 'v85-bar', null, box);
   v83El('strong', null, '\u2699\ufe0f Settings', bar); v83Btn('Close \u2715', 'v83-cbtn', function () { S.close(); }, bar).id = 'v150-close';
   v83El('p', 'v86-lead', 'Connections, backups, keys and alerts. Cloud, Chat and My Subs are in More too.', box);
+  v155SettingsSearch(box); v156Backup(box);
   box.appendChild(det); const was = det.open; det.open = true; if (was) v113BuildSetup(det.querySelector('.v113-body'));
   if (ai) box.appendChild(ai);
   S.onClose = function () { const t = v150Stash(); t.appendChild(det); if (ai) t.appendChild(ai); v150Status(); };
@@ -16274,6 +16280,76 @@ function v150Boot() {
   setInterval(function () { if (document.hidden) return; try { v150Tidy(); if (++n % 3 === 0) v150Status(); } catch (e) { cvLog(e, 'v150Tick'); } }, 1500);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(v150Boot, 900); }); else setTimeout(v150Boot, 900);
+
+/* ===== v155-v156: digest topic isolation, honest limits, follow-list age, searchable Settings with a Data & backup section, offline-copy check, 44 px targets ===== */
+const V155 = { note: '' };
+const V155_FP = 'afcv_digest_topic_fp_v155', V155_FOLLOW = 'afcv_follow_export_at_v155';
+function v155Fp(t) { let h = 5381; t = String(t || ''); for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0; return h.toString(36); }
+function v155Isolate() {
+  const t = v147Cfg().topic; if (!t) return;
+  const fp = v155Fp(t), have = StorageService.read(V155_FP, '');
+  if (have === fp) return;
+  if (have) { StorageService.write(V149_KEY, [], true); V155.note = 'The digest topic changed, so digests saved from the previous topic were cleared from this phone.'; }
+  StorageService.write(V155_FP, fp, true);
+}
+function v155Stamp() { StorageService.write(V155_FOLLOW, Date.now(), true); }
+function v155FollowAge() {
+  const at = Number(StorageService.read(V155_FOLLOW, 0)) || 0;
+  if (!at) return { warn: true, text: 'Follow list: no export recorded on this phone yet. The digest only covers shows you have copied into GitHub (More \u2192 Settings \u2192 Daily digest).' };
+  const days = Math.floor((Date.now() - at) / 86400000);
+  return { warn: days >= 7, text: 'Follow list last copied or saved ' + (days < 1 ? 'today' : days === 1 ? '1 day ago' : days + ' days ago') + (days >= 7 ? '. Copy it again if your lists have changed.' : '.') };
+}
+function v156Backup(box) {
+  const sec = v114Sec(box, '\ud83d\udcbe Data & backup (start here)'); sec.parentElement.open = true;
+  const st = (function () { try { return backupState(); } catch (e) { return {}; } })(), at = Number(st && st.at) || 0, days = at ? Math.floor((Date.now() - at) / 86400000) : -1;
+  v83El('p', 'v83-sm', at ? 'Last full backup from this phone: ' + (days < 1 ? 'today' : days === 1 ? '1 day ago' : days + ' days ago') + '.' : 'No full backup recorded on this phone yet.', sec);
+  v83El('p', 'v83-sm', 'A full backup includes: every profile, ratings, watch status and progress, custom titles, smart lists, family shares, watch log, saved episode summaries (shown as possibly out of date until refreshed) and the Family Cloud address. It leaves out: API keys, Trakt and Simkl sign-ins, the digest topic and chat history. Keys and sign-ins have their own encrypted file under Move settings, below. A download is not proof of a good backup: use Preview to check a file before you rely on it.', sec);
+  v83Btn('Back up everything now', 'btn-sleek-primary px-3 py-2 rounded-xl text-xs font-bold', function () { exportEverything(); }, sec).id = 'v156-backup';
+  v83El('strong', 'v83-sm', 'Preview a backup file before restoring', sec);
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json,.json'; inp.id = 'v156-file'; inp.setAttribute('aria-label', 'Choose a backup file to preview'); sec.appendChild(inp);
+  const out = v83El('p', 'v83-sm', '', sec); out.setAttribute('role', 'status'); const act = v83El('div', null, '', sec);
+  inp.onchange = async function () {
+    act.replaceChildren(); const f = inp.files && inp.files[0]; if (!f) return;
+    try {
+      if (f.size > 20000000) throw new Error('Backup exceeds 20 MB');
+      const parsed = parseFullBackup(await f.text()), keys = Object.keys(parsed.profiles);
+      out.textContent = 'Preview only. Nothing has changed. This file holds ' + keys.length + ' profile' + (keys.length === 1 ? '' : 's') + ': ' + keys.map(function (k) { const p = parsed.profiles[k] || {}; return (p.name || k) + ' (' + Object.keys(p.userData || {}).length + ' title records)'; }).join(', ') + '. ' + (parsed.cloud ? 'It includes a Family Cloud address. ' : '') + 'File saved ' + new Date(f.lastModified).toLocaleDateString() + '.';
+      v83Btn('Restore this backup', 'btn-sleek px-3 py-2 rounded-xl text-xs font-bold', async function () {
+        if (!(await window.v63Confirm('Replace ALL profiles on this device with ' + keys.length + ' profile(s) from this backup? A recovery snapshot is saved first.'))) return;
+        v34ApplyParsed(parsed);
+        try { if (v146ApplyCloud(parsed.cloud)) showToast('Family Cloud address restored. Open the cloud button to connect.'); } catch (e) { cvLog(e, 'v156Restore'); }
+      }, act).id = 'v156-apply';
+    } catch (e) { out.textContent = 'This file cannot be restored: ' + (e && e.message ? e.message : 'unreadable'); }
+  };
+}
+function v155SettingsSearch(box) {
+  const w = v83El('div', 'v155-search', null, box), lab = v83El('label', 'v83-sm', 'Search settings', w);
+  const inp = document.createElement('input'); inp.type = 'search'; inp.id = 'v155-q'; inp.placeholder = 'For example: topic, backup, Trakt, key'; inp.className = 'v114-in'; inp.autocomplete = 'off';
+  lab.setAttribute('for', 'v155-q'); w.appendChild(inp);
+  const msg = v83El('p', 'v83-sm', '', w); msg.setAttribute('role', 'status');
+  inp.addEventListener('input', function () {
+    const q = inp.value.trim().toLowerCase(), list = Array.prototype.slice.call(box.querySelectorAll('details.v114-sec'));
+    const ai = document.getElementById('v150-ai'); if (ai && box.contains(ai)) list.push(ai);
+    let n = 0;
+    list.forEach(function (d) {
+      const sm = d.querySelector('summary'), st = sm ? sm.textContent : '';
+      const al = /Move settings/.test(st) ? ' backup restore export transfer encrypted credential' : /Daily digest/.test(st) ? ' topic notification alert ntfy github follow' : /Trakt/.test(st) ? ' simkl sync import history' : /streaming links/i.test(st) ? ' netflix stan disney subscription' : '';
+      const hit = !q || (d.textContent + al).toLowerCase().indexOf(q) >= 0;
+      d.style.display = hit ? '' : 'none'; if (q && hit) { d.open = true; n++; }
+    });
+    msg.textContent = !q ? '' : n ? n + ' section' + (n === 1 ? '' : 's') + ' match.' : (/netflix|stan|disney|binge|foxtel|subscri|streaming/.test(q) ? 'Streaming services are under More \u2192 My Subs.' : /chat|message/.test(q) ? 'Chat alerts are inside Chat, under More.' : 'No settings match that.');
+  });
+}
+async function v155SwLine() {
+  try {
+    if (!('serviceWorker' in navigator)) return 'Offline copy: not supported in this browser.';
+    const reg = await navigator.serviceWorker.getRegistration(), keys = window.caches ? await caches.keys() : [], v = CINEVAULT_BUILD.version;
+    return 'Page ' + v + '. Offline worker: ' + (reg ? (reg.active ? 'active' : 'installing or waiting') : 'not installed') + '. Offline copy for ' + v + ': ' + (keys.indexOf('cv-shell-' + v) >= 0 ? 'saved' : 'not saved yet (open the app once online, then reopen)') + '.';
+  } catch (e) { return 'Offline worker state could not be read.'; }
+}
+(function () { const st = document.createElement('style'); st.id = 'v155-css';
+  st.textContent = '#v150-settings .btn-sleek,#v150-settings .btn-sleek-primary,#v150-settings .v83-cbtn,#v150-settings summary,#v149-digest .btn-sleek,#v154-code-box .btn-sleek{min-height:44px}#v155-q{min-height:44px;width:100%}.v155-search{margin:8px 0}';
+  document.head.appendChild(st); })();
 
 /* ===== v154: Make a private family code (a long random code works as the private key to your family data) ===== */
 function v154MakeCode() {
@@ -17443,6 +17519,7 @@ function cvOpenDiagnostics(){
     v83El('strong',null,'App diagnostics and recovery',bar);
     v83Btn('Close','v83-cbtn',()=>S.close(),bar);
     v83El('p','v83-sm',cvBuildLine(),box).id='cv-build-line';
+    v83El('p','v83-sm','Checking offline copy\u2026',box).id='v155-sw'; v155SwLine().then(function(x){const e=document.getElementById('v155-sw');if(e)e.textContent=x;});
     v83El('p','v83-sm','Read-only local checks. These do not contact Trakt or Simkl or verify live sync.',box);
     const st=v83El('p','v83-sm',null,box),list=v83El('div',null,null,box);
     st.setAttribute('role','status');
@@ -17701,7 +17778,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
 <script id="v81-help-js">
 (function(){
   if(window.CineVaultHelp)return;
-  var VERSION='v154',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
+  var VERSION='v156',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
   function $(s,r){return (r||document).querySelector(s);}
   function norm(s){return String(s).toLowerCase().replace(/[^\p{L}\p{N}\s+']/gu,' ');}
   var SYN={backup:['export','restore','download'],sync:['cloud','publish'],user:['profile'],stars:['rating'],star:['rating'],movie:['film'],tv:['show'],password:['token'],phone:['mobile']};
