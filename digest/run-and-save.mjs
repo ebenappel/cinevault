@@ -43,9 +43,18 @@ export function saveHistory(dir, topic, entry) {
 }
 
 // The notification shows at most 5 items. The app copy also keeps the rest, so the app can show everything.
+// Entry field m reports the build, data format, generation time and honest limits to the app (counts only, no titles).
 export function makeEntry(r, now = Date.now()) {
-  const extra = ((r.plan && r.plan.rest) || []).slice(0, 40).map((s) => String(s).slice(0, 220));
-  return { id: "g" + now, at: now, pv: !!r.preview, title: r.msg.title, lines: r.msg.message.split("\n"), x: extra };
+  const rest = (r.plan && r.plan.rest) || [];
+  const extra = rest.slice(0, 40).map((s) => String(s).slice(0, 220));
+  const m = {
+    w: "digest-2026-12-10", s: 2, gen: now, pub: 0,
+    src: Array.isArray(r.notes) ? r.notes.length : 0,
+    shown: r.plan && Array.isArray(r.plan.chosen) ? r.plan.chosen.length : 0,
+    more: r.plan && Number.isFinite(r.plan.more) ? r.plan.more : 0,
+    kept: extra.length, cut: Math.max(0, rest.length - 40),
+  };
+  return { id: "g" + now, at: now, pv: !!r.preview, title: r.msg.title, lines: r.msg.message.split("\n"), x: extra, m };
 }
 
 async function main() {
@@ -57,7 +66,9 @@ async function main() {
   const dir = process.env.DIGEST_OUT_DIR, topic = process.env.NTFY_TOPIC;
   if (r.sent && dir && topic) {
     try {
-      saveHistory(dir, topic, makeEntry(r));
+      const entry = makeEntry(r);
+      entry.m.pub = Date.now();
+      saveHistory(dir, topic, entry);
       console.log("Encrypted copy for the app is ready.");
     } catch (e) { console.log("Could not prepare the encrypted copy: " + (e && e.message)); }
   }
