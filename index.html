@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-<!-- CineVault v170 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
+<!-- CineVault v171 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
   <meta charset="UTF-8" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' https: blob: data:; frame-src https:; worker-src 'self' blob:; manifest-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
 
-<meta name="cinevault-build" content="v170|2026-12-11" />
+<meta name="cinevault-build" content="v171|2026-12-11" />
 <script id="cv-activity">
 (function(){
-  window.CINEVAULT_BUILD={version:'v170',date:'2026-12-11'};
+  window.CINEVAULT_BUILD={version:'v171',date:'2026-12-11'};
   var A=window.__cvActivity={timers:{},obs:new Set(),keys:[],pops:[],cn:{},cb:[0,0],t0:Date.now(),hs:0,hms:0,res:0};
   document.addEventListener('visibilitychange',function(){if(document.hidden){A.hs=Date.now();}else{if(A.hs){A.hms+=Date.now()-A.hs;A.hs=0;A.res++;}}});
   var si=window.setInterval,ci=window.clearInterval;
@@ -97,7 +97,7 @@
   <meta name="description" content="CineVault Studio: watchlists, family recommendations, rewatches, Australian discovery and portable profiles." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <title>Appel Family CineVault — Studio 10.5 (v170)</title>
+  <title>Appel Family CineVault — Studio 10.5 (v171)</title>
   <link rel="preconnect" href="https://api.tvmaze.com" crossorigin /><link rel="dns-prefetch" href="https://itunes.apple.com" /><script>
 (function () {
   'use strict';
@@ -1935,7 +1935,6 @@ html[data-cv-motion="subtle"][data-cv-av="1"] [data-cv168-m].cv168-play{animatio
 .cv168-say{position:sticky;top:0;z-index:5;margin:0;padding:0;max-height:0;overflow:hidden;opacity:0;font-size:12px;font-weight:700;transition:opacity .2s}.cv168-say.cv168-on{opacity:1;max-height:3em;padding:6px 10px;border-radius:10px;background:rgba(16,120,70,.16)}
 .cv168-index{display:grid;gap:8px;margin:8px 0}.cv168-cat,.cv168-hit{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;min-height:56px;padding:10px 12px;border-radius:14px;border:1px solid rgba(128,128,128,.28);background:transparent;color:inherit}.cv168-sum{font-size:12px;opacity:.78}.cv168-results{display:grid;gap:6px;margin:6px 0}.cv168-dirty{display:block;font-size:11px;color:#9a3412;margin-top:3px}.cv168-flash{outline:3px solid #d97706;outline-offset:3px;border-radius:8px}.cv168-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.5;margin:8px 0}
 
-/* v170 */
 .cv168-ic{width:1.45em;height:1.45em;display:block;overflow:visible;filter:saturate(.8) brightness(.95);transition:filter .25s,transform .25s}
 .seg-tab-active .cv168-ic{filter:none;transform:scale(1.12)}
 .v35-mtab .cv168-ic{width:27px;height:27px}.v35-mtab .v35-ico{font-size:0;line-height:0;height:27px;display:flex;align-items:center}
@@ -2002,15 +2001,15 @@ html[data-cv-motion="full"][data-cv-av="1"] [data-cv168-m].cv168-play[data-cv168
 html[data-cv-motion="full"][data-cv-av="1"] [data-cv168-m].cv168-play[data-cv168-m="jelly"]{animation:cv169-jelly 2s ease-in-out!important}
 html[data-cv-motion="full"][data-cv-av="1"] [data-cv168-m].cv168-play[data-cv168-m="shake"]{animation:cv169-shake 2.2s ease-in-out!important}
 html[data-cv-motion="full"][data-cv-av="1"] [data-cv168-m].cv168-play[data-cv168-m="pulse"]{animation:cv169-pulse 2.4s ease-in-out!important}
-html[data-cv-motion="full"][data-cv-av="1"] [data-cv168-m].cv168-play::before{content:"✦";color:#fde68a;top:-35%;left:-25%;animation:cv169-float 1.8s .1s ease-out both!important}
-html[data-cv-motion="full"][data-cv-av="1"] [data-cv168-m].cv168-play::after{top:-45%;right:-25%;animation:cv169-float 2s .3s ease-out both!important}
+html[data-cv-motion="full"][data-cv-av="1"] [data-cv168-m]:not([data-cv168-m="still"]).cv168-play::before{content:"✦";color:#fde68a;top:-35%;left:-25%;animation:cv169-float 1.8s .1s ease-out both!important}
+html[data-cv-motion="full"][data-cv-av="1"] [data-cv168-m]:not([data-cv168-m="still"]).cv168-play::after{top:-45%;right:-25%;animation:cv169-float 2s .3s ease-out both!important}
 html[data-cv-motion="full"][data-cv-av="1"] [data-cv168-m].cv168-play[data-cv168-m="hop"]::after{content:"⭐"}
 html[data-cv-motion="full"][data-cv-av="1"] [data-cv168-m].cv168-play[data-cv168-m="spin"]::after{content:"✨"}
 html[data-cv-motion="full"][data-cv-av="1"] [data-cv168-m].cv168-play[data-cv168-m="dance"]::after{content:"🎵"}
 html[data-cv-motion="full"][data-cv-av="1"] [data-cv168-m].cv168-play[data-cv168-m="jelly"]::after{content:"💖"}
 html[data-cv-motion="full"][data-cv-av="1"] [data-cv168-m].cv168-play[data-cv168-m="shake"]::after{content:"😆"}
 html[data-cv-motion="full"][data-cv-av="1"] [data-cv168-m].cv168-play[data-cv168-m="pulse"]::after{content:"❤️"}
-html[data-cv-motion="full"][data-cv-av="1"] [data-cv168-m][data-cv168-hdr]:not(.cv168-play){animation:cv169-hdr-idle 6s ease-in-out infinite}
+html[data-cv-motion="full"][data-cv-av="1"] [data-cv168-m]:not([data-cv168-m="still"])[data-cv168-hdr]:not(.cv168-play){animation:cv169-hdr-idle 6s ease-in-out infinite}
 html[data-cv-motion="subtle"][data-cv-av="1"] [data-cv168-m].cv168-play{animation:cv169-fadepulse 1s ease-in-out 2!important}
 
 .cv170-strip{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
@@ -2033,8 +2032,18 @@ html[data-cv-motion="subtle"][data-cv-av="1"] [data-cv168-m].cv168-play{animatio
 .cv170-hrow{padding:10px;border:1px solid rgba(128,128,128,.28);border-radius:12px;margin:6px 0}.cv170-htop{display:flex;justify-content:space-between}.cv170-err{color:#b45309!important}
 .chat-fab{display:inline-flex!important}
 @media (max-width:639px){.chat-fab{bottom:calc(84px + env(safe-area-inset-bottom))!important;right:12px!important}}
-#chat-input{min-height:88px!important;max-height:220px!important;font-size:16px!important;line-height:1.45!important}
-#chat-form{flex:none!important}
+#chat-form{flex-wrap:wrap!important;align-items:flex-end!important}
+#chat-input{flex:1 1 180px!important;min-width:0!important;width:auto!important;min-height:76px!important;max-height:200px!important;font-size:16px!important;line-height:1.45!important}
+#chat-form .v125-hint{flex:1 0 100%!important;order:5!important}
+#btn-chat-send{order:2;min-height:44px}
+#hdr-row2 #v85-open-feed,#hdr-row2 #btn-open-feed{display:none!important}
+.cv171-sincehead{display:flex;justify-content:space-between;gap:8px;align-items:center}
+ul.cv171-since{margin:0;padding-left:20px;list-style:disc;font-size:13px;line-height:1.6;color:#e7e1d2}
+.cv171-feedlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}.cv171-feedlist li{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap}
+.cv171-times{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}.cv171-h{font-weight:800;margin:10px 0 4px;font-size:13px}
+.cv171-tools{margin:8px 0;padding:8px;border:1px dashed rgba(128,128,128,.4);border-radius:12px}
+.cv171-chk{padding:6px 0;font-size:12.5px;border-bottom:1px solid rgba(128,128,128,.2)}.cv171-fail strong{color:#b45309}
+.cv171-item{padding:8px 0;border-bottom:1px solid rgba(128,128,128,.2)}.cv171-btns{display:flex;gap:6px;margin:4px 0}.cv171-st{font-size:11.5px;opacity:.85}
 </style>
   
 
@@ -2874,7 +2883,7 @@ html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
     </section>
 
   </main>
-<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v170). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
+<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v171). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
 
   <!-- ===================== DETAIL / PREVIEW MODAL ===================== -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden">
@@ -5126,7 +5135,7 @@ function cv168Migrate(){
 }
 function cv166Prefs(){cv168Migrate();return cv168Store().h;}
 function cv166Key(id){return getActiveProfile().uid+'|'+canonicalId(id);}
-function cv166Visible(item){try{return !((cv166Prefs()[cv166Key(item.id)]||0)>Date.now());}catch(e){return true;}}
+function cv166Visible(item){try{return !((cv166Prefs()[cv166Key(item.id)]||0)>Date.now())&&!cv171NI(item);}catch(e){return true;}}
 function cv168SetHidden(key,until){cv168Migrate();var o=cv168Store();if(until)o.h[key]=until;else delete o.h[key];cv168Save(o);}
 function cv168Note(key,val){cv168Migrate();var o=cv168Store();if(val===undefined)return o.n[key]||'';if(val)o.n[key]=String(val).slice(0,500);else delete o.n[key];cv168Save(o);return val;}
 function cv168PrefsExport(){cv168Migrate();var o=cv168Store();return {v:1,h:o.h,n:o.n};}
@@ -5145,6 +5154,7 @@ function cv166TitleTools(item){
   [['Hide from catalog',Number.MAX_SAFE_INTEGER],['Snooze for 7 days',Date.now()+604800000],['Show in catalog',0]].forEach(function(o){
     v83Btn(o[0],'btn-sleek',function(){var pu=cv166Prefs()[k]||0;cv168SetHidden(k,o[1]);renderCatalog();showToast(o[0]);cv170Undo(o[0]+' — ',function(){cv168SetHidden(k,pu);renderCatalog();});},row);
   });
+  try { cv171DetailTools(item, row, k); } catch (e) { cvLog(e, 'cv171DetailTools'); }
   const input=v83El('textarea','cv-field',null,row);input.setAttribute('aria-label','Private shortlist note');input.maxLength=500;
   input.value=cv168Note(k);
   v83Btn('Save private shortlist note','btn-sleek',function(){cv168Note(k,input.value.trim());showToast('Private note saved. It is included in full backups.');},row);
@@ -6292,7 +6302,7 @@ modal.classList.remove('hidden');
 
       let candidates = FULL_CATALOG.filter(item => {
         const st = getUserItemState(item.id);
-        if (st.watched || st.sentiment === 'disliked') return false;
+        if (st.watched || st.sentiment === 'disliked' || !cv166Visible(item)) return false;
         if (onlySubs && mySubs.length > 0 && !item.streams.some(s => mySubs.includes(s))) return false;
         if (onlyBinge && ((item.type !== 'tv' && item.type !== 'anime') || item.status !== 'Binge-Ready')) return false;
         return true;
@@ -7161,7 +7171,7 @@ modal.classList.remove('hidden');
     }
     function fullBackupPayload() {
       return { app: 'Appel Family CineVault', kind: 'full-backup', schemaVersion: SCHEMA_VERSION, exportedAt: new Date().toISOString(), activeProfile: activeProfileId,
-        profiles: Object.entries(profilesStore).map(([key, profile]) => ({ ...portableProfile(profile), localKey: key })), familyShares: v106SharesForBackup(), extras: v21Extras(), smartLists: v32SmartForBackup(), cloud: v146CloudForBackup(), titlePrefs: cv168PrefsExport(), shortlist: cv170Export() };
+        profiles: Object.entries(profilesStore).map(([key, profile]) => ({ ...portableProfile(profile), localKey: key })), familyShares: v106SharesForBackup(), extras: v21Extras(), smartLists: v32SmartForBackup(), cloud: v146CloudForBackup(), titlePrefs: cv168PrefsExport(), shortlist: cv170Export(), notInterested: cv171NIStore() };
     }
     /* v146: the Family Cloud address, family code and public push key travel in the full backup. Sign-in tokens and the open-access switch never do. */
     function v146CloudForBackup() {
@@ -7211,7 +7221,7 @@ modal.classList.remove('hidden');
       const shares = Object.create(null);
       (Array.isArray(raw.familyShares) ? raw.familyShares.slice(0, 100) : []).forEach(entry => { try { const p = normaliseProfile(entry); shares[p.uid] = portableProfile(p); } catch (error) {cvLog(error,"parseFullBackup:4108");} });
       const active = typeof raw.activeProfile === 'string' && profiles[raw.activeProfile] ? raw.activeProfile : Object.keys(profiles)[0];
-      return { profiles, shares, active, extras: v21SanitizeExtras(raw.extras), smartLists: v32SanitizeSmart(raw.smartLists, profiles), cloud: v146CleanCloud(raw.cloud), titlePrefs: cv168PrefsClean(raw.titlePrefs), shortlist: cv170Clean(raw.shortlist) };
+      return { profiles, shares, active, extras: v21SanitizeExtras(raw.extras), smartLists: v32SanitizeSmart(raw.smartLists, profiles), cloud: v146CleanCloud(raw.cloud), titlePrefs: cv168PrefsClean(raw.titlePrefs), shortlist: cv170Clean(raw.shortlist), notInterested: cv171NIClean(raw.notInterested) };
     }
     async function restoreEverything(input) {
       const file = input.files && input.files[0];
@@ -7643,7 +7653,7 @@ modal.classList.remove('hidden');
       const text = message.text.replace(/\s+/g, ' ').trim();
       return (text.length > 110 ? text.slice(0, 107) + '…' : text) + (message.ref ? ' 🎬 ' + message.ref.title : '');
     }
-    function announceIncoming(conv, messages) {
+    function announceIncoming(conv, messages) { if (!cv171AlertOk('chat')) return;
       if (!messages.length) return;
       if (isActiveThreadOpen(conv) && !document.hidden) return;
       const last = messages[messages.length - 1];
@@ -7880,7 +7890,7 @@ modal.classList.remove('hidden');
       const ref = chat.draftRef; chat.draftRef = null; input.value = ''; autosizeChatInput(); renderChatDraftRef();
       sendChatMessage(conv, text, ref);
     }
-    function autosizeChatInput() { const input = document.getElementById('chat-input'); if (!input) return; input.style.height = 'auto'; input.style.height = Math.max(88, Math.min(input.scrollHeight, 220)) + 'px'; }
+    function autosizeChatInput() { const input = document.getElementById('chat-input'); if (!input) return; input.style.height = 'auto'; input.style.height = Math.max(76, Math.min(input.scrollHeight, 200)) + 'px'; }
     function openChatRef(ref) {
       const local = (ref.id && CATALOG_BY_ID[ref.id]) || findInUserDatabase({ title: ref.title, type: ref.type });
       if (local) { closeChatModal(); uiState.modalHistory = []; openDetailModal(local.id, false); }
@@ -9641,7 +9651,7 @@ function bindE23(){
    const p=e23node('div',null,m);
    p.className='cinema-surface rounded-2xl p-4 space-y-3';
    p.style.cssText='max-width:900px;margin:auto';
-   e23node('h2','Leaving soon · Australia · v170',p).id='e23-heading';
+   e23node('h2','Leaving soon · Australia · v171',p).id='e23-heading';
    e23button(p,'Close',()=>{m.classList.add('hidden');btn.focus();});
    e23node('div',null,p).id='e23-body';
  m.addEventListener('keydown',e=>{if(e.key==='Escape'){m.classList.add('hidden');btn.focus();}if(e.key==='Tab'){const focus=[...m.querySelectorAll('button,input,select,a[href]')].filter(n=>!n.disabled&&n.getClientRects().length);const first=focus[0],last=focus[focus.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
@@ -10366,6 +10376,7 @@ function v34ApplyParsed(parsed){
         if (!StorageService.write(LS_PROFILES, parsed.profiles).ok) throw new Error('Backup could not be saved');
         profilesStore = parsed.profiles; familyShares = parsed.shares; activeProfileId = parsed.active;
         StorageService.write(LS_FAMILY_SHARES, parsed.shares); saveJSON(LS_ACTIVE_PROFILE, parsed.active); v21ApplyExtras(parsed.extras);
+        if (parsed.notInterested) { try { cv171NIApply(parsed.notInterested); } catch (e) { cvLog(e, 'v34ApplyParsed:ni'); } }
         if (parsed.shortlist) { try { cv170Apply(parsed.shortlist); } catch (e) { cvLog(e, 'v34ApplyParsed:shortlist'); } }
         if (parsed.titlePrefs) { try { cv168PrefsApply(parsed.titlePrefs); } catch (e) { cvLog(e, 'v34ApplyParsed:prefs'); } }
         if (parsed.smartLists) { v31Smart = parsed.smartLists; StorageService.write(V31_SMART_KEY, v31Smart, true); v31ActiveSmart = ''; }
@@ -10944,7 +10955,7 @@ const footerCtaHtml = localMatch
     // 11. NAVIGATION, MODALS & EVENT WIRING
     // =========================================================================
     function switchView(viewName) {
-      uiState.view = viewName; try { cv168Tabs(); cv168TabPlay(viewName); } catch (e) { cvLog(e, 'cv168Tab'); } try { cv170OnView(viewName); } catch (e) { cvLog(e, 'cv170View'); }
+      uiState.view = viewName; try { cv168Tabs(); cv168TabPlay(viewName); } catch (e) { cvLog(e, 'cv168Tab'); } try { cv170OnView(viewName); } catch (e) { cvLog(e, 'cv170View'); } try { cv171OnView(viewName); } catch (e) { cvLog(e, 'cv171View'); }
       ['catalog', 'plan', 'discover', 'family', 'watch'].forEach(v => {
         document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
       });
@@ -12064,7 +12075,7 @@ function v83CheckReminders(){
     if(!due.length)return;var list=v83RemList();
     due.forEach(function(r){var m=list.find(function(x){return x.id===r.id;});if(m)m.notified=true;});v83RemSave(list);
     showToast(due.length===1?'🔔 Reminder: '+due[0].text:'🔔 '+due.length+' reminders are due');
-    try{if(window.Notification&&Notification.permission==='granted'){due.slice(0,3).forEach(function(r){new Notification('CineVault reminder',{body:r.text,tag:'cv83-'+r.id});});}}catch(e){cvLog(e,"v83CheckReminders:8772");}
+    try{if(cv171AlertOk('reminders')&&window.Notification&&Notification.permission==='granted'){due.slice(0,3).forEach(function(r){new Notification('CineVault reminder',{body:r.text,tag:'cv83-'+r.id});});}}catch(e){cvLog(e,"v83CheckReminders:8772");}
   });
 }
 function v83Events(){
@@ -12688,7 +12699,7 @@ function v86AvSave(o){try{localStorage.setItem(V86_AV,JSON.stringify(o));}catch(
 function v86Get(uid){var o=v86AvAll()[uid];return o?v86Valid(o):null;}
 function v86Emoji(uid){var a=v86Get(uid);return a?a.e:'';}
 
-function v86Avatar(uid,name,size){return v86AvatarRaw(v86Get(uid),name,size);}
+function v86Avatar(uid,name,size){var n=v86AvatarRaw(v86Get(uid),name,size);try{if(n.hasAttribute('data-cv168-m'))n.setAttribute('data-cv168-m',cv171Kind(uid,(v86Get(uid)||{}).e));}catch(e){}return n;}
 function v86AvPush(uid,a){
   if(!cloudReady()||navigator.onLine===false)return;
   if(a&&v85Sharing())cloudRequest('avatars/'+uid,{method:'PUT',headers:V86_JSON,body:JSON.stringify(a)}).catch(function(__cvE){cvLog(__cvE,"v86AvPush:9396:promise");});
@@ -13492,10 +13503,10 @@ function v89OpenPicker(onDone){
   var tabs=v83El('div','v89-tabs',null,box);tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Avatar categories');
   var grid=v83El('div','v89-grid',null,box);grid.setAttribute('role','group');grid.setAttribute('aria-label','Avatars');
   var styles=v83El('div','v90-styles',null,box);styles.setAttribute('role','group');styles.setAttribute('aria-label','Character styles');
-  v83El('h3','v89-h','Background colour',box);var sg=v83El('div','v89-swg',null,box);sg.setAttribute('role','group');sg.setAttribute('aria-label','Background colour');
+  cv171PickerStyle(box,p,prev,function(){return sel.e;});v83El('h3','v89-h','Background colour',box);var sg=v83El('div','v89-swg',null,box);sg.setAttribute('role','group');sg.setAttribute('aria-label','Background colour');
   var lab=v83El('label','v89-type',null,box);v83El('span',null,'Or type any emoji ',lab);var ci=v83El('input','v86-ci',null,lab);ci.type='text';ci.maxLength=12;ci.placeholder='🙂';ci.setAttribute('aria-label','Type any emoji');
   var msg=v83El('p','v83-sm',null,box);msg.setAttribute('role','status');var row=v83El('div','v83-row',null,box);
-  function paintPrev(){prev.replaceChildren(v86AvatarRaw(sel.e?{e:sel.e,c:sel.c}:null,p.name,112));prev.firstChild.classList.add('v89-big');cv168Play(prev.firstChild);pn.textContent=sel.e?v90Name(sel.e):'No avatar chosen: your initial is used';}
+  function paintPrev(){prev.replaceChildren(v86AvatarRaw(sel.e?{e:sel.e,c:sel.c}:null,p.name,112));prev.firstChild.classList.add('v89-big');try{prev.firstChild.setAttribute('data-cv168-m',cv171Kind(p.uid,sel.e));}catch(e){}cv168Play(prev.firstChild);pn.textContent=sel.e?v90Name(sel.e):'No avatar chosen: your initial is used';}
   function paintTabs(){tabs.replaceChildren();V90_TABS.forEach(function(c,i){var b=v83Btn(c.icon+' '+c.name,'v89-tab',function(){tab=i;paintTabs();paintGrid();},tabs);b.setAttribute('aria-pressed',i===tab?'true':'false');});}
   function tile(parent,e,label,pressed,fn,cls){var b=v83Btn('',cls,fn,parent);b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',pressed?'true':'false');b.setAttribute('data-e',e);var s=document.createElement('span');s.className='v90-pv';s.innerHTML=cvaSvg(e);s.style.setProperty('background',v89Bg(sel.c),'important');b.appendChild(s);return b;}
   function paintStyles(){styles.replaceChildren();var q=cvaParse(sel.e);if(!q){styles.style.display='none';return;}styles.style.display='';v83El('h3','v89-h','Style: '+CVA[q.id].name,styles);var r=v83El('div','v90-srow',null,styles);for(var v=0;v<4;v++)(function(v){tile(r,'cv:'+q.id+':'+v,CVA[q.id].name+' style '+(v+1),q.v===v,function(){sel.e='cv:'+q.id+':'+v;paintPrev();paintStyles();paintGrid();},'v90-ct');})(v);}
@@ -14524,7 +14535,7 @@ function v99Cat(item,st){
   if(codes.some(function(c){return c!=='RB'&&c!=='FT';}))return 'other';
   if(codes.indexOf('RB')>=0)return 'rent';return 'none';
 }
-function v99Notify(t,b){try{if(window.Notification&&Notification.permission==='granted')new Notification(t,{body:b,tag:'cv-'+t});}catch(e){cvLog(e,"v99Notify:11178");}}
+function v99Notify(t,b){try{if(!cv171AlertOk('arrivals'))return;if(window.Notification&&Notification.permission==='granted')new Notification(t,{body:b,tag:'cv-'+t});}catch(e){cvLog(e,"v99Notify:11178");}}
 function v99SeenKey(){return 'arrseen_'+getActiveProfile().uid;}
 function v99Fresh(){var seen=Number(v69Pref(v99SeenKey(),'0'))||0;return (v69ArrLoad().events||[]).filter(function(e){return e.at>seen;});}
 function v99Badge(){try{var n=v99Fresh().length;document.querySelectorAll('.wtab-btn[data-wtab="avail"]').forEach(function(b){b.textContent='📺 Availability'+(n?' ('+n+')':'');});}catch(e){cvLog(e,"v99Badge:11181");}}
@@ -15388,7 +15399,7 @@ function v108DigestRun(){
     if(td.length&&last!==d.today&&new Date().getHours()>=5&&window.Notification&&Notification.permission==='granted'){
       try{localStorage.setItem(V108K.dig,d.today);}catch(e){cvLog(e,"v108DigestRun:12039");}
       var body=td.slice(0,4).map(function(e){return e.title+' '+e.label;}).join(', ')+(td.length>4?' and '+(td.length-4)+' more':'');
-      try{new Notification('Airing today',{body:body,tag:'cv-digest'});}catch(e){cvLog(e,"v108DigestRun:12041");}}
+      try{if(cv171AlertOk('airing'))new Notification('Airing today',{body:body,tag:'cv-digest'});}catch(e){cvLog(e,"v108DigestRun:12041");}}
   }catch(e){cvLog(e,"v108DigestRun:12042");}
 }
 
@@ -15777,7 +15788,7 @@ function v108HeadBtns(hb){
   var c=v83Btn('🍿 Fair night','btn-sleek px-3 py-2 rounded-xl text-xs font-bold',v108OpenFair,hb);c.id='v108-open-fair';v109Paint();
 }
 
-var V109SW="/* CineVault v170 service worker (generated by the app). Keeps the app itself available offline (network first, saved copy as fallback), plus alerts, notification taps, the morning digest and offline help pictures. */\nvar SHELL='cv-shell-v170',HELP=[];for(var i=1;i<=25;i++)HELP.push('help/help-'+(i<10?'0':'')+i+'.webp');\nfunction shellUrl(){return new URL('index.html',self.registration.scope).href;}\nself.addEventListener('install',function(e){e.waitUntil((async function(){try{var c=await caches.open('cv-help-1');await Promise.all(HELP.map(function(u){return c.add(u).catch(function(){});}));}catch(x){}try{var s=await caches.open(SHELL);await s.add(new Request(shellUrl(),{cache:'reload'}));}catch(x){}self.skipWaiting();})());});\nself.addEventListener('activate',function(e){e.waitUntil((async function(){try{var ks=await caches.keys();await Promise.all(ks.filter(function(k){return (k.indexOf('cv-help-')===0&&k!=='cv-help-1')||(k.indexOf('cv-shell-')===0&&k!==SHELL);}).map(function(k){return caches.delete(k);}));}catch(x){}await self.clients.claim();})());});\nself.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(r.mode==='navigate'&&u.origin===self.location.origin){e.respondWith(fetch(r).then(function(res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(SHELL).then(function(cc){cc.put(shellUrl(),cp);}).catch(function(){});}return res;}).catch(function(){return caches.match(shellUrl()).then(function(m){return m||Response.error();});}));return;}if(u.origin!==self.location.origin||u.pathname.indexOf('/help/help-')<0||u.pathname.slice(-5)!=='.webp')return;e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open('cv-help-1').then(function(c){c.put(r,cp);});}return res;});}));});\nself.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'CineVault',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||d.convId||'cinevault',data:{convId:d.convId||''}}));});\nself.addEventListener('notificationclick',function(e){e.notification.close();var convId=(e.notification.data||{}).convId||'';e.waitUntil((async function(){var all=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(var i=0;i<all.length;i++){if('focus' in all[i]){await all[i].focus();if(convId)all[i].postMessage({type:'open-chat',convId:convId});return;}}if(self.clients.openWindow)await self.clients.openWindow('./'+(convId?'#chat='+encodeURIComponent(convId):''));})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-digest')return;e.waitUntil((async function(){var c=await caches.open('cv-digest-v1'),u=new URL('cv-digest.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json(),n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');var list=(d.days&&d.days[k])||[];if(!list.length||n.getHours()<5||d.shown===k)return;d.shown=k;await c.put(u,new Response(JSON.stringify(d)));await self.registration.showNotification('Airing today',{body:list.slice(0,4).map(function(x){return x.title+' '+x.label;}).join(', ')+(list.length>4?' and '+(list.length-4)+' more':''),icon:'icon-192.png',tag:'cv-digest'});})());});\n\nself.addEventListener(\"message\", e => { if (e.data === \"cv-release-version\" && e.ports[0]) e.ports[0].postMessage(\"v170\"); });\n";
+var V109SW="/* CineVault v171 service worker (generated by the app). Keeps the app itself available offline (network first, saved copy as fallback), plus alerts, notification taps, the morning digest and offline help pictures. */\nvar SHELL='cv-shell-v171',HELP=[];for(var i=1;i<=25;i++)HELP.push('help/help-'+(i<10?'0':'')+i+'.webp');\nfunction shellUrl(){return new URL('index.html',self.registration.scope).href;}\nself.addEventListener('install',function(e){e.waitUntil((async function(){try{var c=await caches.open('cv-help-1');await Promise.all(HELP.map(function(u){return c.add(u).catch(function(){});}));}catch(x){}try{var s=await caches.open(SHELL);await s.add(new Request(shellUrl(),{cache:'reload'}));}catch(x){}self.skipWaiting();})());});\nself.addEventListener('activate',function(e){e.waitUntil((async function(){try{var ks=await caches.keys();await Promise.all(ks.filter(function(k){return (k.indexOf('cv-help-')===0&&k!=='cv-help-1')||(k.indexOf('cv-shell-')===0&&k!==SHELL);}).map(function(k){return caches.delete(k);}));}catch(x){}await self.clients.claim();})());});\nself.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(r.mode==='navigate'&&u.origin===self.location.origin){e.respondWith(fetch(r).then(function(res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(SHELL).then(function(cc){cc.put(shellUrl(),cp);}).catch(function(){});}return res;}).catch(function(){return caches.match(shellUrl()).then(function(m){return m||Response.error();});}));return;}if(u.origin!==self.location.origin||u.pathname.indexOf('/help/help-')<0||u.pathname.slice(-5)!=='.webp')return;e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open('cv-help-1').then(function(c){c.put(r,cp);});}return res;});}));});\nself.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'CineVault',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||d.convId||'cinevault',data:{convId:d.convId||''}}));});\nself.addEventListener('notificationclick',function(e){e.notification.close();var convId=(e.notification.data||{}).convId||'';e.waitUntil((async function(){var all=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(var i=0;i<all.length;i++){if('focus' in all[i]){await all[i].focus();if(convId)all[i].postMessage({type:'open-chat',convId:convId});return;}}if(self.clients.openWindow)await self.clients.openWindow('./'+(convId?'#chat='+encodeURIComponent(convId):''));})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-digest')return;e.waitUntil((async function(){var c=await caches.open('cv-digest-v1'),u=new URL('cv-digest.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json(),n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');var list=(d.days&&d.days[k])||[];if(!list.length||n.getHours()<5||d.shown===k)return;d.shown=k;await c.put(u,new Response(JSON.stringify(d)));await self.registration.showNotification('Airing today',{body:list.slice(0,4).map(function(x){return x.title+' '+x.label;}).join(', ')+(list.length>4?' and '+(list.length-4)+' more':''),icon:'icon-192.png',tag:'cv-digest'});})());});\n\nself.addEventListener(\"message\", e => { if (e.data === \"cv-release-version\" && e.ports[0]) e.ports[0].postMessage(\"v171\"); });\n";
 function v109Manifest(abs){var page=location.href.split('#')[0].split('?')[0];return {name:'Appel Family CineVault',short_name:'CineVault',description:'Your family’s private movie and TV vault',start_url:abs?page:'./',scope:abs?page.replace(/[^\/]*$/,''):'./',display:'standalone',background_color:'#121313',theme_color:'#121313',icons:[],share_target:{action:abs?page:'./',method:'GET',params:{title:'title',text:'text',url:'url'}}};}
 function v109Icon(sz){
     return new Promise(function(res){
@@ -16431,10 +16442,10 @@ window.cv168OpenSubs = function () { v150Open('subs'); };
 var CV167_GROUPS = [
   { key: 'profiles', title: '👤 Profiles and appearance', desc: 'Profile, avatar, links, exports, motion', items: ['Profiles', 'Appearance and motion'] },
   { key: 'watching', title: '🎞️ Watching and discovery', desc: 'Subscriptions, spoilers, hidden titles', items: ['Streaming subscriptions', 'Spoiler shield', 'Hidden and snoozed'] },
-  { key: 'notifications', title: '🔔 Notifications', desc: 'Chat alerts, arrivals, daily digest', items: ['Chat message alerts', 'Arrival alerts', 'Daily digest'] },
+  { key: 'notifications', title: '🔔 Notifications', desc: 'Chat alerts, arrivals, daily digest', items: ['Chat message alerts', 'Arrival alerts', 'Quiet hours', 'Daily digest'] },
   { key: 'connections', title: '🔌 Connections and sharing', desc: 'Family Cloud, Simkl, Trakt, TMDB, OMDb, AI', items: ['Connection health', 'Family Cloud', '__conn', 'Simkl', 'Trakt', 'TMDB', 'OMDb', 'Exact streaming links', 'AI settings'] },
   { key: 'data', title: '💾 Data and backup', desc: 'Backup, restore, reminders, transfer', items: ['Data & backup', 'Move settings'] },
-  { key: 'advanced', title: '🧰 About and advanced', desc: 'Version, diagnostics, timers, Library tools', items: ['Release and diagnostics', 'Timer activity'] }
+  { key: 'advanced', title: '🧰 About and advanced', desc: 'Version, diagnostics, timers, Library tools', items: ['Release and diagnostics', 'Phone check', 'Timer activity'] }
 ];
 var CV168_ALIAS = [
   [/Profiles/, 'avatar name switch link code export import restore backup person'],
@@ -16456,6 +16467,8 @@ var CV168_ALIAS = [
   [/Move settings/, 'backup restore export transfer encrypted credential passphrase keys sign-ins'],
   [/Release/, 'version update reload service worker cache diagnostics tools'],
   [/Connection health/, 'status evidence last success failure check refresh provider tmdb simkl trakt cloud ai'],
+  [/Quiet hours/, 'night do not disturb mute sleep silent schedule notification categories chat arrivals reminders summary since last visit'],
+  [/Phone check/, 'verify test checklist self check accessibility talkback report'],
   [/Timer/, 'battery polling intervals background']
 ];
 function cv168Alias(t) { return CV168_ALIAS.filter(function (x) { return x[0].test(t); }).map(function (x) { return x[1]; }).join(' '); }
@@ -16617,8 +16630,8 @@ function v150Open(event) {
   const det = v150Det(), ai = v150AiDet(), back = [], natives = [];
   S.onClose = function () { window.cv168Hosts = null; window.cv168Refresh = null; back.forEach(function (f) { try { f(); } catch (e) { cvLog(e, 'cv168Close'); } }); const t = v150Stash(); t.appendChild(det); if (ai) t.appendChild(ai); v150Status(); };
   const box = v83El('div', 'v85-box v86-qbox', null, S.ov), bar = v83El('div', 'v85-bar', null, box);
-  const backBtn = v83Btn('‹ Settings', 'v83-cbtn', function () { showPage('', true); }, bar); backBtn.id = 'v170-back'; backBtn.hidden = true;
-  const title = v83El('strong', null, '⚙️ Settings', bar); title.id = 'v170-title';
+  const backBtn = v83Btn('‹ Settings', 'v83-cbtn', function () { showPage('', true); }, bar); backBtn.id = 'v171-back'; backBtn.hidden = true;
+  const title = v83El('strong', null, '⚙️ Settings', bar); title.id = 'v171-title';
   v83Btn('Close ✕', 'v83-cbtn', function () { S.close(); }, bar).id = 'v150-close';
   const say = v83El('p', 'cv168-say', '', box); say.id = 'cv168-say'; say.setAttribute('role', 'status'); say.setAttribute('aria-live', 'polite');
   const lead = v83El('p', 'v86-lead', 'Everything is in six groups. Search finds any setting, key or switch.', box);
@@ -16676,6 +16689,7 @@ function v150Open(event) {
   cv168Native(hosts.watching, natives, '🙈 Hidden and snoozed titles', cv168Hidden, 'cv168-hidden');
   cv168Adopt(hosts.notifications, back, { key: 'chat', modal: 'chat-alerts', title: '💬 Chat message alerts', label: 'Chat message alerts', focus: event === 'chat', find: function () { return document.getElementById('cv168-chat-alerts'); }, populate: function () { try { syncAlertControls(); } catch (e) { cvLog(e, 'cv168Chat'); } } });
   cv168Native(hosts.notifications, natives, '🔔 Arrival alerts', cv168Arrivals, 'cv168-arrivals');
+  cv168Native(hosts.notifications, natives, '🌙 Quiet hours and alert types', cv171AlertsUI, 'cv171-alerts');
   cv168Adopt(hosts.connections, back, { key: 'cloud', modal: 'cloud-modal', title: '☁️ Family Cloud connection', label: 'Family Cloud connection', focus: event === 'cloud', hide: document.getElementById('cloud-modal'), find: function () { const m = document.getElementById('cloud-modal'); return m && m.firstElementChild; }, populate: cv168LegacyCloud });
   hosts.connections.appendChild(det);
   cv168Native(hosts.connections, natives, '📡 Connection health', cv170Health, 'cv170-health');
@@ -16692,7 +16706,7 @@ function v150Open(event) {
   })();
   if (ai) { const sm = ai.querySelector('summary'); if (sm && sm.textContent.indexOf('🤖') < 0) sm.textContent = '🤖 ' + sm.textContent; hosts.connections.appendChild(ai); }
   v156Backup(hosts.data); (function () { const d = hosts.data.querySelector('details'); if (d) cv168Data(d.lastElementChild); })();
-  cv168Release(hosts.advanced, S); cv168Timers(hosts.advanced);
+  cv168Release(hosts.advanced, S); cv168Native(hosts.advanced, natives, '📱 Phone check', cv171Verify, 'cv171-verify'); cv168Timers(hosts.advanced);
   v113BuildSetup(det.querySelector('.v113-body')); det.open = false;
   Object.keys(hosts).forEach(function (k) { cv168Sort(hosts[k]); });
   window.cv168Refresh = function () { natives.forEach(function (f) { try { f(); } catch (e) { cvLog(e, 'cv168Refresh'); } }); try { buildIndex(); } catch (e) {} };
@@ -16741,7 +16755,7 @@ function cv168Play(el) {
 }
 function cv168Tag(n, a) { if (!n || !a) return; n.classList.add('cv168-av'); n.setAttribute('data-cv168-m', cv168MotionKind(String(a.e || ''))); }
 function cv168Avatar(el, prof) {
-  var a = v86Get(prof.uid); if (!a) return; cv168Tag(el, a); el.setAttribute('data-cv168-hdr','1');
+  var a = v86Get(prof.uid); if (!a) return; cv168Tag(el, a); el.setAttribute('data-cv168-m', cv171Kind(prof.uid, a.e)); el.setAttribute('data-cv168-hdr','1');
   var k = prof.uid + '|' + a.e; if (el._cv168k !== k) { el._cv168k = k; setTimeout(function () { cv168Play(el); }, 400); }
 }
 function cv168Preview() {
@@ -16774,7 +16788,7 @@ function cv168TabPlay(v) {
   Array.prototype.forEach.call(document.querySelectorAll('.nav-tab[data-nav="' + v + '"] .cv168-ic-wrap'), function (w) { w.classList.remove('cv168-pop'); void w.offsetWidth; w.classList.add('cv168-pop'); setTimeout(function () { w.classList.remove('cv168-pop'); }, 2000); });
 }
 
-/* ===== v170 Bundle B: decisions, shared components, shortlist, undo, connection evidence ===== */
+/* ===== v170 Bundle B ===== */
 function cv170Ago(ms) {
   const d = Math.floor((Date.now() - Number(ms)) / 864e5);
   if (!(Number(ms) > 0)) return 'never'; if (d <= 0) return 'today'; if (d === 1) return 'yesterday'; if (d < 14) return d + ' days ago'; if (d < 60) return Math.round(d / 7) + ' weeks ago'; return Math.round(d / 30) + ' months ago';
@@ -16876,7 +16890,7 @@ function cv170TonightUI() {
   const gs = Array.from(new Set([].concat.apply([], FULL_CATALOG.map(function (x) { return x.genres || []; })))).sort();
   sel('cv170-t-mood', 'Mood or genre', [['any', 'Any mood']].concat(gs.map(function (x) { return [x, x]; })));
   [['cv170-t-sl', '⭐ Shortlist only'], ['cv170-t-leave', '⏳ Leaving soon']].forEach(function (o) { const l = document.createElement('label'); l.className = 'pill-sleek px-3 py-2 rounded-full text-xs text-slate-200 font-semibold'; const c = document.createElement('input'); c.type = 'checkbox'; c.id = o[0]; c.className = 'rounded'; const sp = document.createElement('span'); sp.textContent = ' ' + o[1]; l.append(c, sp); w.appendChild(l); });
-  const p = document.createElement('p'); p.className = 'text-[11px] text-slate-400 w-full'; p.textContent = 'Length uses real runtimes where known and estimates otherwise (about 110 min for films, 45 for episodes). Hidden and snoozed titles are always skipped.'; w.appendChild(p);
+  const p = document.createElement('p'); p.className = 'text-[11px] text-slate-400 w-full'; p.textContent = 'Length uses real runtimes where known and estimates otherwise (about 110 min for films, 45 for episodes). Hidden, snoozed and not-interested titles are always skipped.'; w.appendChild(p);
   row.insertAdjacentElement('afterend', w);
 }
 function cv170OnView(v) { if (v === 'family') cv170RenderSL(); if (v === 'plan') cv170TonightUI(); }
@@ -16894,11 +16908,9 @@ function cv170RenderSL() {
   const members = cv170Members(), common = members.length ? members.map(function (m) { return new Set(m.subs || []); }).reduce(function (a, b) { return new Set(Array.from(a).filter(function (x) { return b.has(x); })); }) : new Set();
   const rows = ids.map(function (k) { return { k: k, it: CATALOG_BY_ID[k], t: cv170Tally(k), at: o.items[k].at || 0 }; }).sort(function (a, b) { return b.t.score - a.t.score || b.at - a.at; });
   const list = mk('div', 'space-y-2', null, host); list.setAttribute('role', 'list');
-  let leader = null;
   rows.forEach(function (x, i) {
     const row = mk('div', 'cv170-slrow', null, list); row.setAttribute('role', 'listitem');
     const shared = (x.it.streams || []).filter(function (c) { return common.has(c); }), all = members.length && shared.length;
-    if (i === 0 && x.t.score > 0) leader = x;
     const top = mk('div', 'cv170-sltop', null, row);
     const b = mk('button', 'cv170-sltitle', (i === 0 && x.t.score > 0 ? '👑 ' : '') + x.it.title + ' (' + x.it.year + ')', top); b.type = 'button'; b.onclick = function () { try { openDetailModal(x.it.id, true); } catch (e) { cvLog(e, 'cv170Open'); } };
     const rm = mk('button', 'btn-sleek px-2 py-1 rounded-lg text-xs', 'Remove', top); rm.type = 'button'; rm.setAttribute('aria-label', 'Remove ' + x.it.title + ' from shortlist'); rm.onclick = function () { cv170ToggleSL(x.it.id); };
@@ -16914,7 +16926,7 @@ function cv170RenderSL() {
   });
   const act = mk('div', 'flex flex-wrap gap-2', null, host);
   const pick = mk('button', 'btn-sleek-primary px-4 py-2 rounded-xl text-xs font-bold', '🏆 Pick tonight’s winner', act); pick.type = 'button';
-  pick.onclick = function () { const best = rows.filter(function (x) { return x.t.score > 0; })[0] || rows[0]; const msg = best.t.score > 0 ? '🏆 ' + best.it.title + ' leads with ' + best.t.up + ' 👍 and ' + best.t.down + ' 👎.' : 'No votes yet — ' + best.it.title + ' was shortlisted first.'; try { showToast(msg); } catch (e) {} cv168Say && 0; };
+  pick.onclick = function () { const best = rows.filter(function (x) { return x.t.score > 0; })[0] || rows[0]; const msg = best.t.score > 0 ? '🏆 ' + best.it.title + ' leads with ' + best.t.up + ' 👍 and ' + best.t.down + ' 👎.' : 'No votes yet — ' + best.it.title + ' was shortlisted first.'; try { showToast(msg); } catch (e) {} };
   const cp = mk('button', 'btn-sleek px-4 py-2 rounded-xl text-xs font-bold', '📋 Copy as text', act); cp.type = 'button';
   cp.onclick = function () { const txt = 'CineVault family shortlist\n' + rows.map(function (x) { return '• ' + x.it.title + ' (' + x.it.year + ') — ' + x.t.up + ' 👍, ' + x.t.down + ' 👎'; }).join('\n'); try { navigator.clipboard.writeText(txt).then(function () { showToast('Shortlist copied'); }, function () { showToast('Copy is not available'); }); } catch (e) { showToast('Copy is not available'); } };
 }
@@ -16964,10 +16976,203 @@ function cv170Health(sec) {
     const t = v83El('div', 'cv170-htop', null, rowEl); v83El('strong', null, icon + ' ' + d.name, t);
     v83El('p', 'v83-sm', d.text, rowEl);
     v83El('p', 'v83-sm', d.lastOk > 0 ? 'Last success: ' + cv170AgoLong(d.lastOk) : 'Last success: not recorded', rowEl);
-    if (d.err) { const E = d.err, t = typeof E === 'string' ? E : (E && (E.msg || E.message || E.t || E.text)) || JSON.stringify(E); v83El('p', 'v83-sm cv170-err', 'Last problem: ' + String(t).slice(0, 160), rowEl); }
+    if (d.err) { const E = d.err, tx = typeof E === 'string' ? E : (E && (E.msg || E.message || E.t || E.text)) || JSON.stringify(E); v83El('p', 'v83-sm cv170-err', 'Last problem: ' + String(tx).slice(0, 160), rowEl); }
     if (d.act) { const b = v83Btn('Check now', 'btn-sleek px-3 py-2 rounded-xl text-xs font-bold', function () { b.disabled = true; b.textContent = 'Checking…'; d.act().then(function () { const nd = cv170Rows().filter(function (x) { return x.name === d.name; })[0]; if (nd) paint(rowEl, nd); cv168Say(d.name + ' checked'); }); }, rowEl); b.setAttribute('aria-label', 'Check ' + d.name + ' now'); }
   };
   cv170Rows().forEach(function (d) { const rowEl = v83El('div', 'cv170-hrow', null, list); rowEl.setAttribute('role', 'group'); rowEl.setAttribute('aria-label', d.name + ' status'); paint(rowEl, d); });
+}
+
+/* ===== v171 Bundle C ===== */
+var CV171_AK = 'cv171-alerts';
+function cv171Alerts() { try { const o = JSON.parse(localStorage.getItem(CV171_AK) || 'null'); if (o && o.cats && o.quiet) return o; } catch (e) {} return { quiet: { on: false, start: '22:00', end: '07:00' }, cats: { chat: true, arrivals: true, reminders: true, airing: true }, since: true }; }
+function cv171SaveAlerts(o) { try { localStorage.setItem(CV171_AK, JSON.stringify(o)); } catch (e) { cvLog(e, 'cv171SaveAlerts'); } }
+function cv171Min(t) { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || '')); return m ? (+m[1]) * 60 + (+m[2]) : 0; }
+function cv171InQuiet() { const q = cv171Alerts().quiet; if (!q.on) return false; const d = new Date(), m = d.getHours() * 60 + d.getMinutes(), a = cv171Min(q.start), b = cv171Min(q.end); if (a === b) return false; return a < b ? (m >= a && m < b) : (m >= a || m < b); }
+function cv171AlertOk(cat) { try { const o = cv171Alerts(); if (o.cats[cat] === false) return false; return !cv171InQuiet(); } catch (e) { return true; } }
+function cv171AlertsUI(sec) {
+  const o = cv171Alerts(), save = function (msg) { cv171SaveAlerts(o); cv168Say(msg); paint(); };
+  v83El('p', 'v83-sm', 'During quiet hours CineVault stays silent: no pop-ups, chimes, vibration or system notifications. Messages and arrivals still wait for you inside the app.', sec);
+  const q = v83El('label', 'v85-chk', null, sec), qc = v83El('input', null, null, q); qc.type = 'checkbox'; qc.checked = !!o.quiet.on; v83El('span', null, 'Turn on quiet hours', q);
+  qc.addEventListener('change', function () { o.quiet.on = qc.checked; save('Quiet hours ' + (qc.checked ? 'on' : 'off')); });
+  const tr = v83El('div', 'cv171-times', null, sec);
+  [['start', 'From'], ['end', 'Until']].forEach(function (k) { const l = v83El('label', 'v83-pref', null, tr); v83El('span', null, k[1] + ' ', l); const i = v83El('input', 'v114-in', null, l); i.type = 'time'; i.value = o.quiet[k[0]]; i.setAttribute('aria-label', 'Quiet hours ' + k[1].toLowerCase()); i.addEventListener('change', function () { o.quiet[k[0]] = i.value || o.quiet[k[0]]; save('Quiet hours ' + k[1].toLowerCase() + ' ' + o.quiet[k[0]]); }); });
+  const st = v83El('p', 'v85-status', '', sec); st.setAttribute('role', 'status');
+  function paint() { st.textContent = o.quiet.on ? (cv171InQuiet() ? '🌙 Quiet right now. Alerts resume at ' + o.quiet.end + '.' : 'Quiet hours run ' + o.quiet.start + ' to ' + o.quiet.end + '. Not quiet right now.') : 'Quiet hours are off.'; }
+  v83El('h4', 'cv171-h', 'Alert types', sec);
+  [['chat', 'Chat messages'], ['arrivals', 'Arrivals on my services'], ['reminders', 'Reminders'], ['airing', 'Airing today']].forEach(function (c) {
+    const l = v83El('label', 'v85-chk', null, sec), cb = v83El('input', null, null, l); cb.type = 'checkbox'; cb.checked = o.cats[c[0]] !== false; v83El('span', null, c[1], l);
+    cb.addEventListener('change', function () { o.cats[c[0]] = cb.checked; save(c[1] + ' alerts ' + (cb.checked ? 'on' : 'off')); });
+  });
+  const sl = v83El('label', 'v85-chk', null, sec), sc = v83El('input', null, null, sl); sc.type = 'checkbox'; sc.checked = o.since !== false; v83El('span', null, 'Show “since your last visit” summary on Catalog', sl);
+  sc.addEventListener('change', function () { o.since = sc.checked; save('Summary ' + (sc.checked ? 'on' : 'off')); });
+  v83Btn('Show the summary now', 'btn-sleek px-4 py-2 rounded-xl text-xs font-bold', function () { try { document.getElementById('v150-close').click(); } catch (e) {} setTimeout(function () { cv171Since(true); }, 350); }, sec);
+  v83El('p', 'v83-sm', 'The daily digest is delivered by ntfy outside this app, so its quiet hours are set in the ntfy app itself.', sec);
+  paint();
+}
+function cv171SinceLines(last) {
+  const L = [], me = getActiveProfile().uid;
+  try { const ev = v85FeedGet().events.filter(function (e) { return e.at > last && e.uid !== me; }); if (ev.length) { const K = { watched: 'finished', rewatch: 'rewatched', loved: 'loved', liked: 'liked', want: 'wants', watching: 'started', stopped: 'stopped', episode: 'watched an episode of' }; L.push('👪 ' + ev.length + ' family update' + (ev.length > 1 ? 's' : '') + ': ' + ev.slice(-3).reverse().map(function (e) { return e.name + ' ' + (K[e.k] || e.k) + ' ' + e.title; }).join('; ')); } } catch (e) { cvLog(e, 'cv171Since:feed'); }
+  try { const ch = (v21.meta.changes || []).filter(function (c) { return c.at > last; }); if (ch.length) L.push('📺 ' + ch.length + ' availability update' + (ch.length > 1 ? 's' : '') + ': ' + ch.slice(0, 3).map(function (c) { return c.title + (c.added && c.added.length ? ' now on ' + c.added.map(v99Name).join(', ') : c.removed && c.removed.length ? ' left ' + c.removed.map(v99Name).join(', ') : ''); }).join('; ')); } catch (e) { cvLog(e, 'cv171Since:avail'); }
+  try { const arr = (v69ArrLoad().events || []).filter(function (e) { return e.at > last; }); if (arr.length) L.push('🔔 ' + arr.length + ' new arrival' + (arr.length > 1 ? 's' : '') + ' on your services'); } catch (e) { cvLog(e, 'cv171Since:arr'); }
+  try { let lv = 0; v31LeavingMap().forEach(function (v) { if (v.days !== null && v.days >= 0 && v.days <= 7 && v33OnLists(v.item)) lv++; }); if (lv) L.push('⏳ ' + lv + ' title' + (lv > 1 ? 's' : '') + ' on your lists leave within 7 days'); } catch (e) { cvLog(e, 'cv171Since:leave'); }
+  try { const sl = cv170SL(), n = Object.keys(sl.items).filter(function (k) { return (sl.items[k].at || 0) > last && sl.items[k].by !== me; }).length; if (n) L.push('⭐ ' + n + ' new shortlist pick' + (n > 1 ? 's' : '') + ' from the family'); } catch (e) { cvLog(e, 'cv171Since:sl'); }
+  try { const b = document.getElementById('chat-fab-badge'), n = b && !b.classList.contains('hidden') ? parseInt(b.textContent, 10) || 0 : 0; if (n) L.push('💬 ' + n + ' unread message' + (n > 1 ? 's' : '')); } catch (e) { cvLog(e, 'cv171Since:chat'); }
+  return L;
+}
+function cv171Since(force) {
+  const o = cv171Alerts(); if (!force && o.since === false) return;
+  let last = 0; try { last = Number(localStorage.getItem('cv171-last')) || 0; } catch (e) {}
+  const stamp = function () { try { localStorage.setItem('cv171-last', String(Date.now())); } catch (e) {} };
+  if (!force && (!last || Date.now() - last < 30 * 60000)) { stamp(); return; }
+  const since = last || Date.now() - 864e5, lines = cv171SinceLines(since); stamp();
+  if (!lines.length && !force) return;
+  const view = document.getElementById('view-catalog'); if (!view) return;
+  let box = document.getElementById('cv171-since'); if (box) box.remove();
+  box = document.createElement('section'); box.id = 'cv171-since'; box.className = 'cinema-surface rounded-2xl p-4 space-y-2'; box.setAttribute('aria-label', 'Since your last visit');
+  const h = v83El('div', 'cv171-sincehead', null, box); v83El('h2', 'text-base font-extrabold text-white', '🕘 Since your last visit · ' + cv170Ago(since), h);
+  v83Btn('Dismiss', 'btn-sleek px-3 py-1 rounded-lg text-xs', function () { box.remove(); }, h);
+  if (lines.length) { const ul = v83El('ul', 'cv171-since', null, box); lines.forEach(function (t) { v83El('li', null, t, ul); }); } else v83El('p', 'text-xs text-slate-300', 'Nothing new since then.', box);
+  view.insertBefore(box, view.firstChild);
+}
+(function () {
+  document.addEventListener('visibilitychange', function () { try { if (document.hidden) localStorage.setItem('cv171-last', String(Date.now())); else setTimeout(function () { cv171Since(false); }, 800); } catch (e) {} });
+  setTimeout(function () { try { cv171Since(false); } catch (e) { cvLog(e, 'cv171SinceBoot'); } }, 4000);
+})();
+var CV171_NK = 'cv171-ni', CV171_NIC = { raw: null, o: {} };
+var CV171_REASONS = [['taste', 'Not my taste'], ['seen', 'Seen enough of it'], ['length', 'Too long or slow'], ['mood', 'Not in the mood'], ['elsewhere', 'Already watched elsewhere'], ['other', 'Another reason']];
+function cv171NIStore() { let raw = null; try { raw = localStorage.getItem(CV171_NK); } catch (e) {} if (raw === CV171_NIC.raw) return CV171_NIC.o; let o = {}; try { const p = JSON.parse(raw || '{}'); if (p && typeof p === 'object' && !Array.isArray(p)) o = p; } catch (e) {} CV171_NIC.raw = raw; CV171_NIC.o = o; return o; }
+function cv171NISave(o) { try { localStorage.setItem(CV171_NK, JSON.stringify(o)); } catch (e) { cvLog(e, 'cv171NISave'); } }
+function cv171NI(item) { try { return !!cv171NIStore()[cv166Key(item.id)]; } catch (e) { return false; } }
+function cv171NIClean(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const re = /^p_[A-Za-z0-9_-]{8,100}\|[A-Za-z0-9_.:-]{1,140}$/, ok = CV171_REASONS.map(function (x) { return x[0]; }), out = {};
+  Object.keys(raw).slice(0, 3000).forEach(function (k) { const v = raw[k]; if (re.test(k) && !UNSAFE_KEYS.has(k) && v && typeof v === 'object') out[k] = { r: ok.indexOf(v.r) >= 0 ? v.r : 'other', at: Number(v.at) || 0 }; });
+  return out;
+}
+function cv171NIApply(p) { if (!p) return; const o = Object.assign({}, cv171NIStore(), p); cv171NISave(o); try { renderCatalog(); } catch (e) { cvLog(e, 'cv171NIApply'); } }
+function cv171NextAir(item) { try { const ev = v21UpcomingEvents(400).filter(function (e) { return e.id === item.id && e.at > Date.now(); }).sort(function (a, b) { return a.at - b.at; }); return { ep: ev[0] || null, season: ev.filter(function (e) { return e.n === 1; })[0] || null }; } catch (e) { return { ep: null, season: null }; } }
+function cv171DateText(ms) { return new Date(ms).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }); }
+function cv171DetailTools(item, row, k) {
+  const box = v83El('div', 'cv171-tools', null, row), na = cv171NextAir(item);
+  v83El('p', 'v83-sm', 'Snooze hides this title until the date you choose. “Not interested” is separate from disliking: your rating is untouched, and the title leaves your catalog, picks and tonight suggestions.', box);
+  const l1 = v83El('label', 'v83-pref', null, box); v83El('span', null, 'Snooze until ', l1);
+  const sn = v83El('select', 'select-sleek rounded-xl px-3 py-2 text-xs', null, l1), opts = [['7', '1 week from now'], ['14', '2 weeks from now'], ['30', '1 month from now'], ['90', '3 months from now']];
+  if (na.ep) opts.push(['ep', 'The next episode airs (' + cv171DateText(na.ep.at) + ')']); if (na.season) opts.push(['season', 'The next season starts (' + cv171DateText(na.season.at) + ')']);
+  opts.forEach(function (o) { const e = v83El('option', null, o[1], sn); e.value = o[0]; });
+  if (!na.ep) v83El('p', 'v83-sm', 'Episode and season dates appear here for shows you follow when an air date is known.', box);
+  v83Btn('Snooze', 'btn-sleek px-3 py-2 rounded-xl text-xs font-bold', function () {
+    const pu = cv166Prefs()[k] || 0, until = sn.value === 'ep' ? na.ep.at : sn.value === 'season' ? na.season.at : Date.now() + Number(sn.value) * 864e5;
+    cv168SetHidden(k, until); try { renderCatalog(); } catch (e) {} showToast('Snoozed until ' + cv171DateText(until)); cv170Undo('Snoozed until ' + cv171DateText(until) + ' — ', function () { cv168SetHidden(k, pu); try { renderCatalog(); } catch (e) {} });
+  }, box);
+  const l2 = v83El('label', 'v83-pref', null, box); v83El('span', null, 'Not interested because ', l2);
+  const rs = v83El('select', 'select-sleek rounded-xl px-3 py-2 text-xs', null, l2); CV171_REASONS.forEach(function (o) { const e = v83El('option', null, o[1], rs); e.value = o[0]; });
+  v83Btn('Not interested', 'btn-sleek px-3 py-2 rounded-xl text-xs font-bold', function () {
+    const o = cv171NIStore(), prev = o[k], next = Object.assign({}, o); next[k] = { r: rs.value, at: Date.now() }; cv171NISave(next); try { renderCatalog(); } catch (e) {}
+    showToast('Marked not interested'); cv170Undo('Marked not interested — ', function () { const q = Object.assign({}, cv171NIStore()); if (prev) q[k] = prev; else delete q[k]; cv171NISave(q); try { renderCatalog(); } catch (e) {} });
+  }, box);
+}
+function cv171NIList(sec) {
+  const o = cv171NIStore(), uid = getActiveProfile().uid, keys = Object.keys(o).filter(function (k) { return k.indexOf(uid + '|') === 0; });
+  v83El('h4', 'cv171-h', 'Not interested (' + keys.length + ')', sec);
+  if (!keys.length) { v83El('p', 'v83-sm', 'No titles marked not interested for ' + getActiveProfile().name + '.', sec); return; }
+  keys.forEach(function (k) {
+    const it = CATALOG_BY_ID[k.slice(uid.length + 1)]; if (!it) return; const why = (CV171_REASONS.filter(function (x) { return x[0] === o[k].r; })[0] || [0, 'Another reason'])[1];
+    v83Btn('Restore ' + it.title + ' · ' + why, 'btn-sleek px-3 py-2 rounded-xl text-xs', function () { const q = Object.assign({}, cv171NIStore()), prev = q[k]; delete q[k]; cv171NISave(q); this.remove(); try { renderCatalog(); } catch (e) {} cv168Say('“' + it.title + '” restored'); cv170Undo('“' + it.title + '” restored — ', function () { const z = Object.assign({}, cv171NIStore()); z[k] = prev; cv171NISave(z); try { renderCatalog(); } catch (e) {} }); }, sec);
+  });
+}
+(function () { const orig = cv168Hidden; cv168Hidden = function (sec) { orig(sec); try { cv171NIList(sec); } catch (e) { cvLog(e, 'cv171NIList'); } }; })();
+function cv171OnView(v) { if (v === 'family') cv171RenderFeed(); }
+function cv171RenderFeed() {
+  const view = document.getElementById('view-family'); if (!view) return;
+  let host = document.getElementById('cv171-feed');
+  if (!host) { host = document.createElement('section'); host.id = 'cv171-feed'; host.className = 'cinema-surface rounded-2xl p-4 space-y-2'; const sl = document.getElementById('cv170-sl'); view.insertBefore(host, sl ? sl.nextSibling : view.firstChild); }
+  host.replaceChildren();
+  const mk = function (tag, cls, txt, par) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined && txt !== null) e.textContent = txt; if (par) par.appendChild(e); return e; };
+  let un = 0; try { un = v85Unread(); } catch (e) {}
+  const head = mk('div', 'cv171-sincehead', null, host); mk('h2', 'text-base font-extrabold text-white', '📰 Family activity' + (un ? ' · ' + un + ' new' : ''), head);
+  const full = mk('button', 'btn-sleek px-3 py-1 rounded-lg text-xs', 'Open full feed', head); full.type = 'button'; full.onclick = function () { try { v85OpenFeed(); } catch (e) { cvLog(e, 'cv171Feed'); } };
+  let evs = []; try { evs = v85FeedGet().events.slice().sort(function (a, b) { return b.at - a.at; }).slice(0, 8); } catch (e) {}
+  const K = { watched: 'finished', rewatch: 'rewatched', loved: 'loved', liked: 'liked', want: 'wants to watch', watching: 'started watching', stopped: 'stopped watching', episode: 'watched an episode of' };
+  if (!evs.length) { mk('p', 'text-xs text-slate-300', 'Nothing yet. Mark a title watched, loved or rated and it appears here.', host); return; }
+  const ul = mk('ul', 'cv171-feedlist', null, host);
+  evs.forEach(function (e) { const li = mk('li', null, null, ul); try { li.appendChild(v86Avatar(e.uid, e.name, 24)); } catch (x) {} mk('span', null, e.name + ' ' + (K[e.k] || e.k) + ' ' + e.title + (e.n > 1 ? ' (' + e.n + ' episodes)' : ''), li); mk('small', 'text-slate-400', ' · ' + cv170AgoLong(e.at), li); });
+}
+var CV171_STYLES = [['auto', 'Automatic', 'Each avatar picks its own move.'], ['hop', 'Hop', 'Squash-and-stretch bouncing, with a ⭐.'], ['spin', 'Flip', 'Two 3D spins, with ✨.'], ['dance', 'Dance', 'Side-to-side sway, a jump and a spin, with 🎵.'], ['jelly', 'Jelly', 'Stretchy wobble, with 💖.'], ['shake', 'Laugh', 'Rapid shaking and a jump, with 😆.'], ['pulse', 'Heartbeat', 'Three pulses with a coloured glow, with ❤️.'], ['still', 'Still', 'No avatar movement. Tab icons can still animate.']];
+function cv171StyleMap() { try { const o = JSON.parse(localStorage.getItem('cv171-avstyle') || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
+function cv171Style(uid) { const v = cv171StyleMap()[uid]; return CV171_STYLES.some(function (x) { return x[0] === v; }) ? v : 'auto'; }
+function cv171Kind(uid, e) { const st = cv171Style(uid); return st === 'auto' ? cv168MotionKind(String(e || '')) : st; }
+function cv171SetStyle(uid, key) {
+  const m = cv171StyleMap(); if (key === 'auto') delete m[uid]; else m[uid] = key; try { localStorage.setItem('cv171-avstyle', JSON.stringify(m)); } catch (e) { cvLog(e, 'cv171SetStyle'); }
+  try { const h = document.getElementById('header-avatar-circle'), a = v86Get(uid); if (h && a && getActiveProfile().uid === uid) h.setAttribute('data-cv168-m', cv171Kind(uid, a.e)); } catch (e) {}
+}
+function cv171PickerStyle(box, p, prev, getE) {
+  v83El('h3', 'v89-h', 'Animation style', box);
+  const sel = v83El('select', 'select-sleek rounded-xl px-3 py-2 text-xs', null, box); sel.setAttribute('aria-label', 'Avatar animation style'); sel.id = 'cv171-avstyle';
+  CV171_STYLES.forEach(function (x) { const o = v83El('option', null, x[1], sel); o.value = x[0]; }); sel.value = cv171Style(p.uid);
+  const d = v83El('p', 'v83-sm', '', box); d.setAttribute('role', 'status');
+  const paint = function () { const x = CV171_STYLES.filter(function (y) { return y[0] === sel.value; })[0]; d.textContent = x[2] + ' Saved for ' + p.name + '. “Motion” in Settings can still turn movement down or off.'; };
+  paint();
+  const play = function () { const n = prev.firstChild; if (!n) return; n.setAttribute('data-cv168-m', cv171Kind(p.uid, getE())); cv168Play(n); };
+  sel.addEventListener('change', function () { cv171SetStyle(p.uid, sel.value); paint(); play(); });
+  v83Btn('▶ Preview animation', 'btn-sleek px-3 py-2 rounded-xl text-xs font-bold', play, box);
+}
+var CV171_CHECKS = [['A', 'Catalog, Plan, For You, Family and Watch tabs show coloured icons that animate when tapped'], ['B', 'Your avatar animates in the header after a profile switch, and the animation style you picked is the one that plays'], ['C', 'Settings opens as six groups; search finds “TMDB key”; Back returns to the list'], ['D', 'Floating chat button is visible above the bottom bar; the message box is wide with a Send button beside it'], ['E', 'A shortlisted title appears in Family with vote buttons; Undo reverses a vote'], ['F', 'Marking a title watched shows an Undo bar and Undo puts it back'], ['G', 'Tonight filters narrow the pick (try Up to 95 min)'], ['H', 'Quiet hours: set a window that includes now, then confirm a test message makes no sound or pop-up'], ['I', '“Since your last visit” appears after leaving the app for 30+ minutes with something new'], ['J', 'Snooze and Not interested remove a title; both can be restored from Settings, Hidden and snoozed'], ['K', 'Family activity appears on the Family tab and no longer in More'], ['L', 'Phone setting “Remove animations” on: avatars and icons only fade'], ['M', 'TalkBack reads the tab names, the shortlist buttons and the Undo bar'], ['N', 'Large text (phone Display settings) does not hide buttons or push text off screen'], ['O', 'A real daily digest arrives and the lines match the app']];
+function cv171VerifyAuto() {
+  const c = [], add = function (n, ok, d) { c.push({ n: n, ok: ok, d: d }); };
+  try { add('App version', true, String(CINEVAULT_BUILD.version)); } catch (e) { add('App version', false, 'unknown'); }
+  add('Offline copy (service worker)', 'serviceWorker' in navigator && !!navigator.serviceWorker.controller, 'serviceWorker' in navigator ? (navigator.serviceWorker.controller ? 'active' : 'not controlling this page yet') : 'not supported');
+  try { localStorage.setItem('cv171-probe', '1'); localStorage.removeItem('cv171-probe'); add('Device storage writable', true, 'ok'); } catch (e) { add('Device storage writable', false, 'blocked'); }
+  add('Page width fits', document.documentElement.scrollWidth <= innerWidth + 1, innerWidth + ' px wide');
+  add('Tab icons present', document.querySelectorAll('.nav-tab .cv168-ic').length >= 5, document.querySelectorAll('.nav-tab .cv168-ic').length + ' icons');
+  const fab = document.getElementById('chat-fab'); let fo = false; if (fab) { const r = fab.getBoundingClientRect(); fo = getComputedStyle(fab).display !== 'none' && r.width > 0 && r.bottom <= innerHeight + 1; } add('Floating chat button visible', fo, fab ? 'found' : 'missing');
+  const ci = document.getElementById('chat-input'); add('Chat box height set', !!ci && parseFloat(getComputedStyle(ci).minHeight) >= 70, ci ? getComputedStyle(ci).minHeight : 'missing');
+  add('Motion setting', !!document.documentElement.getAttribute('data-cv-motion'), 'effective: ' + (document.documentElement.getAttribute('data-cv-motion') || 'unset') + (matchMedia('(prefers-reduced-motion: reduce)').matches ? ' (device asks for reduced motion)' : ''));
+  try { const j = JSON.stringify(fullBackupPayload()); add('Backup includes notes, shortlist and not-interested lists', ['titlePrefs', 'shortlist', 'notInterested'].every(function (k) { return j.indexOf('"' + k + '"') >= 0; }), Math.round(j.length / 1024) + ' KB'); } catch (e) { add('Backup payload', false, String(e.message || e)); }
+  add('Notifications permission', 'Notification' in window && Notification.permission === 'granted', 'Notification' in window ? Notification.permission : 'not supported');
+  add('Vibration supported', !!navigator.vibrate, navigator.vibrate ? 'yes' : 'no (chimes may be silent)');
+  add('Installed app mode', matchMedia('(display-mode: standalone)').matches, matchMedia('(display-mode: standalone)').matches ? 'standalone' : 'running in a browser tab');
+  add('Secure address', location.protocol === 'https:', location.protocol);
+  return c;
+}
+function cv171Verify(sec) {
+  v83El('p', 'v83-sm', 'Automatic checks look at this phone right now. The checklist below is for things only you can see or hear. Results are saved on this device and are not counted as verified until you mark them.', sec);
+  const out = v83El('div', 'cv171-checks', null, sec);
+  const draw = function () { out.replaceChildren(); cv171VerifyAuto().forEach(function (x) { const r = v83El('div', 'cv171-chk ' + (x.ok ? 'cv171-pass' : 'cv171-fail'), null, out); v83El('strong', null, (x.ok ? '✅ ' : '⚠️ ') + x.n, r); v83El('span', null, ' — ' + x.d, r); }); };
+  draw(); v83Btn('Run automatic checks', 'btn-sleek px-4 py-2 rounded-xl text-xs font-bold', draw, sec);
+  v83El('h4', 'cv171-h', 'Checklist for you', sec);
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem('cv171-verify') || '{}') || {}; } catch (e) {}
+  const list = v83El('div', 'cv171-list', null, sec);
+  CV171_CHECKS.forEach(function (c) {
+    const row = v83El('div', 'cv171-item', null, list); v83El('p', 'v83-sm', c[0] + '. ' + c[1], row); const b = v83El('div', 'cv171-btns', null, row), st = v83El('span', 'cv171-st', '', row);
+    const show = function () { const v = saved[c[0]]; st.textContent = v ? (v.r === 'pass' ? '✅ Passed' : v.r === 'fail' ? '❌ Failed' : '➖ Skipped') + ' · ' + new Date(v.at).toLocaleDateString('en-AU') + ' · ' + v.v : 'Not checked'; };
+    [['pass', 'Pass'], ['fail', 'Fail'], ['skip', 'Skip']].forEach(function (o) { v83Btn(o[1], 'btn-sleek px-3 py-1 rounded-lg text-xs', function () { saved[c[0]] = { r: o[0], at: Date.now(), v: String((typeof CINEVAULT_BUILD !== 'undefined' && CINEVAULT_BUILD.version) || '') }; try { localStorage.setItem('cv171-verify', JSON.stringify(saved)); } catch (e) {} show(); cv168Say('Item ' + c[0] + ': ' + o[1]); }, b).setAttribute('aria-label', 'Item ' + c[0] + ': ' + o[1]); });
+    show();
+  });
+  v83Btn('📋 Copy report', 'btn-sleek px-4 py-2 rounded-xl text-xs font-bold', function () {
+    const lines = ['CineVault phone check · ' + new Date().toLocaleString('en-AU') + ' · ' + (typeof CINEVAULT_BUILD !== 'undefined' ? CINEVAULT_BUILD.version : '')].concat(cv171VerifyAuto().map(function (x) { return (x.ok ? 'OK   ' : 'WARN ') + x.n + ' — ' + x.d; }), CV171_CHECKS.map(function (c) { const v = saved[c[0]]; return (v ? v.r.toUpperCase() : 'NOT CHECKED') + '  ' + c[0] + '. ' + c[1]; }));
+    try { navigator.clipboard.writeText(lines.join('\n')).then(function () { cv168Say('Report copied'); }, function () { cv168Say('Copy is not available'); }); } catch (e) { cv168Say('Copy is not available'); }
+  }, sec);
+}
+async function cv171PreviewCatchUp(statusEl, btn) {
+  if (!(v125Has() && v114TrTok())) { statusEl.textContent = 'Preview needs a connected Trakt account. Simkl changes are applied while a Simkl sync runs, so they cannot be previewed here.'; return; }
+  btn.disabled = true; statusEl.textContent = 'Looking at your Trakt history without changing anything…';
+  const cap = [], oc = v126Commit, os = v126SaveDone; let err = '';
+  v126Commit = function (run, src) { cap.push({ run: run, src: src }); return 0; }; v126SaveDone = function () {};
+  try { await v126TraktBackfill(true); } catch (e) { err = String(e.message || e); } finally { v126Commit = oc; v126SaveDone = os; btn.disabled = false; }
+  if (err) { statusEl.textContent = 'Trakt: ' + err; return; }
+  const run = cap[0] ? cap[0].run : { next: {}, stars: {} }, ids = Object.keys(run.next), sids = Object.keys(run.stars);
+  if (!ids.length && !sids.length) { statusEl.textContent = 'Preview: nothing new would be applied. Your library already matches Trakt.'; return; }
+  statusEl.textContent = 'Preview ready: ' + ids.length + ' status change' + (ids.length === 1 ? '' : 's') + ' and ' + sids.length + ' rating' + (sids.length === 1 ? '' : 's') + '.';
+  const S = v85Full('cv171-preview', 'Import preview'); if (!S) return; const box = v83El('div', 'v85-box', null, S.ov), bar = v83El('div', 'v85-bar', null, box);
+  v83El('strong', null, '🔍 What would merge from Trakt', bar); v83Btn('Close ✕', 'v83-cbtn', function () { S.close(); }, bar);
+  v83El('p', 'v83-sm', 'Nothing has been changed yet. Titles are matched to your existing library only.', box);
+  const groups = { watched: [], want: [] }; ids.forEach(function (id) { const n = run.next[id], it = CATALOG_BY_ID[id]; if (!it) return; (n.watched ? groups.watched : groups.want).push(it.title + ' (' + it.year + ')'); });
+  [['✅ Would be marked watched', groups.watched], ['🔖 Would be added to your plan', groups.want], ['⭐ Would get a star rating', sids.map(function (id) { const it = CATALOG_BY_ID[id]; return it ? it.title + ' → ' + run.stars[id] + '★' : ''; }).filter(Boolean)]].forEach(function (g) {
+    if (!g[1].length) return; v83El('h4', 'cv171-h', g[0] + ' (' + g[1].length + ')', box); const ul = v83El('ul', 'cv171-since', null, box); g[1].slice(0, 40).forEach(function (t) { v83El('li', null, t, ul); }); if (g[1].length > 40) v83El('li', null, '…and ' + (g[1].length - 40) + ' more', ul);
+  });
+  const row = v83El('div', 'cv171-btns', null, box);
+  v83Btn('Apply these changes', 'btn-sleek-primary px-4 py-2 rounded-xl text-xs font-bold', async function () { S.close(); statusEl.textContent = 'Applying…'; try { statusEl.textContent = await v126CatchUp(); } catch (e) { statusEl.textContent = String(e.message || e); } }, row);
+  v83Btn('Cancel', 'btn-sleek px-4 py-2 rounded-xl text-xs font-bold', function () { S.close(); statusEl.textContent = 'Cancelled. Nothing was changed.'; }, row);
 }
 function cv168ChatLift(open) {
   let fs = document.getElementById('cv168-chat-alerts'); const list = document.getElementById('chat-list-view');
@@ -16996,7 +17201,7 @@ function cv168Wake() {
     if (document.hidden) return;
     const jobs = [v113PlanPatch, v113PaintStale, v150Tidy, v150Status, v149Ensure];
     if (V89B.on) jobs.push(() => { V89B.MODALS.forEach(v89OnModal); v89OnView(); });
-    jobs.forEach(fn => { try { fn(); } catch (e) { cvLog(e, 'v170: ' + fn.name); } });
+    jobs.forEach(fn => { try { fn(); } catch (e) { cvLog(e, 'v171: ' + fn.name); } });
   });
 }
 function cv168Start() {
@@ -17039,7 +17244,7 @@ function v155FollowAge() {
   const days = Math.floor((Date.now() - at) / 86400000);
   return { warn: days >= 7, text: 'Follow list last copied or saved ' + (days < 1 ? 'today' : days === 1 ? '1 day ago' : days + ' days ago') + (days >= 7 ? '. Copy it again if your lists have changed.' : '.') };
 }
-function v170Areas(box, S) {
+function v171Areas(box, S) {
   const sec = v114Sec(box, '\ud83e\udded Settings areas and status'); sec.parentElement.open = true;
   v83El('p', 'v83-sm', 'Each area has one place to configure it. These shortcuts open that screen directly; they do not create a second copy of its settings.', sec);
   const rows = (function () { try { return v113Rows(); } catch (e) { return []; } })(), pick = n => rows.filter(r => r[1] === n).map(r => r[2])[0] || 'Open to check';
@@ -17051,7 +17256,7 @@ function v170Areas(box, S) {
     ['Chat and chat alerts', 'btn-open-chat', 'Message alerts are inside Chat', 'chat messages alerts notifications']
   ];
   items.forEach(function (it) {
-    const row = v83El('div', 'v170-area', null, sec);
+    const row = v83El('div', 'v171-area', null, sec);
     const b = v83Btn(it[0], 'btn-sleek px-3 py-2 rounded-xl text-xs font-bold', function () {
       const target = document.getElementById(it[1]);
       if (!target) { showToast('That screen is not available in this view.'); return; }
@@ -17118,7 +17323,7 @@ async function v155SwLine() {
   } catch (e) { return 'Offline worker state could not be read.'; }
 }
 (function () { const st = document.createElement('style'); st.id = 'v155-css';
-  st.textContent = '#v150-settings .btn-sleek,#v150-settings .btn-sleek-primary,#v150-settings .v83-cbtn,#v150-settings summary,#v149-digest .btn-sleek,#v154-code-box .btn-sleek{min-height:44px}#v155-q,#v156-file,#v117-file{min-height:44px;width:100%}.v155-search{margin:8px 0}.cv168-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}.cv168-opt{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;border-radius:12px}.cv168-opt input{width:22px;height:22px;flex:none}.v85-full input[type=checkbox]{min-width:24px;min-height:24px}.v85-full label{min-height:44px}.v170-area{display:grid;gap:4px;margin:6px 0}.v85-full .btn-sleek,.v85-full .btn-sleek-primary,.v85-full .v83-cbtn,#cloud-modal .btn-sleek,#cloud-modal .btn-sleek-primary,#profile-modal .btn-sleek,#profile-modal .btn-sleek-primary{min-height:44px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}';
+  st.textContent = '#v150-settings .btn-sleek,#v150-settings .btn-sleek-primary,#v150-settings .v83-cbtn,#v150-settings summary,#v149-digest .btn-sleek,#v154-code-box .btn-sleek{min-height:44px}#v155-q,#v156-file,#v117-file{min-height:44px;width:100%}.v155-search{margin:8px 0}.cv168-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}.cv168-opt{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;border-radius:12px}.cv168-opt input{width:22px;height:22px;flex:none}.v85-full input[type=checkbox]{min-width:24px;min-height:24px}.v85-full label{min-height:44px}.v171-area{display:grid;gap:4px;margin:6px 0}.v85-full .btn-sleek,.v85-full .btn-sleek-primary,.v85-full .v83-cbtn,#cloud-modal .btn-sleek,#cloud-modal .btn-sleek-primary,#profile-modal .btn-sleek,#profile-modal .btn-sleek-primary{min-height:44px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}';
   document.head.appendChild(st); })();
 
 /* ===== v154: Make a private family code (a long random code works as the private key to your family data) ===== */
@@ -17801,7 +18006,7 @@ function v126ToolCards(){
   var lab=v83El('label','v85-chk',null,c),cb=v83El('input',null,null,lab);cb.type='checkbox';cb.id='v126-auto';cb.checked=v126Auto();v83El('span',null,'Run automatically after each sync',lab);cb.onchange=function(){try{localStorage.setItem(V126K.auto,cb.checked?'1':'0');}catch(e){cvLog(e,"v126ToolCards:13434");}};
   var st=v83El('p','v83-sm',null,c);st.setAttribute('role','status');var row=v83El('div','v108-row',null,c);
   var go=v83Btn('Run catch-up now','v83-cbtn v85-on',async function(){go.disabled=true;st.textContent='Working…';try{st.textContent=await v126CatchUp();}catch(e){st.textContent=String(e.message||e);}go.disabled=false;},row);go.id='v126-run';
-  var un=v83Btn('Undo last catch-up','v83-cbtn',function(){var n=v126Undo();st.textContent=n?'Put back '+n+' changes.':'Nothing to undo.';},row);un.id='v126-undo';
+  var un=v83Btn('Undo last catch-up','v83-cbtn',function(){var n=v126Undo();st.textContent=n?'Put back '+n+' changes.':'Nothing to undo.';},row);un.id='v126-undo';var pv=v83Btn('Preview first','v83-cbtn',function(){cv171PreviewCatchUp(st,pv);},row);pv.id='v171-preview';
   (imp.closest('.v95-pick')||imp.parentNode).after(c);
 }
 function v126Mt(v){var k=v.title+'|'+v.year+'|'+v.ty;if(V126.mt[k]===undefined){var m=null;try{m=v109Match(v.title,v.year,v.ty);}catch(e){cvLog(e,"v126Mt:13440");}V126.mt[k]=m;}return V126.mt[k];}
@@ -18548,7 +18753,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
 <script id="v81-help-js">
 (function(){
   if(window.CineVaultHelp)return;
-  var VERSION='v170',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
+  var VERSION='v171',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
   function $(s,r){return (r||document).querySelector(s);}
   function norm(s){return String(s).toLowerCase().replace(/[^\p{L}\p{N}\s+']/gu,' ');}
   var SYN={backup:['export','restore','download'],sync:['cloud','publish'],user:['profile'],stars:['rating'],star:['rating'],movie:['film'],tv:['show'],password:['token'],phone:['mobile']};
