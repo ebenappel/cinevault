@@ -60,7 +60,9 @@ export function makeEntry(r, now = Date.now(), env = process.env) {
     ep: /episode/i.test(text) ? "partial" : "ok",
     sv: !String(env.MOTN_API_KEY || "").trim() ? "off" : /streaming/i.test(text) ? "problem" : "ok",
   };
-  return { id: "g" + now, at: now, pv: !!r.preview, title: r.msg.title, lines: r.msg.message.split("\n"), x: extra, m };
+  Object.assign(m, { w: "digest-v166", s: 4, gen: r.generatedAt || now, fa: r.followAge || 0, fc: r.followCount || 0, ep: r.states && r.states.ep, sv: r.states && r.states.sv });
+  const ids = { headline: ((r.plan && r.plan.chosen) || []).map((x) => x.k + "|" + x.key), extra: ((r.plan && r.plan.restIds) || []).slice(0, 40) };
+  return { id: "g" + now, at: now, pv: !!r.preview, title: r.msg.title, lines: r.msg.message.split("\n"), x: extra, m, ids };
 }
 
 async function main() {

@@ -36,7 +36,7 @@ export function parseFollow(text) {
   let o; try { o = JSON.parse(text || "{}"); } catch { throw new Error("CV_FOLLOW_JSON is not valid JSON"); }
   if (!o || o.v !== 1) throw new Error("CV_FOLLOW_JSON is missing or not from CineVault v147+");
   const list = (a, n) => (Array.isArray(a) ? a : []).filter((x) => x && typeof x.t === "string" && x.t.trim()).slice(0, n)
-    .map((x) => ({ t: x.t.trim().slice(0, 200), y: Number.isInteger(x.y) ? x.y : 0, s: x.s === "watching" ? "watching" : "want" }));
+    .map((x) => ({ t: x.t.trim().slice(0, 200), y: Number.isInteger(x.y) ? x.y : 0, id: typeof x.id === "string" ? x.id.slice(0, 140) : "", s: x.s === "watching" ? "watching" : "want" }));
   return { services: (Array.isArray(o.sv) ? o.sv : []).filter((c) => typeof c === "string").map((c) => c.toUpperCase().slice(0, 4)).slice(0, 20),
     shows: list(o.shows, 300), movies: list(o.movies, 300) };
 }
@@ -120,13 +120,17 @@ export async function streamingSection(follow, key, now, get, catalogs) {
 export function followedSet(follow) { const s = new Set(); for (const x of follow.shows.concat(follow.movies)) s.add(fold(x.t)); return s; }
 
 // ---------- compose ----------
+function cv166Match(follow, row) {
+  const pool = row.type === "movie" ? follow.movies : (row.type === "series" || row.type === "tv") ? follow.shows : follow.shows.concat(follow.movies);
+  return pool.some((x) => fold(x.t) === fold(row.title) && (!x.y || !row.year || Math.abs(x.y - row.year) <= 1));
+}
 export function compose({ episodes, streaming, pick, follow, now, sent = {} }) {
   const fol = followedSet(follow), yr = Number(localDay(now).slice(0, 4)), fresh = (k) => !sent[k];
   const cats = { aired: [], finale: [], last: [], premiere: [], soon: [], leaving: [], newF: [], upcoming: [], newO: [], pick: [] };
   for (const e of episodes) if (fresh(e.key)) (cats[e.kind] || cats.soon).push(e);
   let leavingOther = 0;
   for (const r of streaming || []) {
-    const f = fol.has(fold(r.title)), svc = r.service ? " (" + r.service + ")" : "";
+    const f = cv166Match(follow, r), svc = r.service ? " (" + r.service + ")" : "";
     if (r.kind === "expiring") {
       if (r.ts && r.ts - now > 7 * D) continue;
       const last = r.ts && r.ts - now <= 36 * H;
@@ -149,10 +153,10 @@ export function compose({ episodes, streaming, pick, follow, now, sent = {} }) {
   while (chosen.length < CAP && order.some((k) => cats[k].length > round)) { for (const k of order) { if (cats[k][round] && chosen.length < CAP) chosen.push({ k, ...cats[k][round] }); } round++; }
   const total = order.reduce((n, k) => n + cats[k].length, 0), more = total - chosen.length;
   // Items that did not fit in the notification. The app shows them in its Today's digest card.
-  const picked = new Set(chosen.map((c) => c.k + "|" + c.key)), rest = [];
-  for (const k of order) for (const x of cats[k]) if (!picked.has(k + "|" + x.key)) rest.push(icon[k] + x.text);
+  const picked = new Set(chosen.map((c) => c.k + "|" + c.key)), rest = [], restIds = [];
+  for (const k of order) for (const x of cats[k]) if (!picked.has(k + "|" + x.key)) { rest.push(icon[k] + x.text); restIds.push(k + "|" + x.key); }
   if (dayName(now) !== "Sunday") leavingOther = 0;
-  return { chosen: chosen.map((c) => ({ ...c, line: icon[c.k] + c.text })), more, rest, leavingOther, total };
+  return { chosen: chosen.map((c) => ({ ...c, line: icon[c.k] + c.text })), more, rest, restIds, leavingOther, total };
 }
 
 export function message({ plan, notes, now }) {
@@ -204,21 +208,22 @@ export async function run(env = process.env, deps = {}) {
   const state = loadState(dir, now), key = (env.MOTN_API_KEY || "").trim();
   const eps = await episodeSection(follow, state, now, get);
   if (eps.failed.length) notes.push("some episode lookups (" + eps.failed.slice(0, 3).join(", ") + ")");
-  let streaming = [], catalogs = [];
+  let streaming = [], catalogs = [], streamState = key ? "problem" : "off";
   if (key) {
     try {
       const c = await get("https://api.movieofthenight.com/v4/countries/au", { headers: { "X-API-Key": key } });
       const services = (c && (c.services || (c.country && c.country.services))) || (Array.isArray(c) ? c : []);
       catalogs = pickCatalogs(services, follow.services);
       if (!catalogs.length) notes.push("streaming services (none matched your list)");
-      else streaming = await streamingSection(follow, key, now, get, catalogs);
+      else { streaming = await streamingSection(follow, key, now, get, catalogs); streamState = "ok"; }
     } catch (e) { notes.push("streaming changes (" + clip(e && e.message, 40) + ")"); }
   }
   let pick = null; try { pick = await moviePick(follow, key, catalogs, state, now, get); } catch { /* optional */ }
   const plan = compose({ episodes: eps.items, streaming, pick, follow, now, sent: state.sent });
   const msg = message({ plan, notes, now });
   if (preview) msg.title = "[Preview] " + msg.title;
-  const result = { sent: false, dry, preview, plan, msg, notes };
+  let g = 0; try { g = Date.parse(JSON.parse(env.CV_FOLLOW_JSON).g) || 0; } catch { /* no export time */ }
+  const result = { sent: false, dry, preview, plan, msg, notes, generatedAt: Date.now(), states: { ep: follow.shows.length ? (eps.failed.length ? "partial" : "ok") : "off", sv: streamState }, followAge: g, followCount: follow.shows.length + follow.movies.length };
   if (!plan.total && !plan.leavingOther && !notes.length) { result.reason = "nothing to report"; saveState(dir, state); return result; }
   if (!plan.total && !plan.leavingOther && notes.length) {
     if (now - (state.sent.notes || 0) < 3 * D) { result.reason = "only source problems, already reported recently"; saveState(dir, state); return result; }
