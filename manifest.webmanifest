@@ -1,12 +1,18 @@
 {
+  "id": "./",
   "name": "Appel Family CineVault",
   "short_name": "CineVault",
-  "description": "Your family’s private movie and TV vault",
+  "description": "Your family's private movie and TV vault: see where every title streams in Australia, rate together, get alerts for new episodes and chat about what to watch.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#121313",
   "theme_color": "#121313",
+  "categories": [
+    "entertainment",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "icon-192.png",
@@ -19,6 +25,35 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshot-1.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Your family film library"
+    },
+    {
+      "src": "screenshot-2.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Easy setup for every family member"
+    },
+    {
+      "src": "screenshot-3.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Invite family with a link or QR code"
     }
   ],
   "share_target": {
