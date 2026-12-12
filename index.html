@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-<!-- CineVault v180 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
+<!-- CineVault v181 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
   <meta charset="UTF-8" />
 <script>window.__cvInviteQ=location.search;</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' https: blob: data:; frame-src https:; worker-src 'self' blob:; manifest-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
 
-<meta name="cinevault-build" content="v180|2026-12-12" />
+<meta name="cinevault-build" content="v181|2026-12-12" />
 <script id="cv-activity">
 (function(){
-  window.CINEVAULT_BUILD={version:'v180',date:'2026-12-12'};
+  window.CINEVAULT_BUILD={version:'v181',date:'2026-12-12'};
   var A=window.__cvActivity={timers:{},obs:new Set(),keys:[],pops:[],cn:{},cb:[0,0],t0:Date.now(),hs:0,hms:0,res:0};
   document.addEventListener('visibilitychange',function(){if(document.hidden){A.hs=Date.now();}else{if(A.hs){A.hms+=Date.now()-A.hs;A.hs=0;A.res++;}}});
   var si=window.setInterval,ci=window.clearInterval;
@@ -98,7 +98,7 @@
   <meta name="description" content="CineVault Studio: watchlists, family recommendations, rewatches, Australian discovery and portable profiles." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <title>Appel Family CineVault — Studio 10.5 (v180)</title>
+  <title>Appel Family CineVault — Studio 10.5 (v181)</title>
   <link rel="preconnect" href="https://api.tvmaze.com" crossorigin /><link rel="dns-prefetch" href="https://itunes.apple.com" /><script>
 (function () {
   'use strict';
@@ -2883,7 +2883,7 @@ html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
     </section>
 
   </main>
-<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v180). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
+<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v181). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
 
   <!-- ===================== DETAIL / PREVIEW MODAL ===================== -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden">
@@ -15780,7 +15780,7 @@ function v108HeadBtns(hb){
   var c=v83Btn('🍿 Fair night','btn-sleek px-3 py-2 rounded-xl text-xs font-bold',v108OpenFair,hb);c.id='v108-open-fair';v109Paint();
 }
 
-var V109SW="/* CineVault v180 service worker (generated by the app). Keeps the app itself available offline (network first, saved copy as fallback), plus alerts, notification taps, the morning digest and offline help pictures. */\nvar SHELL='cv-shell-v180',HELP=[];for(var i=1;i<=25;i++)HELP.push('help/help-'+(i<10?'0':'')+i+'.webp');\nfunction shellUrl(){return new URL('index.html',self.registration.scope).href;}\nself.addEventListener('install',function(e){e.waitUntil((async function(){try{var c=await caches.open('cv-help-1');await Promise.all(HELP.map(function(u){return c.add(u).catch(function(){});}));}catch(x){}try{var s=await caches.open(SHELL);await s.add(new Request(shellUrl(),{cache:'reload'}));}catch(x){}self.skipWaiting();})());});\nself.addEventListener('activate',function(e){e.waitUntil((async function(){try{var ks=await caches.keys();await Promise.all(ks.filter(function(k){return (k.indexOf('cv-help-')===0&&k!=='cv-help-1')||(k.indexOf('cv-shell-')===0&&k!==SHELL);}).map(function(k){return caches.delete(k);}));}catch(x){}await self.clients.claim();})());});\nself.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(r.mode==='navigate'&&u.origin===self.location.origin){e.respondWith(fetch(r).then(function(res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(SHELL).then(function(cc){cc.put(shellUrl(),cp);}).catch(function(){});}return res;}).catch(function(){return caches.match(shellUrl()).then(function(m){return m||Response.error();});}));return;}if(u.origin!==self.location.origin||u.pathname.indexOf('/help/help-')<0||u.pathname.slice(-5)!=='.webp')return;e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open('cv-help-1').then(function(c){c.put(r,cp);});}return res;});}));});\nself.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'CineVault',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||d.convId||'cinevault',data:{convId:d.convId||''}}));});\nself.addEventListener('notificationclick',function(e){e.notification.close();var convId=(e.notification.data||{}).convId||'';e.waitUntil((async function(){var all=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(var i=0;i<all.length;i++){if('focus' in all[i]){await all[i].focus();if(convId)all[i].postMessage({type:'open-chat',convId:convId});var pk=(e.notification.data||{}).pick||'';if(pk)all[i].postMessage({type:'open-pick',id:pk});return;}}if(self.clients.openWindow){var pk2=(e.notification.data||{}).pick||'';await self.clients.openWindow('./'+(pk2?'?pick='+encodeURIComponent(pk2):'')+(convId?'#chat='+encodeURIComponent(convId):''));}})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-idle')return;e.waitUntil((async function(){var c=await caches.open('cv-idle-v1'),u=new URL('cv-idle.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json();if(!d.last||Date.now()-d.last<7*864e5||d.shown===d.last)return;var h=new Date().getHours();if(h<9||h>20)return;d.shown=d.last;await c.put(u,new Response(JSON.stringify(d)));var p=d.pick||{};await self.registration.showNotification((d.name?d.name+', w':'W')+'e saved you a seat',{body:p.title?'Try '+p.title+(p.why?', because '+p.why:'')+'.':'New things to watch are waiting in CineVault.',icon:'icon-192.png',badge:'icon-192.png',tag:'cv-idle',data:{pick:p.id||''}});})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-digest')return;e.waitUntil((async function(){var c=await caches.open('cv-digest-v1'),u=new URL('cv-digest.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json(),n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');var list=(d.days&&d.days[k])||[];if(!list.length||n.getHours()<5||d.shown===k)return;d.shown=k;await c.put(u,new Response(JSON.stringify(d)));await self.registration.showNotification('Airing today',{body:list.slice(0,4).map(function(x){return x.title+' '+x.label;}).join(', ')+(list.length>4?' and '+(list.length-4)+' more':''),icon:'icon-192.png',tag:'cv-digest'});})());});\n\nself.addEventListener(\"message\", e => { if (e.data === \"cv-release-version\" && e.ports[0]) e.ports[0].postMessage(\"v180\"); });\n";
+var V109SW="/* CineVault v181 service worker (generated by the app). Keeps the app itself available offline (network first, saved copy as fallback), plus alerts, notification taps, the morning digest and offline help pictures. */\nvar SHELL='cv-shell-v181',HELP=[];for(var i=1;i<=25;i++)HELP.push('help/help-'+(i<10?'0':'')+i+'.webp');\nfunction shellUrl(){return new URL('index.html',self.registration.scope).href;}\nself.addEventListener('install',function(e){e.waitUntil((async function(){try{var c=await caches.open('cv-help-1');await Promise.all(HELP.map(function(u){return c.add(u).catch(function(){});}));}catch(x){}try{var s=await caches.open(SHELL);await s.add(new Request(shellUrl(),{cache:'reload'}));}catch(x){}self.skipWaiting();})());});\nself.addEventListener('activate',function(e){e.waitUntil((async function(){try{var ks=await caches.keys();await Promise.all(ks.filter(function(k){return (k.indexOf('cv-help-')===0&&k!=='cv-help-1')||(k.indexOf('cv-shell-')===0&&k!==SHELL);}).map(function(k){return caches.delete(k);}));}catch(x){}await self.clients.claim();})());});\nself.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(r.mode==='navigate'&&u.origin===self.location.origin){e.respondWith(fetch(r).then(function(res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(SHELL).then(function(cc){cc.put(shellUrl(),cp);}).catch(function(){});}return res;}).catch(function(){return caches.match(shellUrl()).then(function(m){return m||Response.error();});}));return;}if(u.origin!==self.location.origin||u.pathname.indexOf('/help/help-')<0||u.pathname.slice(-5)!=='.webp')return;e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open('cv-help-1').then(function(c){c.put(r,cp);});}return res;});}));});\nself.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'CineVault',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||d.convId||'cinevault',data:{convId:d.convId||''}}));});\nself.addEventListener('notificationclick',function(e){e.notification.close();var convId=(e.notification.data||{}).convId||'';e.waitUntil((async function(){var all=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(var i=0;i<all.length;i++){if('focus' in all[i]){await all[i].focus();if(convId)all[i].postMessage({type:'open-chat',convId:convId});var pk=(e.notification.data||{}).pick||'';if(pk)all[i].postMessage({type:'open-pick',id:pk});return;}}if(self.clients.openWindow){var pk2=(e.notification.data||{}).pick||'';await self.clients.openWindow('./'+(pk2?'?pick='+encodeURIComponent(pk2):'')+(convId?'#chat='+encodeURIComponent(convId):''));}})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-idle')return;e.waitUntil((async function(){var c=await caches.open('cv-idle-v1'),u=new URL('cv-idle.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json();if(!d.last||Date.now()-d.last<7*864e5||d.shown===d.last)return;var h=new Date().getHours();if(h<9||h>20)return;d.shown=d.last;await c.put(u,new Response(JSON.stringify(d)));var p=d.pick||{};await self.registration.showNotification((d.name?d.name+', w':'W')+'e saved you a seat',{body:p.title?'Try '+p.title+(p.why?', because '+p.why:'')+'.':'New things to watch are waiting in CineVault.',icon:'icon-192.png',badge:'icon-192.png',tag:'cv-idle',data:{pick:p.id||''}});})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-digest')return;e.waitUntil((async function(){var c=await caches.open('cv-digest-v1'),u=new URL('cv-digest.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json(),n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');var list=(d.days&&d.days[k])||[];if(!list.length||n.getHours()<5||d.shown===k)return;d.shown=k;await c.put(u,new Response(JSON.stringify(d)));await self.registration.showNotification('Airing today',{body:list.slice(0,4).map(function(x){return x.title+' '+x.label;}).join(', ')+(list.length>4?' and '+(list.length-4)+' more':''),icon:'icon-192.png',tag:'cv-digest'});})());});\n\nself.addEventListener(\"message\", e => { if (e.data === \"cv-release-version\" && e.ports[0]) e.ports[0].postMessage(\"v181\"); });\n";
 function v109Manifest(abs){var page=location.href.split('#')[0].split('?')[0];return {name:'Appel Family CineVault',short_name:'CineVault',description:'Your family’s private movie and TV vault',start_url:abs?page:'./',scope:abs?page.replace(/[^\/]*$/,''):'./',display:'standalone',background_color:'#121313',theme_color:'#121313',icons:[],share_target:{action:abs?page:'./',method:'GET',params:{title:'title',text:'text',url:'url'}}};}
 function v109Icon(sz){
     return new Promise(function(res){
@@ -18617,9 +18617,12 @@ if (document.readyState === 'loading') {
   }
   function moveSec(id, host) { var d = document.getElementById(id); if (d && host) host.appendChild(d); return d; }
   function enhanceSettings() {
-    var S = document.getElementById('v150-settings'); if (!S || S._cv173) return; S._cv173 = 1;
-    var H = window.cv168Hosts || {}, box = S.querySelector('.v85-box'); if (!box) return;
+    var S = document.getElementById('v150-settings'); if (!S || S._cv173) return;
+    var H = window.cv168Hosts || {}, box = S.querySelector('.v85-box');
+    if (!box || !H.family) { var n = (arguments[0] | 0) + 1; if (n < 60) setTimeout(function () { try { enhanceSettings(n); } catch (e) { try { cvLog(e, 'cv173Settings'); } catch (x) {} } }, 150); return; }
+    S._cv173 = 1;
     var lead = box.querySelector('.v86-lead'); if (lead) lead.textContent = LV >= 174 ? 'Everything is in seven groups. Changes save as you make them. Search finds any setting.' : 'Everything is in six groups. Search finds any setting, key or switch.';
+    try {
     /* Me: look and feel (theme moved here from the old Workspace) */
     if (H.profiles) {
       var lf = section(H.profiles, '🎨 Look and feel', 'cv173-look');
@@ -18630,6 +18633,8 @@ if (document.readyState === 'loading') {
       }
       lf.parentElement.open = true;
     }
+    } catch (e) { try { cvLog(e, 'cv173Look'); } catch (x) {} }
+    try {
     /* Advanced: administrator switch hides the feed deployment box for everyone else */
     if (H.advanced) {
       var ad = section(H.advanced, '🛠️ Administrator', 'cv173-adminsec');
@@ -18640,6 +18645,7 @@ if (document.readyState === 'loading') {
       el('p', 'cv173-help', 'Import or export lists, titles and family data (this used to be in Workspace).', ie);
       btn('Open import and export', 'cv173-btn', function () { xOpen('data'); }, ie);
     }
+    } catch (e) { try { cvLog(e, 'cv173Admin'); } catch (x) {} }
     if (LV >= 174) {
       if (H.family) {
         if (LV >= 175) {
@@ -19084,33 +19090,82 @@ if (document.readyState === 'loading') {
   }
   /* badges */
   function stats() {
-    var w = 0, l = 0, want = 0, r = 0, re = 0; try { (FULL_CATALOG || []).forEach(function (it) { var st = getUserItemState(it.id); if (st.watched) w++; if (st.sentiment === 'loved') l++; if (st.want) want++; if (st.sentiment) r++; if ((st.watchCount || 0) >= 2) re++; }); } catch (e) {}
-    var fam = 0; try { fam = Object.keys(familyShares || {}).length; } catch (e) {}
-    return { w: w, l: l, want: want, r: r, re: re, fam: fam };
+    var s = { w: 0, mv: 0, tv: 0, an: 0, l: 0, want: 0, r: 0, re: 0, notes: 0, gen: 0, dec: 0, old: 0, fresh: 0, ep: 0, fam: 0 };
+    var G = {}, D = {}, yr = new Date().getFullYear();
+    try { (FULL_CATALOG || []).forEach(function (it) { var st = getUserItemState(it.id); if (st.want) s.want++; if (st.sentiment) s.r++; if (st.sentiment === 'loved') s.l++; if (st.notes && String(st.notes).trim()) s.notes++; if ((st.watchCount || 0) >= 2) s.re += st.watchCount - 1;
+      if (!st.watched) return; s.w++; if (it.type === 'tv') s.tv++; else if (it.type === 'anime') s.an++; else s.mv++;
+      (it.genres || []).forEach(function (g) { G[String(g).toLowerCase()] = 1; }); var y = parseInt(it.year, 10); if (y > 1900) { D[Math.floor(y / 10)] = 1; if (y < 1980) s.old++; if (y >= yr - 1) s.fresh++; } }); } catch (e) {}
+    s.gen = Object.keys(G).length; s.dec = Object.keys(D).length;
+    try { var rec = v21.tv[v21Uid()] || {}; Object.keys(rec).forEach(function (id) { var wv = rec[id].watched || {}; Object.keys(wv).forEach(function (k) { var v = wv[k]; s.ep += Array.isArray(v) ? v.length : (v && typeof v === 'object') ? Object.keys(v).filter(function (q) { return v[q]; }).length : (v ? 1 : 0); }); }); } catch (e) {}
+    try { s.fam = Object.keys(familyShares || {}).length; } catch (e) {}
+    var c = cnt(); s.days = c.days; s.best = c.best; s.owl = c.owl; s.bird = c.bird; s.votes = c.votes || 0; s.wrap = c.wrap || 0;
+    return s;
   }
+  function cnt() { try { return JSON.parse(Q('bcount', '{}')) || {}; } catch (e) { return {}; } }
+  function bump(k) { var c = cnt(); c[k] = (c[k] || 0) + 1; SQ('bcount', JSON.stringify(c)); }
+  (function visit() {
+    var c = cnt(), d = new Date(), key = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), h = d.getHours();
+    if (c.last !== key) { var y = new Date(d); y.setDate(d.getDate() - 1); var yk = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
+      c.streak = c.last === yk ? (c.streak || 0) + 1 : 1; c.best = Math.max(c.best || 0, c.streak); c.days = (c.days || 0) + 1; c.last = key; c.owlD = ''; c.birdD = ''; }
+    if ((h >= 23 || h < 4) && c.owlD !== key) { c.owl = (c.owl || 0) + 1; c.owlD = key; }
+    if (h >= 5 && h < 8 && c.birdD !== key) { c.bird = (c.bird || 0) + 1; c.birdD = key; }
+    if (Q('owl', '') === '1' && !c.owl) c.owl = 1;
+    SQ('bcount', JSON.stringify(c));
+  })();
+  try { var _cvVs = v85OpenSwipe; v85OpenSwipe = function () { bump('votes'); return _cvVs.apply(this, arguments); }; } catch (e) {}
+  var TIERS = ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Legend'];
   var BADGES = [
-    ['first', '🎟️', 'First ticket', 'Watch your first title', function (s) { return s.w >= 1; }],
-    ['ten', '🍿', 'Popcorn regular', 'Watch 10 titles', function (s) { return s.w >= 10; }],
-    ['fifty', '🎬', 'Film buff', 'Watch 50 titles', function (s) { return s.w >= 50; }],
-    ['hundred', '🏆', 'Century club', 'Watch 100 titles', function (s) { return s.w >= 100; }],
-    ['love5', '💖', 'Big heart', 'Love 5 titles', function (s) { return s.l >= 5; }],
-    ['rate10', '⭐', 'Critic', 'Rate 10 titles', function (s) { return s.r >= 10; }],
-    ['queue5', '📋', 'Planner', 'Add 5 to your watchlist', function (s) { return s.want >= 5; }],
-    ['re', '🔁', 'Rewatcher', 'Watch something twice', function (s) { return s.re >= 1; }],
-    ['fam', '👨‍👩‍👧', 'Family night', 'Connect with family', function (s) { return s.fam >= 1; }],
-    ['owl', '🦉', 'Night owl', 'Open CineVault after 11 pm', function () { var h = new Date().getHours(); if (h >= 23 || h < 4) SQ('owl', '1'); return Q('owl', '') === '1'; }]
+    ['watch', '🍿', 'Screen time', 'w', 'titles watched', [1, 10, 50, 150, 400, 1000]],
+    ['movie', '🎬', 'Film buff', 'mv', 'movies watched', [5, 25, 100, 250, 500]],
+    ['series', '📺', 'Series fan', 'tv', 'series watched', [1, 5, 20, 50, 100]],
+    ['anime', '🌸', 'Anime explorer', 'an', 'anime watched', [1, 5, 20, 50]],
+    ['ep', '⏯️', 'Episode marathon', 'ep', 'episodes ticked off', [10, 50, 200, 500, 1500]],
+    ['love', '💖', 'Big heart', 'l', 'titles loved', [1, 10, 30, 75, 150]],
+    ['rate', '⭐', 'Critic', 'r', 'titles rated', [5, 25, 75, 200, 500]],
+    ['plan', '📋', 'Planner', 'want', 'titles on your watchlist', [5, 20, 50, 100]],
+    ['re', '🔁', 'Rewatcher', 're', 'rewatches', [1, 5, 15, 40]],
+    ['note', '📝', 'Note-taker', 'notes', 'titles with notes', [1, 5, 20, 50]],
+    ['genre', '🧭', 'Genre explorer', 'gen', 'genres watched', [3, 6, 10, 15, 20]],
+    ['decade', '⏳', 'Time traveller', 'dec', 'decades watched', [2, 4, 6, 8, 10]],
+    ['classic', '🎞️', 'Classic hunter', 'old', 'titles from before 1980', [1, 5, 15, 40]],
+    ['fresh', '✨', 'Fresh release', 'fresh', 'new releases watched', [1, 5, 15, 40]],
+    ['fam', '👨‍👩‍👧', 'Family night', 'fam', 'family members connected', [1, 2, 4, 6]],
+    ['vote', '🗳️', 'Family voter', 'votes', 'family votes started', [1, 5, 15, 40]],
+    ['days', '📅', 'Loyal fan', 'days', 'days you opened CineVault', [3, 10, 30, 100, 365]],
+    ['streak', '🔥', 'On a roll', 'best', 'days in a row (best streak)', [3, 7, 14, 30, 100]],
+    ['owl', '🦉', 'Night owl', 'owl', 'late nights (after 11 pm)', [1, 5, 20, 50]],
+    ['bird', '🐦', 'Early bird', 'bird', 'early mornings (5 to 8 am)', [1, 5, 20, 50]],
+    ['wrap', '🎁', 'Wrapped star', 'wrap', 'Wrapped stories played', [1, 3, 10]],
+    ['meta', '👑', 'Badge collector', 'stages', 'badge stages earned', [10, 25, 50, 75, 100]]
   ];
-  function earned() { var s = stats(); return BADGES.map(function (b) { return { b: b, on: !!b[4](s) }; }); }
+  function earned() {
+    var s = stats(), out = BADGES.map(function (b) { return calc(b, s); }); s.stages = out.reduce(function (a, x) { return a + x.lv; }, 0);
+    out[out.length - 1] = calc(BADGES[BADGES.length - 1], s); return out;
+  }
+  function calc(b, s) { var v = s[b[3]] || 0, t = b[5], lv = 0; while (lv < t.length && v >= t[lv]) lv++; return { b: b, v: v, lv: lv, max: t.length, on: lv > 0, next: lv < t.length ? t[lv] : null, prev: lv ? t[lv - 1] : 0 }; }
+  function desc(x) { var b = x.b; return x.next === null ? 'Maxed out at ' + TIERS[x.lv - 1] + '. ' + x.v + ' ' + b[4] + '.' : 'You have ' + x.v + ' ' + b[4] + '. Reach ' + x.next + ' for ' + TIERS[x.lv] + '.'; }
   function checkBadges() {
-    if (LV2 < 177) return; var seen = {}; try { seen = JSON.parse(Q('badges', '{}')) || {}; } catch (e) {}
-    var first = Q('badges', '') === '', fresh = [];
-    earned().forEach(function (x) { if (x.on && !seen[x.b[0]]) { seen[x.b[0]] = Date.now(); fresh.push(x.b); } });
-    SQ('badges', JSON.stringify(seen));
-    if (!first && fresh.length) { var b = fresh[0]; try { showToast(b[1] + ' Badge unlocked: ' + b[2]); } catch (e) {} burst('party', innerWidth / 2, innerHeight / 3, 26); fx('ok'); playAv(hdr()); }
+    if (LV2 < 177) return; var seen = {}; try { seen = JSON.parse(Q('badges2', '{}')) || {}; } catch (e) {}
+    var first = Q('badges2', '') === '', fresh = [];
+    earned().forEach(function (x) { if (x.lv > (seen[x.b[0]] || 0)) { seen[x.b[0]] = x.lv; fresh.push(x); } });
+    SQ('badges2', JSON.stringify(seen));
+    if (!first && fresh.length) { var x = fresh[0]; try { showToast(x.b[1] + ' ' + x.b[2] + ' reached ' + TIERS[x.lv - 1] + '!'); } catch (e) {} burst('party', innerWidth / 2, innerHeight / 3, 30); fx('ok'); playAv(hdr()); }
     var sh = document.getElementById('cv177-shelf'); if (sh) fillShelf(sh);
   }
-  function shelf(view) { var s = mk('section', 'cv177-shelfbox'); var h = mk('div', 'cv177-h', '🏆 Badges', s); h.setAttribute('role', 'heading'); h.setAttribute('aria-level', '2'); var g = mk('div', 'cv177-shelf', null, s); g.id = 'cv177-shelf'; view.insertBefore(s, view.firstChild); var se = document.getElementById('cv177-seatsbox'); if (se) view.insertBefore(s, se.nextSibling); fillShelf(g); }
-  function fillShelf(g) { g.replaceChildren(); earned().forEach(function (x) { var b = mb('', 'cv177-badge' + (x.on ? ' on' : ''), function () { try { showToast(x.b[1] + ' ' + x.b[2] + (x.on ? ' (earned)' : ' — ' + x.b[3])); } catch (e) {} if (x.on) burst('sparkles', lastPt.x, lastPt.y, 10); }, g); mk('span', 'cv177-bi', x.b[1], b); mk('span', 'cv177-bn', x.b[2], b); b.setAttribute('aria-label', x.b[2] + (x.on ? ', earned' : ', locked: ' + x.b[3])); }); }
+  function shelf(view) { var s = mk('section', 'cv177-shelfbox'); var h = mk('div', 'cv177-h', '🏆 Badges', s); h.setAttribute('role', 'heading'); h.setAttribute('aria-level', '2'); mk('div', 'cv181-sum', '', s).id = 'cv181-sum'; var g = mk('div', 'cv177-shelf cv181-shelf', null, s); g.id = 'cv177-shelf'; view.insertBefore(s, view.firstChild); var se = document.getElementById('cv177-seatsbox'); if (se) view.insertBefore(s, se.nextSibling); fillShelf(g); }
+  function fillShelf(g) {
+    g.replaceChildren(); var all = earned(), st = 0, mx = 0;
+    all.forEach(function (x) { st += x.lv; mx += x.max;
+      var b = mb('', 'cv181-badge t' + x.lv + (x.next === null ? ' max' : ''), function () { try { showToast(x.b[1] + ' ' + x.b[2] + ': ' + desc(x)); } catch (e) {} burst(x.on ? 'sparkles' : 'popcorn', lastPt.x, lastPt.y, x.on ? 14 : 6); }, g);
+      var top = mk('div', 'cv181-top', null, b); mk('span', 'cv181-bi', x.b[1], top); var tt = mk('div', 'cv181-tt', null, top); mk('span', 'cv181-bn', x.b[2], tt); mk('span', 'cv181-tier', x.lv ? TIERS[x.lv - 1] + ' · stage ' + x.lv + ' of ' + x.max : 'Locked · ' + x.max + ' stages', tt);
+      var pips = mk('div', 'cv181-pips', null, b); for (var i = 0; i < x.max; i++) mk('i', i < x.lv ? 'on' : '', null, pips);
+      var pct = x.next === null ? 100 : Math.max(3, Math.round(100 * (x.v - x.prev) / (x.next - x.prev)));
+      var bar = mk('div', 'cv181-bar', null, b); mk('span', '', null, bar).style.width = pct + '%';
+      mk('span', 'cv181-pg', x.next === null ? '★ ' + x.v + ' · maxed' : x.v + ' / ' + x.next + ' to ' + TIERS[x.lv], b);
+      mk('span', 'cv181-d', desc(x), b);
+      b.setAttribute('aria-label', x.b[2] + ', ' + (x.lv ? TIERS[x.lv - 1] : 'locked') + '. ' + desc(x)); });
+    var sm = document.getElementById('cv181-sum'); if (sm) sm.textContent = st + ' of ' + mx + ' stages earned across ' + all.length + ' badges. Tap a badge for details.';
+  }
   /* family cinema seats */
   function seats(view, after) { var s = mk('section', 'cv177-seatsbox'); s.id = 'cv177-seatsbox'; var h = mk('div', 'cv177-h', '🎦 Family cinema', s); h.setAttribute('role', 'heading'); h.setAttribute('aria-level', '2'); mk('div', 'cv177-screen', 'NOW SHOWING: FAMILY NIGHT', s); var g = mk('div', 'cv177-seats', null, s); g.id = 'cv177-seats'; view.insertBefore(s, after.nextSibling); fillSeats(g); }
   function fillSeats(g) {
@@ -19130,7 +19185,7 @@ if (document.readyState === 'loading') {
     decorateAcc();
   }
   /* Wrapped story */
-  function story() {
+  function story() { try { bump("wrap"); } catch (e) {}
     var s = stats(), p = {}; try { p = getActiveProfile() || {}; } catch (e) {}
     var loved = []; try { loved = (FULL_CATALOG || []).filter(function (it) { return getUserItemState(it.id).sentiment === 'loved'; }).slice(0, 3).map(function (it) { return it.title; }); } catch (e) {}
     var on = earned().filter(function (x) { return x.on; }).length;
@@ -19139,7 +19194,7 @@ if (document.readyState === 'loading') {
       ['🍿', s.w + ' titles watched', s.w > 20 ? 'That is a serious popcorn habit.' : 'Every great collection starts somewhere.', 'popcorn'],
       ['💖', s.l + ' loved', loved.length ? 'Top hearts: ' + loved.join(', ') : 'Tap ❤️ on titles you adore.', 'hearts'],
       ['📋', s.want + ' on your watchlist', 'Plenty lined up for movie night.', 'calendar'],
-      ['🏆', on + ' of ' + BADGES.length + ' badges', 'Keep watching to unlock the rest.', 'party'],
+      ['🏆', on + ' of ' + BADGES.length + ' badges started', 'New stages keep unlocking as you watch.', 'party'],
       ['👨‍👩‍👧', 'Better together', s.fam ? s.fam + ' family member' + (s.fam === 1 ? '' : 's') + ' sharing with you.' : 'Invite family to share the fun.', 'hearts']
     ];
     var ov = mk('div', 'cv177-story', null, document.body); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Wrapped story');
@@ -19566,11 +19621,11 @@ if (document.readyState === 'loading') {
     toast(a || b ? '🔄 Synced with the family' : 'Sync did not finish. Open More cloud settings to see why.');
   }
   function cloudCard() {
-    var S = document.getElementById('v150-settings'); if (!S) return;
-    var h = [].filter.call(S.querySelectorAll('h3'), function (x) { return /Family and sync/.test(x.textContent) && x.getBoundingClientRect().height > 0; })[0];
+    var H = window.cv168Hosts; if (!H || !H.family) return;
+    var cd = document.getElementById('cv168-cloud'); if (cd && !H.family.contains(cd)) H.family.appendChild(cd);
     var card = document.getElementById('cv180-cloud');
-    if (!h) return;
-    if (!card || card.previousElementSibling !== h) { if (card) card.remove(); card = mk('div', 'cv180-cloud'); card.id = 'cv180-cloud'; h.parentNode.insertBefore(card, h.nextSibling); }
+    if (!card || card.parentNode !== H.family) { if (card) card.remove(); card = mk('div', 'cv180-cloud'); card.id = 'cv180-cloud'; card._sig = ''; }
+    if (H.family.firstChild !== card) H.family.insertBefore(card, H.family.firstChild);
     paintCloud(card);
   }
   function paintCloud(card) {
@@ -19660,7 +19715,9 @@ if (document.readyState === 'loading') {
   }
 
   /* ---------- 6. Settings tidy: one search hint, Family vote on the Family page ---------- */
+  function proxyOpen(e) { return v150Open.call(this, e); }
   function tidy() {
+    var ob = document.getElementById('v150-open'); if (ob && ob.onclick !== proxyOpen) ob.onclick = proxyOpen;
     var S = document.getElementById('v150-settings');
     if (S) {
       var q = S.querySelector('input[type=search], input[placeholder^="For example"]');
@@ -19670,6 +19727,7 @@ if (document.readyState === 'loading') {
     var sw = document.getElementById('btn-swipe-open'); if (sw && /Swipe round/.test(sw.textContent)) sw.textContent = '🗳️ Family vote: swipe to choose';
     var wk = document.querySelector('[data-wtab=week]'); if (wk && /Airing this week/.test(wk.textContent)) wk.textContent = '🗓️ Calendar';
   }
+  try { tidy(); } catch (e) {}
   var mo = new MutationObserver(function () { clearTimeout(mo._t); mo._t = setTimeout(function () { try { tidy(); } catch (e) { try { cvLog(e, 'cv180Tidy'); } catch (x) {} } }, 200); });
   mo.observe(document.body, { childList: true, subtree: true });
   setInterval(function () { var c = document.getElementById('cv180-cloud'); if (c && !document.hidden) paintCloud(c); }, 5000);
@@ -19893,7 +19951,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
 <script id="v81-help-js">
 (function(){
   if(window.CineVaultHelp)return;
-  var VERSION='v180',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
+  var VERSION='v181',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
   function $(s,r){return (r||document).querySelector(s);}
   function norm(s){return String(s).toLowerCase().replace(/[^\p{L}\p{N}\s+']/gu,' ');}
   var SYN={backup:['export','restore','download'],sync:['cloud','publish'],user:['profile'],stars:['rating'],star:['rating'],movie:['film'],tv:['show'],password:['token'],phone:['mobile']};
@@ -20247,6 +20305,33 @@ html[data-cv-motion=off] .cv176-mascot,html[data-cv-motion=off] .cv177-seat,html
 .cv180-hr{margin:6px 0;padding:8px 10px;border-radius:10px;font-size:14px;line-height:1.4}.cv180-ok{background:#ebfbee;color:#1b4d2a}.cv180-bad{background:#fff4e6;color:#6b3a00}
 #v150-settings .v125-hint[hidden]{display:none!important}
 .cv180-empty{margin:4px 0 8px;font-size:14px;line-height:1.45;color:inherit}
+.cv181-sum{font-size:14px;color:#f1ecff;margin:2px 0 8px;font-weight:700}
+.cv177-shelf.cv181-shelf{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:10px!important}
+.cv181-badge{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-height:44px;padding:10px;border-radius:16px;text-align:left;background:#2a2238;border:2px solid #6d5f8c;color:#fff;font:inherit;cursor:pointer;position:relative;overflow:hidden}
+.cv181-top{display:flex;gap:8px;align-items:center}
+.cv181-bi{font-size:30px;line-height:1;filter:grayscale(1);opacity:.6}
+.cv181-tt{display:flex;flex-direction:column;min-width:0}
+.cv181-bn{font-size:14px;font-weight:800;color:#fff;line-height:1.2}
+.cv181-tier{font-size:12px;font-weight:700;color:#d8cff0}
+.cv181-pips{display:flex;gap:4px}.cv181-pips i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.18)}
+.cv181-bar{height:10px;border-radius:5px;background:rgba(0,0,0,.35);overflow:hidden}
+.cv181-bar span{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#ff8fab,#ffd23f,#7cf5c6);background-size:200% 100%;animation:cv181flow 3s linear infinite}
+.cv181-pg{font-size:13px;font-weight:800;color:#fff}
+.cv181-d{font-size:12px;line-height:1.35;color:#e9e4f5}
+.cv181-badge.t1{border-color:#d08a4e;background:linear-gradient(160deg,#4a2a18,#2a2238)}.cv181-badge.t1 .cv181-pips i.on{background:#e8a46a}
+.cv181-badge.t2{border-color:#cfd6e0;background:linear-gradient(160deg,#3c4452,#2a2238)}.cv181-badge.t2 .cv181-pips i.on{background:#e6ecf5}
+.cv181-badge.t3{border-color:#ffd23f;background:linear-gradient(160deg,#5a4510,#2a2238)}.cv181-badge.t3 .cv181-pips i.on{background:#ffd23f}
+.cv181-badge.t4{border-color:#9ff0ff;background:linear-gradient(160deg,#164a55,#2a2238)}.cv181-badge.t4 .cv181-pips i.on{background:#9ff0ff}
+.cv181-badge.t5{border-color:#c8a6ff;background:linear-gradient(160deg,#3d2370,#1c3a6e)}.cv181-badge.t5 .cv181-pips i.on{background:#c8a6ff}
+.cv181-badge.t6{border-color:#ff6b9a;background:linear-gradient(160deg,#6e1840,#3d2370,#14506a)}.cv181-badge.t6 .cv181-pips i.on{background:#ff9ec0}
+.cv181-badge[class*=" t"]:not(.t0) .cv181-bi{filter:none;opacity:1;animation:cv181bob 3s ease-in-out infinite}
+.cv181-badge.t3::after,.cv181-badge.t4::after,.cv181-badge.t5::after,.cv181-badge.t6::after,.cv181-badge.max::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);background-size:250% 100%;animation:cv181shine 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes cv181flow{to{background-position:-200% 0}}
+@keyframes cv181bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-6deg)}}
+@keyframes cv181shine{0%{background-position:150% 0}100%{background-position:-150% 0}}
+@media (prefers-reduced-motion:reduce){.cv181-badge *,.cv181-badge::after{animation:none!important}}
+html[data-cv-motion=off] .cv181-badge *,html[data-cv-motion=off] .cv181-badge::after{animation:none!important}
+html.light .cv181-sum,html[data-theme=light] .cv181-sum{color:#2a1f3d}
 </style>
 </body>
 </html>
