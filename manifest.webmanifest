@@ -6,7 +6,6 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#121313",
   "theme_color": "#121313",
   "categories": [
@@ -64,5 +63,76 @@
       "text": "text",
       "url": "url"
     }
-  }
+  },
+  "shortcuts": [
+    {
+      "name": "Tonight's pick",
+      "short_name": "Tonight",
+      "description": "Pick something for the family to watch",
+      "url": "./?go=pick",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Calendar",
+      "short_name": "Calendar",
+      "description": "New episodes and releases this week",
+      "url": "./?go=calendar",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Family chat",
+      "short_name": "Chat",
+      "description": "Open the family chat",
+      "url": "./?go=chat",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Widgets",
+      "short_name": "Widgets",
+      "description": "Your CineVault at a glance",
+      "url": "./?go=widgets",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Back up",
+      "short_name": "Back up",
+      "description": "Open the Backup centre",
+      "url": "./?go=backup",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ]
 }
