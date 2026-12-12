@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-<!-- CineVault v178 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
+<!-- CineVault v179 consolidated build: 1 stylesheet (#cv-styles), 1 add-on script (#cv-addons), core app (#cv-app-source), guide (#v81-help-tpl + #v81-help-js). -->
   <meta charset="UTF-8" />
 <script>window.__cvInviteQ=location.search;</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' https: blob: data:; frame-src https:; worker-src 'self' blob:; manifest-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
 
-<meta name="cinevault-build" content="v178|2026-12-12" />
+<meta name="cinevault-build" content="v179|2026-12-12" />
 <script id="cv-activity">
 (function(){
-  window.CINEVAULT_BUILD={version:'v178',date:'2026-12-12'};
+  window.CINEVAULT_BUILD={version:'v179',date:'2026-12-12'};
   var A=window.__cvActivity={timers:{},obs:new Set(),keys:[],pops:[],cn:{},cb:[0,0],t0:Date.now(),hs:0,hms:0,res:0};
   document.addEventListener('visibilitychange',function(){if(document.hidden){A.hs=Date.now();}else{if(A.hs){A.hms+=Date.now()-A.hs;A.hs=0;A.res++;}}});
   var si=window.setInterval,ci=window.clearInterval;
@@ -98,7 +98,7 @@
   <meta name="description" content="CineVault Studio: watchlists, family recommendations, rewatches, Australian discovery and portable profiles." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <title>Appel Family CineVault — Studio 10.5 (v178)</title>
+  <title>Appel Family CineVault — Studio 10.5 (v179)</title>
   <link rel="preconnect" href="https://api.tvmaze.com" crossorigin /><link rel="dns-prefetch" href="https://itunes.apple.com" /><script>
 (function () {
   'use strict';
@@ -2883,7 +2883,7 @@ html[data-cvtheme=light] .v125-hint,.v85-full .v125-hint{color:#4a463a}
     </section>
 
   </main>
-<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v178). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
+<footer class="cv-note" style="max-width:1416px;margin:16px auto 35px;padding:16px 20px"><details><summary style="cursor:pointer">Studio 3 · About, backups &amp; online features</summary><p>This is the complete HTML app, rebuilt from the original CineVault and the agreed chat changes. The welcome panel appears on Catalog only. Local watchlists use your browser’s storage. Export profile backups regularly, especially before moving or renaming this file.</p><p>Use Profiles to restore a JSON backup, export a v11-compatible profile or download the pre-migration snapshot. The first migration saves the original data before assigning permanent title IDs.</p><p>Internet access is needed for full CDN styling, web fonts, live artwork, online searches and cloud services. Curated recommendations are bundled; no live AI credential is embedded. Private cloud access requires your own Firebase setup.</p><p>Departure reports can include streaming availability information provided by <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener noreferrer">Streaming Availability API by Movie of the Night</a>. Each source is credited in Feed health on the Leaving soon and Plan tabs.</p><p>Recovery: if saved data ever looks wrong, <button type="button" id="btn-recovery-copy" class="btn-sleek px-3 py-1.5 rounded-xl text-xs">download a recovery copy</button> of everything this browser holds for CineVault. Unreadable data that the app set aside at start-up is included.</p><p id="v42-perf">No tap on Enter measured yet.</p><p>Build: Studio 10.5 (v179). Online search combines several catalogues; use Check sources on the Live Online Search tab. No earlier patches or updater files are needed.</p></details></footer>
 
   <!-- ===================== DETAIL / PREVIEW MODAL ===================== -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden">
@@ -15788,7 +15788,7 @@ function v108HeadBtns(hb){
   var c=v83Btn('🍿 Fair night','btn-sleek px-3 py-2 rounded-xl text-xs font-bold',v108OpenFair,hb);c.id='v108-open-fair';v109Paint();
 }
 
-var V109SW="/* CineVault v178 service worker (generated by the app). Keeps the app itself available offline (network first, saved copy as fallback), plus alerts, notification taps, the morning digest and offline help pictures. */\nvar SHELL='cv-shell-v178',HELP=[];for(var i=1;i<=25;i++)HELP.push('help/help-'+(i<10?'0':'')+i+'.webp');\nfunction shellUrl(){return new URL('index.html',self.registration.scope).href;}\nself.addEventListener('install',function(e){e.waitUntil((async function(){try{var c=await caches.open('cv-help-1');await Promise.all(HELP.map(function(u){return c.add(u).catch(function(){});}));}catch(x){}try{var s=await caches.open(SHELL);await s.add(new Request(shellUrl(),{cache:'reload'}));}catch(x){}self.skipWaiting();})());});\nself.addEventListener('activate',function(e){e.waitUntil((async function(){try{var ks=await caches.keys();await Promise.all(ks.filter(function(k){return (k.indexOf('cv-help-')===0&&k!=='cv-help-1')||(k.indexOf('cv-shell-')===0&&k!==SHELL);}).map(function(k){return caches.delete(k);}));}catch(x){}await self.clients.claim();})());});\nself.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(r.mode==='navigate'&&u.origin===self.location.origin){e.respondWith(fetch(r).then(function(res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(SHELL).then(function(cc){cc.put(shellUrl(),cp);}).catch(function(){});}return res;}).catch(function(){return caches.match(shellUrl()).then(function(m){return m||Response.error();});}));return;}if(u.origin!==self.location.origin||u.pathname.indexOf('/help/help-')<0||u.pathname.slice(-5)!=='.webp')return;e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open('cv-help-1').then(function(c){c.put(r,cp);});}return res;});}));});\nself.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'CineVault',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||d.convId||'cinevault',data:{convId:d.convId||''}}));});\nself.addEventListener('notificationclick',function(e){e.notification.close();var convId=(e.notification.data||{}).convId||'';e.waitUntil((async function(){var all=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(var i=0;i<all.length;i++){if('focus' in all[i]){await all[i].focus();if(convId)all[i].postMessage({type:'open-chat',convId:convId});return;}}if(self.clients.openWindow)await self.clients.openWindow('./'+(convId?'#chat='+encodeURIComponent(convId):''));})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-digest')return;e.waitUntil((async function(){var c=await caches.open('cv-digest-v1'),u=new URL('cv-digest.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json(),n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');var list=(d.days&&d.days[k])||[];if(!list.length||n.getHours()<5||d.shown===k)return;d.shown=k;await c.put(u,new Response(JSON.stringify(d)));await self.registration.showNotification('Airing today',{body:list.slice(0,4).map(function(x){return x.title+' '+x.label;}).join(', ')+(list.length>4?' and '+(list.length-4)+' more':''),icon:'icon-192.png',tag:'cv-digest'});})());});\n\nself.addEventListener(\"message\", e => { if (e.data === \"cv-release-version\" && e.ports[0]) e.ports[0].postMessage(\"v178\"); });\n";
+var V109SW="/* CineVault v179 service worker (generated by the app). Keeps the app itself available offline (network first, saved copy as fallback), plus alerts, notification taps, the morning digest and offline help pictures. */\nvar SHELL='cv-shell-v179',HELP=[];for(var i=1;i<=25;i++)HELP.push('help/help-'+(i<10?'0':'')+i+'.webp');\nfunction shellUrl(){return new URL('index.html',self.registration.scope).href;}\nself.addEventListener('install',function(e){e.waitUntil((async function(){try{var c=await caches.open('cv-help-1');await Promise.all(HELP.map(function(u){return c.add(u).catch(function(){});}));}catch(x){}try{var s=await caches.open(SHELL);await s.add(new Request(shellUrl(),{cache:'reload'}));}catch(x){}self.skipWaiting();})());});\nself.addEventListener('activate',function(e){e.waitUntil((async function(){try{var ks=await caches.keys();await Promise.all(ks.filter(function(k){return (k.indexOf('cv-help-')===0&&k!=='cv-help-1')||(k.indexOf('cv-shell-')===0&&k!==SHELL);}).map(function(k){return caches.delete(k);}));}catch(x){}await self.clients.claim();})());});\nself.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(r.mode==='navigate'&&u.origin===self.location.origin){e.respondWith(fetch(r).then(function(res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(SHELL).then(function(cc){cc.put(shellUrl(),cp);}).catch(function(){});}return res;}).catch(function(){return caches.match(shellUrl()).then(function(m){return m||Response.error();});}));return;}if(u.origin!==self.location.origin||u.pathname.indexOf('/help/help-')<0||u.pathname.slice(-5)!=='.webp')return;e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open('cv-help-1').then(function(c){c.put(r,cp);});}return res;});}));});\nself.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'CineVault',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||d.convId||'cinevault',data:{convId:d.convId||''}}));});\nself.addEventListener('notificationclick',function(e){e.notification.close();var convId=(e.notification.data||{}).convId||'';e.waitUntil((async function(){var all=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(var i=0;i<all.length;i++){if('focus' in all[i]){await all[i].focus();if(convId)all[i].postMessage({type:'open-chat',convId:convId});var pk=(e.notification.data||{}).pick||'';if(pk)all[i].postMessage({type:'open-pick',id:pk});return;}}if(self.clients.openWindow){var pk2=(e.notification.data||{}).pick||'';await self.clients.openWindow('./'+(pk2?'?pick='+encodeURIComponent(pk2):'')+(convId?'#chat='+encodeURIComponent(convId):''));}})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-idle')return;e.waitUntil((async function(){var c=await caches.open('cv-idle-v1'),u=new URL('cv-idle.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json();if(!d.last||Date.now()-d.last<7*864e5||d.shown===d.last)return;var h=new Date().getHours();if(h<9||h>20)return;d.shown=d.last;await c.put(u,new Response(JSON.stringify(d)));var p=d.pick||{};await self.registration.showNotification((d.name?d.name+', w':'W')+'e saved you a seat',{body:p.title?'Try '+p.title+(p.why?', because '+p.why:'')+'.':'New things to watch are waiting in CineVault.',icon:'icon-192.png',badge:'icon-192.png',tag:'cv-idle',data:{pick:p.id||''}});})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-digest')return;e.waitUntil((async function(){var c=await caches.open('cv-digest-v1'),u=new URL('cv-digest.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json(),n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');var list=(d.days&&d.days[k])||[];if(!list.length||n.getHours()<5||d.shown===k)return;d.shown=k;await c.put(u,new Response(JSON.stringify(d)));await self.registration.showNotification('Airing today',{body:list.slice(0,4).map(function(x){return x.title+' '+x.label;}).join(', ')+(list.length>4?' and '+(list.length-4)+' more':''),icon:'icon-192.png',tag:'cv-digest'});})());});\n\nself.addEventListener(\"message\", e => { if (e.data === \"cv-release-version\" && e.ports[0]) e.ports[0].postMessage(\"v179\"); });\n";
 function v109Manifest(abs){var page=location.href.split('#')[0].split('?')[0];return {name:'Appel Family CineVault',short_name:'CineVault',description:'Your family’s private movie and TV vault',start_url:abs?page:'./',scope:abs?page.replace(/[^\/]*$/,''):'./',display:'standalone',background_color:'#121313',theme_color:'#121313',icons:[],share_target:{action:abs?page:'./',method:'GET',params:{title:'title',text:'text',url:'url'}}};}
 function v109Icon(sz){
     return new Promise(function(res){
@@ -18686,7 +18686,7 @@ if (document.readyState === 'loading') {
       var lf = section(H.profiles, '🎨 Look and feel', 'cv173-look');
       rowSelect(lf, 'Theme', 'Dark, light, or follow the phone', [['system', 'Follow my phone'], ['dark', 'Dark'], ['light', 'Light']], themeVal(), function (v) { setTheme(v); toast('🎨 Theme saved'); });
       if (LV >= 174) {
-        rowSwitch(lf, 'Sounds and vibration', 'Little taps and chimes. Vibration works on Android only.', P('fx', '1') === '1', function (on) { SP('fx', on ? '1' : '0'); if (on) cvFx('pop'); toast(on ? '🔊 Sounds and vibration on' : '🔇 Sounds and vibration off'); });
+        rowSwitch(lf, LV >= 179 ? 'Vibration' : 'Sounds and vibration', LV >= 179 ? 'A short buzz when you tap. Android phones only. CineVault makes no tap sounds.' : 'Little taps and chimes. Vibration works on Android only.', P('fx', '1') === '1', function (on) { SP('fx', on ? '1' : '0'); if (on) cvFx('pop'); toast(LV >= 179 ? (on ? '📳 Vibration on' : 'Vibration off') : (on ? '🔊 Sounds and vibration on' : '🔇 Sounds and vibration off')); });
         resetBtn(lf, 'look and feel', ['cv173-fx', 'cv168-motion', 'cv171-avstyle', 'cv171-tabstyle'], function () { setTheme('system'); });
       }
       lf.parentElement.open = true;
@@ -18741,6 +18741,7 @@ if (document.readyState === 'loading') {
     if (LV < 174 || P('fx', '1') !== '1') return;
     try { if (navigator.vibrate) navigator.vibrate(kind === 'party' ? [30, 40, 60] : 12); } catch (e) {}
     try {
+      if (LV >= 179) return;
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       var notes = kind === 'party' ? [523, 659, 784, 1047] : kind === 'step' ? [660, 880] : [880];
       notes.forEach(function (f, i) { var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.09; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.2); });
@@ -19394,6 +19395,193 @@ if (document.readyState === 'loading') {
   }, 1700);
 })();
 
+/* ===== v179: week-away reminder, upgrade backup, profile page and settings clean-up ===== */
+(function () {
+  var LV3 = 0; try { LV3 = parseInt(String(CINEVAULT_BUILD.version).replace(/\D/g, ''), 10) || 0; } catch (e) {}
+  if (LV3 < 179) return;
+  function mk(t, c, x, p) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; if (p) p.appendChild(n); return n; }
+  function mb(x, c, f, p) { var b = mk('button', c, x, p); b.type = 'button'; b.addEventListener('click', f); return b; }
+  function L(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
+  function toast(t) { try { showToast(t); } catch (e) {} }
+  var DAY = 864e5;
+
+  /* ---------- 1. no selection sounds (vibration only) ---------- */
+  var origFx = window.cvFx;
+  window.cvFx = function (kind) { try { if (L('cv173-fx') === '0') return; if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(kind === 'party' ? [30, 40, 60] : 12); } catch (e) {} };
+
+  /* ---------- 2. a personal pick after a week away ---------- */
+  function topGenre() {
+    var c = {}; try { (FULL_CATALOG || []).forEach(function (it) { var st = getUserItemState(it.id); var w = st.sentiment === 'loved' ? 3 : st.watched ? 1 : 0; if (!w) return; [].concat(it.genres || it.genre || []).forEach(function (g) { if (g) c[g] = (c[g] || 0) + w; }); }); } catch (e) {}
+    var best = '', n = 0; Object.keys(c).forEach(function (g) { if (c[g] > n) { n = c[g]; best = g; } }); return best;
+  }
+  function pickFor() {
+    var subs = [], g = topGenre(); try { subs = (getActiveProfile() || {}).subs || []; } catch (e) {}
+    var all = []; try { all = (FULL_CATALOG || []).filter(function (it) { var st = getUserItemState(it.id); return it.title && !st.watched && !st.hidden; }); } catch (e) {}
+    function onSubs(it) { var p = [].concat(it.platforms || it.providers || it.platform || []); return subs.length && p.some(function (x) { return subs.indexOf(x) >= 0 || subs.indexOf((x && x.code) || '') >= 0; }); }
+    function hasG(it) { return g && [].concat(it.genres || it.genre || []).indexOf(g) >= 0; }
+    var tiers = [all.filter(function (it) { return getUserItemState(it.id).want && onSubs(it); }), all.filter(function (it) { return hasG(it) && onSubs(it); }), all.filter(hasG), all.filter(onSubs), all];
+    for (var i = 0; i < tiers.length; i++) if (tiers[i].length) {
+      var it = tiers[i][Math.floor(Math.random() * Math.min(tiers[i].length, 12))];
+      var why = i === 0 ? 'it is on your watchlist and on your services' : i === 1 ? 'you love ' + g + ' and it is on your services' : i === 2 ? 'you love ' + g : i === 3 ? 'it is on your services' : 'it is one you have not seen yet';
+      return { id: it.id, title: it.title, why: why };
+    }
+    return null;
+  }
+  async function idleSave() {
+    try {
+      var p = {}; try { p = getActiveProfile() || {}; } catch (e) {}
+      var d = { last: Date.now(), name: String(p.name || '').split(' ')[0], pick: pickFor() };
+      L('cv179-last', String(d.last));
+      if (!('caches' in window)) return;
+      var c = await caches.open('cv-idle-v1'); await c.put(new URL('cv-idle.json', location.href).href, new Response(JSON.stringify(d), { headers: { 'Content-Type': 'application/json' } }));
+      var reg = navigator.serviceWorker && await navigator.serviceWorker.ready;
+      if (reg && reg.periodicSync) { try { var st = await navigator.permissions.query({ name: 'periodic-background-sync' }); if (st.state === 'granted') await reg.periodicSync.register('cv-idle', { minInterval: 12 * 3600 * 1000 }); } catch (e) {} }
+    } catch (e) {}
+  }
+  window.cv179Idle = { save: idleSave, pick: pickFor };
+  function welcomeBack(days) {
+    var p = pickFor(); if (!p) return;
+    var ov = mk('div', 'cv175-ov', null, document.body); ov.id = 'cv179-back'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Welcome back');
+    var card = mk('div', 'cv175-card cv179-card', null, ov);
+    mk('div', 'cv179-big', '🍿', card); mk('h2', 'cv179-h', 'Welcome back! It has been ' + days + ' days.', card);
+    mk('p', 'cv179-p', 'We saved you a seat. Try ' + p.title + ', because ' + p.why + '.', card);
+    var row = mk('div', 'cv176-slotbtns', null, card);
+    mb('Open ' + p.title, 'cv176-chip cv176-go', function () { ov.remove(); try { openDetailModal(p.id); } catch (e) {} }, row);
+    mb('Not now', 'cv176-chip cv179-dark', function () { ov.remove(); }, row);
+    try { window.cv176Burst && window.cv176Burst('popcorn', innerWidth / 2, innerHeight / 3, 22); } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) idleSave(); });
+  try { navigator.serviceWorker && navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.type === 'open-pick' && e.data.id) { try { openDetailModal(e.data.id); } catch (x) {} } }); } catch (e) {}
+
+  /* ---------- 3. upgrading from an older version: full backup, then latest copy ---------- */
+  function idb() { return new Promise(function (res, rej) { var r = indexedDB.open('cv179-safety', 1); r.onupgradeneeded = function () { r.result.createObjectStore('snaps', { keyPath: 'at' }); }; r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); }; }); }
+  async function snapSave(reason) {
+    var data = fullBackupPayload(), at = Date.now(), db = await idb();
+    await new Promise(function (res, rej) { var t = db.transaction('snaps', 'readwrite'), s = t.objectStore('snaps'); s.put({ at: at, reason: reason, from: L('cv179-lastver') || 'older', json: JSON.stringify(data) }); t.oncomplete = res; t.onerror = function () { rej(t.error); }; });
+    var all = await snapList(); for (var i = 3; i < all.length; i++) { await new Promise(function (res) { var t = db.transaction('snaps', 'readwrite'); t.objectStore('snaps').delete(all[i].at); t.oncomplete = res; t.onerror = res; }); }
+    return { at: at, data: data };
+  }
+  async function snapList() { var db = await idb(); return new Promise(function (res) { var t = db.transaction('snaps', 'readonly'), r = t.objectStore('snaps').getAll(); r.onsuccess = function () { res((r.result || []).sort(function (a, b) { return b.at - a.at; })); }; r.onerror = function () { res([]); }; }); }
+  function countTitles(data) { var n = 0; try { Object.keys(data.profiles || {}).forEach(function (k) { n += Object.keys((data.profiles[k] || {}).userData || {}).length; }); } catch (e) {} return n; }
+  function fmt(t) { try { return new Date(t).toLocaleString('en-AU', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+  function dl(snap) { try { downloadJSON(JSON.parse(snap.json), 'cinevault-safety-backup-' + new Date(snap.at).toISOString().slice(0, 10) + '.json'); } catch (e) { toast('Could not download that backup.'); } }
+  function restoreSnap(snap) { try { var f = new File([snap.json], 'safety.json', { type: 'application/json' }); restoreEverything({ files: [f], value: '' }); } catch (e) { toast('Could not restore that backup.'); } }
+  window.cv179Snaps = { save: snapSave, list: snapList, flow: function (p) { return upgradeFlow(p); } };
+  function hasData() { try { return Object.keys(profilesStore).some(function (k) { return Object.keys((profilesStore[k] || {}).userData || {}).length > 0; }); } catch (e) { return false; } }
+  async function upgradeFlow(prev) {
+    var ov = mk('div', 'cv175-ov', null, document.body); ov.id = 'cv179-up'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Updating CineVault');
+    var card = mk('div', 'cv175-card cv179-card', null, ov);
+    mk('div', 'cv179-big', '🛟', card); mk('h2', 'cv179-h', 'CineVault has been updated' + (prev ? ' from ' + prev : ''), card);
+    var s1 = mk('p', 'cv179-step', '1. Backing up everything on this phone…', card);
+    var s2 = mk('p', 'cv179-step', '2. Then we check for the newest copy of your data.', card);
+    var row = mk('div', 'cv176-slotbtns', null, card);
+    var snap = null;
+    try { snap = await snapSave('update'); s1.textContent = '✅ 1. Full backup saved on this phone (' + countTitles(snap.data) + ' titles, ' + (function (n) { return n + (n === 1 ? ' profile' : ' profiles'); })(Object.keys(snap.data.profiles || {}).length) + ').'; s1.classList.add('ok'); }
+    catch (e) { s1.textContent = '⚠️ 1. Could not save the backup automatically. Tap "Download a backup" to keep one.'; }
+    mb('📥 Download a backup', 'cv176-chip cv179-dark', function () { try { exportEverything(); } catch (e) {} }, row);
+    var go = mb('Yes, bring in the newest copy', 'cv176-chip cv176-go', async function () {
+      go.disabled = true; s2.textContent = '⏳ 2. Checking your Family Cloud copy…';
+      var ready = false; try { ready = cloudReady(); } catch (e) {}
+      if (!ready) { s2.textContent = 'ℹ️ 2. Family Cloud is not connected, so the backup on this phone is the newest copy. Nothing else to do.'; s2.classList.add('ok'); done(); return; }
+      try { await v76Check(true, true); } catch (e) {}
+      setTimeout(function () {
+        if (document.getElementById('v76-cloud-popup')) { s2.textContent = '✅ 2. A newer copy was found. Choose it in the window that opened.'; ov.remove(); }
+        else { try { var pr = pushActiveProfileToCloud(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} s2.textContent = '✅ 2. This phone already has the newest data. It has been uploaded to Family Cloud as the latest copy.'; s2.classList.add('ok'); done(); }
+      }, 1800);
+    }, row);
+    mb('Later', 'cv176-chip cv179-dark', function () { ov.remove(); }, row);
+    function done() { go.remove(); mb('Done', 'cv176-chip cv176-go', function () { ov.remove(); }, row); }
+    L('cv179-lastver', 'v' + LV3);
+  }
+  function upgradeCheck() {
+    var prev = L('cv179-lastver'), cur = 'v' + LV3;
+    if (prev === cur) return;
+    if (document.getElementById('cv175-guide')) { L('cv179-lastver', cur); return; }
+    if (!hasData()) { L('cv179-lastver', cur); return; }
+    var pn = parseInt(prev.replace(/\D/g, ''), 10) || 0; if (prev && pn >= LV3) { L('cv179-lastver', cur); return; }
+    upgradeFlow(prev || 'an older version');
+  }
+
+  /* ---------- 4. Profiles page ---------- */
+  function exportOne() {
+    try {
+      var p = getActiveProfile(); if (!p) return;
+      var reverse = new Map((typeof CATALOG_MANIFEST !== 'undefined' ? CATALOG_MANIFEST : []).map(function (e, i) { return [e[0], 'base_' + i]; }));
+      var states = {}; Object.keys(p.userData || {}).forEach(function (id) { states[reverse.get(id) || id] = p.userData[id]; });
+      downloadJSON({ app: 'Appel Family CineVault', schemaVersion: 2, profileName: p.name, color: p.color, userData: states, customItems: p.customItems || [], subs: p.subs || [] }, 'cinevault-profile-' + sanitizeKey(p.name) + '.json');
+      toast('📤 ' + p.name + '’s profile saved (' + Object.keys(states).length + ' titles)');
+    } catch (e) { toast('Could not export: ' + (e && e.message || e)); }
+  }
+  async function smartRestore(file) {
+    if (!file) return;
+    var kind = ''; try { var j = JSON.parse(await file.text()); kind = j && j.kind === 'full-backup' ? 'full' : 'one'; } catch (e) { toast('That file is not a CineVault backup.'); return; }
+    var fake = { files: [file], value: '' };
+    if (kind === 'full') restoreEverything(fake); else importProfile(fake, true);
+  }
+  function fixProfiles() {
+    var m = document.getElementById('profile-modal'); if (!m) return;
+    var card = m.querySelector('.cinema-surface') || m; if (card.getAttribute('data-cv179')) { presets(card); return; }
+    var leg = document.getElementById('btn-export-legacy'), rec = document.getElementById('btn-export-recovery'), all = document.getElementById('btn-export-all'), ra = document.getElementById('input-restore-all'), own = document.getElementById('input-restore-own-backup');
+    if (!leg || !all) return;
+    card.setAttribute('data-cv179', '1');
+    leg.textContent = '👤 Export this profile only'; leg.onclick = exportOne; leg.title = 'One person’s watchlist, ratings and services, in the simple format older CineVault versions can read.';
+    all.textContent = '📦 Back up everything (all profiles)';
+    if (rec) { rec.textContent = '🧯 Export pre-upgrade snapshot'; var snap = null; try { snap = StorageService.read(LS_RECOVERY, null); } catch (e) {} rec.hidden = !snap; }
+    var box = mk('div', 'cv179-pbox');
+    mk('div', 'cv179-ph', '💾 Back up', box); mk('p', 'cv179-pp', 'Saves a file you can keep or send to another phone.', box);
+    var r1 = mk('div', 'cv179-prow', null, box); r1.appendChild(all); r1.appendChild(leg); if (rec) r1.appendChild(rec);
+    mk('div', 'cv179-ph', '♻️ Restore', box); mk('p', 'cv179-pp', 'Choose any CineVault backup file. The app works out whether it holds everyone or one person, and saves a safety copy first.', box);
+    var lab = mk('label', 'btn-sleek cv179-rest', '♻️ Restore from a backup file', box); var inp = mk('input', null, null, lab); inp.type = 'file'; inp.accept = 'application/json,.json'; inp.hidden = true; inp.addEventListener('change', function () { smartRestore(inp.files && inp.files[0]); inp.value = ''; });
+    var list = document.getElementById('profile-list'); list.parentNode.insertBefore(box, list.nextSibling);
+    [ra, own].forEach(function (i) { if (!i) return; var l = i.closest('label'); if (l) l.hidden = true; var row = l && l.parentNode; if (row && row !== box && !row.querySelector('button:not([hidden]), label:not([hidden])')) row.hidden = true; });
+    [].forEach.call(document.querySelectorAll('#profile-modal div, #profile-modal p, #v150-settings div, #v150-settings p'), function (n) { if (n.children.length) return; var t = n.textContent.trim(); if (t === 'Quick Add Family Member or Custom Name') { n.textContent = '➕ Add a family member'; n.className = 'cv179-ph'; } else if (/^Upgraded file\?/.test(t)) { var rw = n.parentNode; if (rw) rw.hidden = true; } else if (/^Each family member gets their own private watchlist/.test(t)) n.textContent = 'Each family member gets their own private watchlist, ratings, notes and streaming services.'; });
+    var np = document.getElementById('new-profile-name'); if (np) np.placeholder = 'Their name';
+    presets(card);
+  }
+  function presets(card) {
+    var names = {}; try { Object.keys(profilesStore).forEach(function (k) { names[String(profilesStore[k].name || '').trim().toLowerCase()] = 1; }); } catch (e) {}
+    [].forEach.call(card.querySelectorAll('[data-preset-name]'), function (b) { b.hidden = !!names[b.getAttribute('data-preset-name').toLowerCase()]; });
+  }
+
+  /* ---------- 5. Settings: clear tappable sections, fewer duplicates ---------- */
+  function tidySettings() {
+    var S = document.getElementById('v150-settings'); if (!S) return;
+    S.classList.add('cv179-set');
+    var q = S.querySelector('input[type=search], input[placeholder^="For example"]');
+    if (q && !q._cv179) { q._cv179 = 1; var ph = q.getAttribute('placeholder'); [].forEach.call(S.querySelectorAll('p, small, div'), function (n) { if (n.children.length === 0 && n.textContent.trim() === ph) n.hidden = true; }); }
+    fixProfiles(); safetyList(S);
+  }
+  async function safetyList(S) {
+    if (document.getElementById('cv179-safe')) return;
+    var data = S.querySelector('[data-cv167-group="data"]'); if (!data) { var h = [].filter.call(S.querySelectorAll('h3'), function (x) { return /💾 Data/.test(x.textContent); })[0]; data = h && h.parentNode; }
+    if (!data) return;
+    var box = mk('details', 'cv179-safe'); box.id = 'cv179-safe'; mk('summary', null, '🛟 Safety backups on this phone', box);
+    var body = mk('div', 'cv179-sbody', null, box); mk('p', 'cv179-pp', 'Made automatically each time CineVault updates. The newest three are kept.', body);
+    var listEl = mk('div', null, null, body);
+    mb('Make one now', 'btn-sleek cv179-btn', async function () { try { await snapSave('manual'); toast('🛟 Safety backup saved'); paint(); } catch (e) { toast('Could not save: ' + e.message); } }, body);
+    data.appendChild(box);
+    async function paint() { var l = []; try { l = await snapList(); } catch (e) {} listEl.replaceChildren(); if (!l.length) mk('p', 'cv179-pp', 'None yet.', listEl); l.forEach(function (s) { var r = mk('div', 'cv179-srow', null, listEl); mk('span', null, fmt(s.at) + ' · ' + (s.reason === 'update' ? 'before update' : 'made by you'), r); mb('Download', 'btn-sleek cv179-btn', function () { dl(s); }, r); mb('Restore', 'btn-sleek cv179-btn', function () { restoreSnap(s); }, r); }); }
+    box.addEventListener('toggle', function () { if (box.open) paint(); });
+  }
+  var mo = new MutationObserver(function () { clearTimeout(mo._t); mo._t = setTimeout(function () { try { tidySettings(); } catch (e) { try { cvLog(e, 'cv179Tidy'); } catch (x) {} } }, 150); });
+  mo.observe(document.body, { childList: true, subtree: true });
+
+  /* ---------- start ---------- */
+  setTimeout(function () {
+    var prevLast = parseInt(L('cv179-last'), 10) || 0, away = prevLast ? Math.floor((Date.now() - prevLast) / DAY) : 0;
+    var qpick = ''; try { qpick = new URLSearchParams(window.__cvInviteQ || '').get('pick') || ''; } catch (e) {}
+    if (qpick) { try { openDetailModal(qpick); } catch (e) {} }
+    var splashWait = 0, t = setInterval(function () {
+      splashWait++; var up = false; try { up = v76SplashUp(); } catch (e) {} if (up && splashWait < 240) return; clearInterval(t);
+      setTimeout(function () {
+        try { upgradeCheck(); } catch (e) {}
+        if (!qpick && away >= 7 && !document.getElementById('cv179-up') && !document.getElementById('cv175-guide')) welcomeBack(away);
+        idleSave();
+      }, 1500);
+    }, 500);
+  }, 1800);
+})();
+
 })();
 </script>
 <script id="cv-addons">
@@ -19611,7 +19799,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
 <script id="v81-help-js">
 (function(){
   if(window.CineVaultHelp)return;
-  var VERSION='v178',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
+  var VERSION='v179',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
   function $(s,r){return (r||document).querySelector(s);}
   function norm(s){return String(s).toLowerCase().replace(/[^\p{L}\p{N}\s+']/gu,' ');}
   var SYN={backup:['export','restore','download'],sync:['cloud','publish'],user:['profile'],stars:['rating'],star:['rating'],movie:['film'],tv:['show'],password:['token'],phone:['mobile']};
@@ -19913,6 +20101,36 @@ html[data-cv-motion=off] .cv176-mascot,html[data-cv-motion=off] .cv177-seat,html
 .cv177-seats .cv177-seat{background:linear-gradient(180deg,#c9184a,#800f2f)!important;color:#fff!important;border:0!important}
 .cv177-seats .cv177-add{background:linear-gradient(180deg,#06a77d,#05543f)!important}
 .cv177-seats .cv177-seat,.cv177-seats .cv177-seat *{color:#fff!important}
+/* ===== v179 ===== */
+.cv179-card{text-align:center;color:#1f1d18}
+.cv179-big{font-size:64px;line-height:1;margin:6px 0;animation:cv176bob 2.6s ease-in-out infinite;padding-top:6px}
+.cv179-h{font-size:20px;font-weight:900;margin:6px 0;color:inherit}
+.cv179-p,.cv179-step{font-size:15px;line-height:1.45;margin:8px 0;color:inherit;text-align:left}
+.cv179-step.ok{font-weight:800;color:#05543f}
+#v150-settings .cv179-dark,.cv175-ov .cv179-dark{background:#2a2238!important;color:#fff!important;border-color:#2a2238!important}
+/* settings: every collapsible section looks like a button you can tap */
+#v150-settings details>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;margin:8px 0 0;padding:12px 44px 12px 14px;position:relative;border-radius:14px;border:2px solid color-mix(in srgb,currentColor 28%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font-size:16px;font-weight:800;cursor:pointer;color:inherit}
+#v150-settings details>summary::-webkit-details-marker{display:none}
+#v150-settings details>summary::after{content:'›';position:absolute;right:16px;top:50%;font-size:26px;font-weight:900;line-height:1;transform:translateY(-55%);transition:transform .2s}
+#v150-settings details[open]>summary{border-color:#d6336c;background:color-mix(in srgb,#d6336c 12%,transparent);border-bottom-left-radius:4px;border-bottom-right-radius:4px}
+#v150-settings details[open]>summary::after{transform:translateY(-50%) rotate(90deg);color:#d6336c}
+#v150-settings details[open]{padding-bottom:8px}
+#v150-settings details[open]>*:not(summary){margin-left:6px;padding-left:12px;border-left:4px solid color-mix(in srgb,#d6336c 45%,transparent)}
+#v150-settings details details>summary{font-size:15px;min-height:48px}
+#v150-settings h3{font-size:19px;font-weight:900;letter-spacing:.01em}
+/* profiles page */
+.cv179-pbox{margin:10px 0;padding:12px;border-radius:14px;border:2px solid color-mix(in srgb,currentColor 20%,transparent)}
+.cv179-ph{font-size:16px!important;font-weight:900!important;margin:10px 0 2px;color:inherit!important}
+.cv179-pp{font-size:14px;line-height:1.4;margin:0 0 8px;color:inherit;opacity:.85}
+.cv179-prow{display:flex;flex-wrap:wrap;gap:8px}
+.cv179-prow button,.cv179-rest,.cv179-btn{min-height:44px!important;padding:10px 14px!important;font-size:14px!important;font-weight:800!important;border-radius:12px!important}
+.cv179-rest{display:inline-flex!important;align-items:center;cursor:pointer;background:#d4f7ea!important;color:#05543f!important;border:2px solid #06a77d!important}
+#profile-modal [hidden]{display:none!important}
+.cv179-safe .cv179-sbody{padding:8px 0}
+.cv179-srow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent)}
+.cv179-srow span{flex:1 1 150px;font-size:14px;font-weight:700}
+/* avatar hats: fixed size so they never cover nearby text */
+[data-cvhat]::after{font-size:18px!important;top:-10px!important;right:-8px!important}
 </style>
 </body>
 </html>
