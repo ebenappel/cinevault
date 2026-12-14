@@ -3,13 +3,11 @@ import android.app.*;
 import android.os.*;
 import android.widget.*;
 import android.content.*;
-import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.webkit.*;
 import android.view.*;
 import android.provider.*;
 import android.database.Cursor;
-import android.graphics.Color;
 import android.print.*;
 import android.appwidget.*;
 import java.util.*;
@@ -24,24 +22,23 @@ public class Main extends Activity{
  void go(Intent i){try{startActivity(i);}catch(Exception ex){note("No matching app. Check that it is installed and enabled.");}}
  void browse(String s){go(new Intent(Intent.ACTION_VIEW,Uri.parse(s)));}
  void js(String s){if(loaded&&web.getUrl()!=null&&web.getUrl().startsWith(ORIGIN))web.evaluateJavascript(s,null);else queued=s;}
- Button btn(String s,Runnable r){Button b=new Button(this);b.setText(s);b.setTextColor(Color.WHITE);b.setBackgroundTintList(ColorStateList.valueOf(0xff263353));b.setTextSize(15);b.setAllCaps(false);b.setMinHeight(dp(50));b.setMinimumWidth(dp(52));b.setOnClickListener(v->r.run());return b;}
+ void launchApp(String pkg,String fallbackUrl){if(pkg!=null&&!pkg.isEmpty()){try{Intent li=getPackageManager().getLaunchIntentForPackage(pkg);if(li!=null){li.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);startActivity(li);return;}}catch(Exception ignored){}}if(fallbackUrl!=null&&fallbackUrl.startsWith("https://"))browse(fallbackUrl);}
+ boolean handleSuiteLink(Uri u){String s=u.toString();if(s.startsWith("https://ebenappel.github.io/iris/fileworks")){launchApp("au.iris.fileworks",s);return true;}if(s.startsWith("https://ebenappel.github.io/iris")){launchApp("au.iris.listen",s);return true;}if(s.startsWith("https://ebenappel.github.io/wattlewrite")){launchApp("au.iris.wattlewrite",s);return true;}return false;}
  void menu(String title,String[] list,java.util.function.IntConsumer run){new AlertDialog.Builder(this).setTitle(title).setItems(list,(d,i)->run.accept(i)).setNegativeButton("Close",null).show();}
  public void onCreate(Bundle state){super.onCreate(state);name=getApplicationInfo().loadLabel(getPackageManager()).toString();iris=name.equals("Iris");fw=name.equals("FileWorks");ww=name.equals("WattleWrite");online=ww?"https://ebenappel.github.io/wattlewrite/":iris?IRIS:fw?IRIS+"fileworks/":"https://ebenappel.github.io/cinevault/";prefs=getSharedPreferences("tools",0);
- root=new LinearLayout(this);root.setOrientation(1);root.setBackgroundColor(0xff10192c);root.setFitsSystemWindows(true);setContentView(root);
- HorizontalScrollView bar=new HorizontalScrollView(this);LinearLayout row=new LinearLayout(this);bar.addView(row);root.addView(bar,-1,-2);
- row.addView(btn("Tools",this::tools));row.addView(btn(ww?"Dictate":"Write",()->{if(ww)dictate();else js("IrisWrite.open()");}));row.addView(btn("Google",this::google));row.addView(btn(iris?"Voice":(fw||ww)?"Open":"Find",this::primary));row.addView(btn("Alerts",this::alerts));row.addView(btn("Web",()->browse(online)));row.addView(btn("Install apps",()->browse("https://ebenappel.github.io/wattlesuite/install/")));
- web=new WebView(this);root.addView(web,new LinearLayout.LayoutParams(-1,0,1));web.setBackgroundColor(0xff11182b);
+ root=new LinearLayout(this);root.setOrientation(1);root.setBackgroundColor(0xff121313);root.setFitsSystemWindows(true);setContentView(root);
+ web=new WebView(this);root.addView(web,new LinearLayout.LayoutParams(-1,-1));web.setBackgroundColor(0xff121313);
  WebSettings settings=web.getSettings();settings.setJavaScriptEnabled(true);settings.setDomStorageEnabled(true);settings.setAllowFileAccess(false);settings.setAllowContentAccess(false);settings.setSupportMultipleWindows(true);settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
  web.setWebViewClient(new WebViewClient(){
  public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest req){Uri u=req.getUrl();if(!"appassets.androidplatform.net".equals(u.getHost()))return null;
  String path=u.getPath();if(path==null||!path.matches("/(index.html|icon.png|icon-[0-9]+.png|help/help-[0-9]+.webp|manifest.json)"))return new WebResourceResponse("text/plain","UTF-8",new ByteArrayInputStream(new byte[0]));
  try{return new WebResourceResponse(path.endsWith("html")?"text/html":path.endsWith("png")?"image/png":path.endsWith("webp")?"image/webp":"application/json","UTF-8",getAssets().open(path.substring(1)));}catch(Exception e){return null;}}
- public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest req){Uri u=req.getUrl();if(!req.isForMainFrame())return false;if(u.toString().startsWith(ORIGIN+"index.html"))return false;if(Arrays.asList("https","mailto","tel","ntfy").contains(u.getScheme()))go(new Intent(Intent.ACTION_VIEW,u));return true;}
+ public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest req){Uri u=req.getUrl();if(!req.isForMainFrame())return false;if(u.toString().startsWith(ORIGIN+"index.html"))return false;if(handleSuiteLink(u))return true;if(Arrays.asList("https","mailto","tel","ntfy").contains(u.getScheme()))go(new Intent(Intent.ACTION_VIEW,u));return true;}
  public void onPageFinished(WebView w,String url){if(!url.startsWith(ORIGIN))return;loaded=true;if(!queued.isEmpty()){String s=queued;queued="";js(s);} }
  });
  web.setWebChromeClient(new WebChromeClient(){
  public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> out,FileChooserParams p){if(callback!=null)callback.onReceiveValue(null);callback=out;pick(12,p.getMode()==1);return true;}
- public boolean onCreateWindow(WebView v,boolean dialog,boolean user,Message result){if(!user)return false;WebView temp=new WebView(Main.this);temp.setWebViewClient(new WebViewClient(){public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){if("https".equals(r.getUrl().getScheme()))browse(r.getUrl().toString());return true;}});((WebView.WebViewTransport)result.obj).setWebView(temp);result.sendToTarget();return true;}
+ public boolean onCreateWindow(WebView v,boolean dialog,boolean user,Message result){if(!user)return false;WebView temp=new WebView(Main.this);temp.setWebViewClient(new WebViewClient(){public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){Uri u=r.getUrl();if("https".equals(u.getScheme())&&!handleSuiteLink(u))browse(u.toString());return true;}});((WebView.WebViewTransport)result.obj).setWebView(temp);result.sendToTarget();return true;}
  });
  web.setDownloadListener((url,agent,disposition,mime,size)->{if(url.startsWith("blob:")||url.startsWith("data:"))js("window.mobileSave("+JSONObject.quote(url)+",'Export')");else if(url.startsWith("https://"))browse(url);});
  web.loadUrl(ORIGIN+"index.html");handle(getIntent());root.postDelayed(pump,900);
@@ -102,7 +99,7 @@ public class Main extends Activity{
  }catch(Exception err){runOnUiThread(()->note("Install the matching FileWorks APK and try again."));}}).start()).show();}
  WebView printPage;
  void printHtml(String h){printPage=new WebView(this);printPage.getSettings().setBlockNetworkLoads(true);printPage.getSettings().setAllowFileAccess(false);printPage.getSettings().setAllowContentAccess(false);printPage.setWebViewClient(new WebViewClient(){public void onPageFinished(WebView w,String url){((PrintManager)getSystemService(PRINT_SERVICE)).print(name,w.createPrintDocumentAdapter(name),null);}});printPage.loadDataWithBaseURL(null,h,"text/html","UTF-8",null);}
- Runnable pump=new Runnable(){public void run(){if(finished)return;if(loaded&&saving==null&&web.getUrl()!=null&&web.getUrl().startsWith(ORIGIN))web.evaluateJavascript("window.mobileQueue?.shift()||null",s->{if(s==null||s.equals("null"))return;try{JSONObject o=new JSONObject(s);if(o.has("error"))note(o.getString("error"));else if(o.has("html"))printHtml(o.getString("html"));else if(iris&&o.has("files"))transfer(o);else if(o.has("print"))((PrintManager)getSystemService(PRINT_SERVICE)).print(name,web.createPrintDocumentAdapter(name),null);else save(o.getString("name"),o.getString("type"),android.util.Base64.decode(o.getString("data"),0));}catch(Exception e){note("Use the web version for this export.");}});root.postDelayed(this,900);}};
+ Runnable pump=new Runnable(){public void run(){if(finished)return;if(loaded&&saving==null&&web.getUrl()!=null&&web.getUrl().startsWith(ORIGIN))web.evaluateJavascript("window.mobileQueue?.shift()||null",s->{if(s==null||s.equals("null"))return;try{JSONObject o=new JSONObject(s);if(o.has("error"))note(o.getString("error"));else if(o.has("switchApp"))launchApp(o.optString("pkg"),o.optString("url"));else if(o.has("nativeAction")){String act=o.optString("nativeAction");if("tools".equals(act))tools();else if("google".equals(act))google();else if("alerts".equals(act))alerts();else if("find".equals(act))primary();else if("write".equals(act))js("IrisWrite.open()");else if("web".equals(act))browse(online);}else if(o.has("html"))printHtml(o.getString("html"));else if(iris&&o.has("files"))transfer(o);else if(o.has("print"))((PrintManager)getSystemService(PRINT_SERVICE)).print(name,web.createPrintDocumentAdapter(name),null);else save(o.getString("name"),o.getString("type"),android.util.Base64.decode(o.getString("data"),0));}catch(Exception e){note("Use the web version for this export.");}});root.postDelayed(this,900);}};
  void alerts(){if(Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=0){requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},17);return;}
  menu("Notifications",new String[]{"Send local test","Daily reminder · choose time","Turn off daily reminder","Connect ntfy topic","Open topic in ntfy","Disconnect topic","Start live alerts · uses more battery","Periodic checks instead"},i->{if(i==0)Pulse.notifyMe(this,"Test received",1);if(i==1)new TimePickerDialog(this,(p,h,m)->{prefs.edit().putInt("minute",h*60+m).apply();Pulse.schedule(this);note("Daily reminder saved. Timing may vary.");},18,0,false).show();if(i==2){prefs.edit().remove("minute").apply();Pulse.schedule(this);}
  if(i==3)input("ntfy.sh topic · avoid personal data",prefs.getString("topic",""),t->{if(!t.matches("[a-zA-Z0-9_-]{6,64}")){note("Enter a valid topic.");return;}prefs.edit().putString("topic",t).putLong("since",System.currentTimeMillis()/1000).apply();Pulse.schedule(this);note("Background checks enabled. For live push, subscribe in ntfy.");});

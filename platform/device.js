@@ -25,4 +25,6 @@ window.mobileReceive=async (items,action)=>{
  if(app==='CineVault'&&a.length===1&&a[0].name.toLowerCase().endsWith('.json')&&confirm('Review this JSON backup in CineVault? Only proceed with a trusted backup.')){const dt=new DataTransfer();dt.items.add(a[0]);const c=document.getElementById('input-restore-own-backup');c.files=dt.files;c.dispatchEvent(new Event('change',{bubbles:true}))}
  }catch(e){queue.push({error:'Could not open: '+e.message})}
 };
+window.mobileSwitchApp=(appId,pkg,url)=>queue.push({switchApp:appId,pkg:pkg||'',url:url||''});
+window.mobileAction=action=>queue.push({nativeAction:String(action||'')});
 })();
