@@ -75,3 +75,10 @@ python3 -m http.server 8000
 3. **Never write literal `</script>` inside `<script id="cv-app-source" type="text/plain">`**: HTML parsing terminates the script element immediately and breaks app boot.
 4. **Always bump `sw.js` alongside `index.html`**: Installed PWAs rely on `sw.js` byte changes and `SHELL` cache-name bumps to refresh cached assets.
 5. **Attribution**: Preserve Movie of the Night attribution (`Streaming availability information is provided by Streaming Availability API by Movie of the Night` linking to `https://www.movieofthenight.com/about/api`) wherever departure data is surfaced.
+
+## ⚠️ No Local Builds (Quota Shield)
+**All AI agents MUST follow this to protect Antigravity 5-hour quotas.**
+- **NEVER** run local Android APK builds, `aapt`/`aapt2`, `zipalign`, `apksigner`, `apt-get`, Mono (`mcs`), or headless Chromium/Playwright inside agent sessions.
+- **ONLY** run fast static checks (e.g. `node --check sw.js`, `node digest/digest.test.mjs`, YAML lint) and leave all APK/Windows compilation and verification to GitHub Actions (`.github/workflows/release-wattle.yml`, which builds automatically on merge to `main`).
+- Never touch or commit to `ebenappel/iris-data`. Use free-tier GitHub Actions only and Australian English.
+- Optional repository secret `NTFY_TOPIC` sends a "CineVault Ready" push notification when a release is published.

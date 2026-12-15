@@ -12,6 +12,17 @@ name: CineVault Wattle release
 
 on:
   push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+      - 'icon-*.png'
+      - 'help/**'
+      - 'install/**'
+      - 'digest/**'
+      - 'platform/**'
+      - '.github/workflows/release-wattle.yml'
     tags:
       - 'wattle-*'
   workflow_dispatch:
@@ -36,8 +47,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: cinevault-release
-  cancel-in-progress: false
+  group: release-cinevault-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-and-release:
@@ -47,6 +58,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
@@ -96,7 +109,7 @@ jobs:
         id: meta
         run: |
           VER=$(node -e 'const h=require("fs").readFileSync("index.html","utf8");console.log(h.match(/window\.CINEVAULT_BUILD=\{version:\x27(v\d+)\x27/)[1]);')
-          if [ "${{ github.event_name }}" = "push" ]; then
+          if [ "${{ github.ref_type }}" = "tag" ]; then
             TAG="${{ github.ref_name }}"
             TITLE="CineVault ${VER}"
           else
@@ -108,7 +121,21 @@ jobs:
           echo "title=${TITLE}" >> "$GITHUB_OUTPUT"
           echo "Release tag=${TAG}, title=${TITLE}, version=${VER}"
 
+      - name: Decide whether to build the Windows portable package
+        id: win
+        run: |
+          BUILD=false
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.ref_type }}" = "tag" ]; then
+            BUILD=true
+          elif git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" 2>/dev/null \
+              | grep -qE '^platform/(Launch\.cs|Shortcut\.ps1|package\.nsi)$|^\.github/workflows/release-wattle\.yml$'; then
+            BUILD=true
+          fi
+          echo "build=${BUILD}" >> "$GITHUB_OUTPUT"
+          echo "Windows package build: ${BUILD}"
+
       - name: Install Mono and zip tools for Windows launcher build
+        if: steps.win.outputs.build == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq mono-mcs zip unzip
@@ -204,6 +231,8 @@ jobs:
           "$BUILD_TOOLS/apksigner" verify "$APK_OUT"
 
       - name: Build Android & Windows distribution ZIPs
+        env:
+          BUILD_WINDOWS: ${{ steps.win.outputs.build }}
         run: |
           set -euo pipefail
           VER="${{ steps.meta.outputs.version }}"
@@ -216,7 +245,8 @@ jobs:
           cp install/*-licence.txt "$AND_DIR/"
           (cd dist && zip -qr "CineVault-${VER}-Android.zip" "CineVault-${VER}-Android")
 
-          # Portable Windows bundle ZIP
+          # Portable Windows bundle ZIP (only when gated in)
+          if [ "$BUILD_WINDOWS" = "true" ]; then
           WIN_DIR="dist/CineVault-${VER}-Windows"
           mkdir -p "$WIN_DIR/help"
           mcs -target:winexe -out:"$WIN_DIR/CineVault.exe" platform/Launch.cs
@@ -225,8 +255,10 @@ jobs:
           cp platform/Shortcut.ps1 platform/README.md "$WIN_DIR/"
           cp install/*-licence.txt "$WIN_DIR/"
           (cd dist && zip -qr "CineVault-${VER}-Windows.zip" "CineVault-${VER}-Windows")
+          fi
 
-          (cd dist && sha256sum "CineVault-${VER}.apk" "CineVault-${VER}-Android.zip" "CineVault-${VER}-Windows.zip" > SHA256SUMS.txt)
+          # Checksum only files that exist
+          (cd dist && sha256sum $(ls "CineVault-${VER}.apk" "CineVault-${VER}-Android.zip" "CineVault-${VER}-Windows.zip" 2>/dev/null) > SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
 
       - name: Upload workflow artefacts
@@ -257,8 +289,10 @@ jobs:
           ASSETS=(
             "dist/CineVault-${VER}.apk"
             "dist/CineVault-${VER}-Android.zip"
-            "dist/CineVault-${VER}-Windows.zip"
           )
+          if [ -f "dist/CineVault-${VER}-Windows.zip" ]; then
+            ASSETS+=("dist/CineVault-${VER}-Windows.zip")
+          fi
 
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${ASSETS[@]}" --clobber
@@ -278,4 +312,18 @@ jobs:
           $(cat dist/SHA256SUMS.txt)
           \`\`\`
           EOF
+          fi
+
+      - name: Notify via ntfy.sh (optional)
+        if: success()
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -n "${NTFY_TOPIC:-}" ]; then
+            curl -fsS --max-time 15 \
+              -H "Title: CineVault Ready" \
+              -H "Click: https://github.com/ebenappel/cinevault/releases/latest" \
+              -d "New CineVault APK is live on GitHub Releases" \
+              "https://ntfy.sh/${NTFY_TOPIC}" >/dev/null || true
           fi
