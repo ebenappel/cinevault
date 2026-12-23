@@ -8,10 +8,10 @@
 <script>window.__cvInviteQ=location.search;</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' https: blob: data:; frame-src 'self' https:; worker-src 'self' blob:; manifest-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
 
-<meta name="cinevault-build" content="v196|2026-12-14" />
+<meta name="cinevault-build" content="v197|2026-12-23" />
 <script id="cv-activity">
 (function(){
-  window.CINEVAULT_BUILD={version:'v196',date:'2026-12-14'};
+  window.CINEVAULT_BUILD={version:'v197',date:'2026-12-23'};
   var A=window.__cvActivity={timers:{},obs:new Set(),keys:[],pops:[],cn:{},cb:[0,0],t0:Date.now(),hs:0,hms:0,res:0};
   document.addEventListener('visibilitychange',function(){if(document.hidden){A.hs=Date.now();}else{if(A.hs){A.hms+=Date.now()-A.hs;A.hs=0;A.res++;}}});
   var si=window.setInterval,ci=window.clearInterval;
@@ -100,7 +100,7 @@
   <meta name="description" content="CineVault Studio: watchlists, family recommendations, rewatches, Australian discovery and portable profiles." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <title>Appel Family CineVault — Studio 10.5 (v196)</title>
+  <title>Appel Family CineVault — Studio 10.5 (v197)</title>
   <link rel="preconnect" href="https://api.tvmaze.com" crossorigin /><link rel="dns-prefetch" href="https://itunes.apple.com" /><script>
 (function () {
   'use strict';
@@ -3588,7 +3588,7 @@ window.__cvT&&(window.__cvT.app=performance.now());/* APP SOURCE: REGION INDEX (
         }
       },
       write(key,value,disposable=false){
-        if (/cloud|family|simkl|trakt|backup|digest_cfg/.test(key) && typeof cv168Wake === "function") cv168Wake();
+        if (!cloudSyncInternalWrite && /cloud|family|simkl|trakt|backup|digest_cfg/.test(key) && typeof cv168Wake === "function") cv168Wake();
         try{const raw=JSON.stringify(value),kv=window.__CV_KV;if(kv&&kv.active){kv.set(key,raw);return {ok:true};}window.localStorage.setItem(key,raw);return {ok:true};}
         catch(error){if(!disposable){storageWarning='Changes are in memory only: browser storage failed. Export a backup before closing.';if(!booting){renderStorageWarning();showToast('Not saved to this browser. Export a backup.');}}return {ok:false,error:String(error.message||error)};}
       },
@@ -4202,6 +4202,10 @@ window.__cvT&&(window.__cvT.app=performance.now());/* APP SOURCE: REGION INDEX (
     if(!cloudConfig||typeof cloudConfig!=='object'||Array.isArray(cloudConfig))cloudConfig={enabled:false,dbUrl:'',familyCode:'APPEL-2026',lastSyncAt:null};
     let cloudPushTimer = null;
     let cloudPollInterval = null;
+    let cloudSyncInternalWrite = false;
+    let cloudLastPublishedSig = '';
+    let cloudLastPushAt = 0;
+    const CLOUD_AUTO_PUSH_COOLDOWN_MS = 15000;
     let splashAutoTimer = null;
     let splashTaglineIdx = 0;
 
@@ -4262,8 +4266,12 @@ window.__cvT&&(window.__cvT.app=performance.now());/* APP SOURCE: REGION INDEX (
       return profilesStore[activeProfileId];
     }
 
-    function saveProfilesStore() {
-      const result=saveJSON(LS_PROFILES,profilesStore);if(result.ok)scheduleCloudPush();return result;
+    function profileDataSignature(p) {
+      if (!p) return '';
+      return JSON.stringify({uid:p.uid||'',name:p.name||'',color:p.color||'',userData:p.userData||{},customItems:p.customItems||[],subs:p.subs||[]});
+    }
+    function saveProfilesStore(skipAutoPush = false) {
+      const result=saveJSON(LS_PROFILES,profilesStore);if(result.ok && !skipAutoPush && !cloudSyncInternalWrite)scheduleCloudPush();return result;
     }
 
     function getUserItemState(id) {
@@ -4863,11 +4871,17 @@ return __cvResult;
     }
 
     function scheduleCloudPush() {
-      if (!cloudReady()) return;
+      if (!cloudReady() || cloudWriting || cloudSyncInternalWrite) return;
+      const sig = profileDataSignature(getActiveProfile());
+      if (sig === cloudLastPublishedSig) return;
+      const wait = Math.max(1200, CLOUD_AUTO_PUSH_COOLDOWN_MS - (Date.now() - cloudLastPushAt));
       if (cloudPushTimer) clearTimeout(cloudPushTimer);
       cloudPushTimer = setTimeout(() => {
-        pushActiveProfileToCloud();
-      }, 1200);
+        cloudPushTimer = null;
+        if (!cloudReady() || cloudWriting || cloudSyncInternalWrite) return;
+        if (profileDataSignature(getActiveProfile()) === cloudLastPublishedSig) return;
+        pushActiveProfileToCloud(false, true);
+      }, wait);
     }
 
 
@@ -4876,32 +4890,60 @@ return __cvResult;
     function cloudUrl(path){const url=normalizeDbUrl(cloudConfig.dbUrl)+'/families/'+sanitizeKey(cloudConfig.familyCode||'APPEL-2026')+'/'+path+'.json';return cloudToken?url+'?auth='+encodeURIComponent(cloudToken):url;}
     async function cloudRequest(path,options={}){
       if(!cloudReady())throw new Error('Cloud paused: enter a session ID token or sign in under Family and sync');
-      const run=async()=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);try{return await fetch(cloudUrl(path),{...options,signal:controller.signal});}finally{clearTimeout(timer);}};
+      const run=async()=>{const controller=new AbortController();let timedOut=false;const timer=setTimeout(()=>{timedOut=true;controller.abort();},12000);try{return await fetch(cloudUrl(path),{...options,signal:controller.signal});}catch(err){if(timedOut||(err&&err.name==='AbortError'))throw new Error('Family Cloud request timed out after 12 seconds. Check your internet connection and try again.');throw err;}finally{clearTimeout(timer);}};
       let response=await run();
       if((response.status===401||response.status===403)&&typeof window.cv178RefreshAuth==='function'){try{if(await window.cv178RefreshAuth())response=await run();}catch(e){}}
       if(response.status===412)throw new Error('Cloud changed during this save. Reload the remote copy before trying again.');if(!response.ok)throw new Error(response.status===401||response.status===403?'Access denied or ID token expired. Check Firebase Authentication and rules.':'Cloud HTTP '+response.status);return {data:await response.json(),etag:response.headers.get('ETag')};
     }
-    async function pushActiveProfileToCloud(force=false){
-      if(!cloudReady()){updateCloudSyncUI('idle','Cloud paused until access is configured.');return false;}if(cloudWriting)return false;cloudWriting=true;
-      const profile=getActiveProfile();updateCloudSyncUI('syncing');
+    async function pushActiveProfileToCloud(force=false,isAuto=false){
+      if(!cloudReady()){if(!isAuto)updateCloudSyncUI('idle','Cloud paused until access is configured.');return false;}
+      if(cloudWriting)return false;
+      const profile=getActiveProfile(),sig=profileDataSignature(profile);
+      if(isAuto&&(sig===cloudLastPublishedSig||Date.now()-cloudLastPushAt<CLOUD_AUTO_PUSH_COOLDOWN_MS))return false;
+      cloudWriting=true;updateCloudSyncUI('syncing');
       try{
         const path='profiles/'+profile.uid,current=await cloudRequest(path,{headers:{'X-Firebase-ETag':'true'}});
         if(current.data&&current.data.revision!==profile.syncRevision&&!force)throw new Error('Revision conflict. Load your cloud copy or explicitly replace it with this device’s profile.');
         if(!current.etag)throw new Error('No ETag returned; refusing an unconditional overwrite.');
         const revision=profileUid(),payload={...portableProfile(profile),revision,updatedAt:Date.now()};
         await cloudRequest(path,{method:'PUT',headers:{'Content-Type':'application/json','If-Match':current.etag},body:JSON.stringify(payload)});
-        profile.syncRevision=revision;StorageService.write(LS_PROFILES,profilesStore);cloudConfig.lastSyncAt=Date.now();StorageService.write(LS_CLOUD_CFG,cloudConfig);updateCloudSyncUI('ok','Published '+profile.name+' with a conditional save.');return true;
+        cloudSyncInternalWrite=true;
+        try{
+          profile.syncRevision=revision;StorageService.write(LS_PROFILES,profilesStore);
+          cloudConfig.lastSyncAt=Date.now();StorageService.write(LS_CLOUD_CFG,cloudConfig);
+          cloudLastPublishedSig=profileDataSignature(profile);cloudLastPushAt=Date.now();
+        }finally{cloudSyncInternalWrite=false;}
+        updateCloudSyncUI('ok','Published '+profile.name+' with a conditional save.');return true;
       }catch(error){updateCloudSyncUI('error',error.message);return false;}finally{cloudWriting=false;}
     }
     async function pullFamilyProfilesFromCloud(notifyOnNew){
       if(!cloudReady()||cloudReading)return false;cloudReading=true;
       try{
-        const result=await cloudRequest('profiles');if(result.data!==null)record(result.data,'cloud family');const next={...familyShares};let changed=0,rejected=0;const changedNames=[];
+        const result=await cloudRequest('profiles');if(result.data!==null)record(result.data,'cloud family');
+        const incomingByName=Object.create(null);let rejected=0;
+        const score=p=>(Number(p.updatedAt)||0)*1e6+(Object.keys(p.userData||{}).length+(p.customItems||[]).length);
         for(const [key,value] of Object.entries(result.data||{})){
           if(UNSAFE_KEYS.has(key))continue;
-          try{const profile=normaliseProfile({...value,profileId:value.profileId||('p_legacy_'+sanitizeKey(key))});Object.keys(next).forEach(oldKey=>{if(oldKey!==profile.uid&&sanitizeKey(next[oldKey].profileName)===sanitizeKey(profile.name))delete next[oldKey];});if(!next[profile.uid]||next[profile.uid].revision!==profile.syncRevision){changed++;changedNames.push(profile.name);}next[profile.uid]=portableProfile(profile);}catch(error){rejected++;}
+          try{
+            const profile=normaliseProfile({...value,profileId:value.profileId||('p_legacy_'+sanitizeKey(key))});
+            const nameKey=sanitizeKey(profile.name),prev=incomingByName[nameKey];
+            if(!prev||score(profile)>=score(prev))incomingByName[nameKey]=profile;
+          }catch(error){rejected++;}
         }
-        if(StorageService.write(LS_FAMILY_SHARES,next).ok)familyShares=next;updateFamilyBadges();if(uiState.view==='family')renderFamilyHub();updateCloudSyncUI('ok',rejected?'Skipped '+rejected+' invalid cloud profile(s).':'Family feed updated; your local profile was not overwritten.');markCloudChecked();if(changed)logCloudActivity('Updated '+changed+' family profile'+(changed===1?'':'s')+': '+changedNames.slice(0,4).join(', ')+(changedNames.length>4?'…':''),'info',true);return true;
+        const next={...familyShares};let changed=0;const changedNames=[];
+        Object.values(incomingByName).forEach(profile=>{
+          const nameKey=sanitizeKey(profile.name);
+          Object.keys(next).forEach(oldKey=>{if(oldKey!==profile.uid&&sanitizeKey(next[oldKey].profileName)===nameKey)delete next[oldKey];});
+          const cur=next[profile.uid],incoming=portableProfile(profile);
+          if(!cur||cur.revision!==incoming.revision||Number(cur.updatedAt||0)!==Number(incoming.updatedAt||0)){changed++;changedNames.push(profile.name);}
+          next[profile.uid]=incoming;
+        });
+        if(changed){
+          cloudSyncInternalWrite=true;
+          try{if(StorageService.write(LS_FAMILY_SHARES,next).ok)familyShares=next;}finally{cloudSyncInternalWrite=false;}
+          updateFamilyBadges();if(uiState.view==='family')renderFamilyHub();
+        }
+        updateCloudSyncUI('ok',rejected?'Skipped '+rejected+' invalid cloud profile(s).':'Family feed updated; your local profile was not overwritten.');markCloudChecked();if(changed)logCloudActivity('Updated '+changed+' family profile'+(changed===1?'':'s')+': '+changedNames.slice(0,4).join(', ')+(changedNames.length>4?'…':''),'info',true);return true;
       }catch(error){updateCloudSyncUI('error',error.message);return false;}finally{cloudReading=false;}
     }
     async function loadOwnCloudCopy(){
@@ -4909,10 +4951,10 @@ return __cvResult;
         const local=getActiveProfile();let result=await cloudRequest('profiles/'+local.uid);if(!result.data)result=await cloudRequest('profiles/'+sanitizeKey(local.name));if(!result.data)throw new Error('No cloud profile found');const restored=normaliseProfile(result.data);
         if(!(window.__v76Skip||await window.v63Confirm('Replace “'+local.name+'” on this device with the cloud copy? A local recovery snapshot will be saved first.')))return;
         if(!StorageService.write('afcv_before_cloud_restore_v3',{profiles:profilesStore,activeProfile:activeProfileId,savedAt:new Date().toISOString()}).ok)throw new Error('Cannot create a recovery snapshot');
-        restored.id=activeProfileId;if(!result.data.profileId){restored.uid=local.uid;restored.syncRevision='';}const next={...profilesStore,[activeProfileId]:restored};if(!StorageService.write(LS_PROFILES,next).ok)throw new Error('Cannot save cloud copy locally');profilesStore=next;rebuildCatalog();refreshViews();updateCloudSyncUI('ok','Loaded cloud copy. Previous local data is in a recovery snapshot.');
+        restored.id=activeProfileId;if(!result.data.profileId){restored.uid=local.uid;restored.syncRevision='';}const next={...profilesStore,[activeProfileId]:restored};cloudSyncInternalWrite=true;try{if(!StorageService.write(LS_PROFILES,next).ok)throw new Error('Cannot save cloud copy locally');}finally{cloudSyncInternalWrite=false;}profilesStore=next;cloudLastPublishedSig=profileDataSignature(restored);rebuildCatalog();refreshViews();updateCloudSyncUI('ok','Loaded cloud copy. Previous local data is in a recovery snapshot.');
       }catch(error){updateCloudSyncUI('error',error.message);}
     }
-    function startCloudPollingLoop(){scheduleChat(300);if(cloudPollInterval)clearInterval(cloudPollInterval);if(!cloudReady())return;cloudPollInterval=setInterval(()=>{if(!document.hidden)pullFamilyProfilesFromCloud(true);},15000);}
+    function startCloudPollingLoop(){scheduleChat(300);if(cloudPollInterval){clearInterval(cloudPollInterval);cloudPollInterval=null;}if(!cloudReady())return;const mins=typeof v79Min==='function'?v79Min():3;if(mins<=0)return;cloudPollInterval=setInterval(()=>{if(!document.hidden&&(typeof v79Min!=='function'||v79Min()>0))pullFamilyProfilesFromCloud(true);},Math.max(60000,Math.round(mins*60000)));}
     async function configureCloud(){
       try{
         const dbUrl=normalizeDbUrl(document.getElementById('cloud-db-url').value);if(!dbUrl)throw new Error('Enter the database URL');
@@ -11421,7 +11463,7 @@ function cv168LegacyCloud() {
       const step = async (name, fn) => { const a = performance.now(); fn(); T.ph.push([name, Math.round(performance.now() - a)]); await v45Yield(); };
       try {
         if(storageWarning)throw new Error(storageWarning);
-        await step('saved data and profiles', () => { initProfilesStore();migrateProfiles();auditPosterCache();applyInviteParamsFromUrl(); });
+        await step('saved data and profiles', () => { initProfilesStore();migrateProfiles();cloudLastPublishedSig=profileDataSignature(getActiveProfile());auditPosterCache();applyInviteParamsFromUrl(); });
         await step('catalogue build', () => { rebuildCatalog();populateDropdowns(); });
         await step('buttons and panels', () => { bindEvents();bindStudioUI();renderCloudActivity();bindChatUI();bindPushUI();bindV21UI();bindX();bindE23();const rc=document.getElementById('btn-recovery-copy');if(rc)rc.onclick=function(e){return v47DownloadRecovery.call(this,e)}; });
         await step('header and filters', () => { updateProfileHeaderUI();updateFilterPillsUI();syncCollapsibleFilterDrawerUI();updateStats();switchView('catalog'); });
@@ -11722,7 +11764,7 @@ async function v80LoadFrom(raw){
     if(!StorageService.write('afcv_before_cloud_restore_v3',{profiles:profilesStore,activeProfile:activeProfileId,savedAt:new Date().toISOString()}).ok)throw new Error('Cannot create a recovery snapshot');
     restored.id=activeProfileId;if(!raw.profileId){restored.uid=local.uid;restored.syncRevision='';}
     var next=Object.assign({},profilesStore);next[activeProfileId]=restored;
-    if(!StorageService.write(LS_PROFILES,next).ok)throw new Error('Cannot save cloud copy locally');
+    cloudSyncInternalWrite=true;try{if(!StorageService.write(LS_PROFILES,next).ok)throw new Error('Cannot save cloud copy locally');}finally{cloudSyncInternalWrite=false;}cloudLastPublishedSig=profileDataSignature(restored);
     profilesStore=next;rebuildCatalog();refreshViews();
     var msg='Loaded the cloud copy ('+v76Entries(restored)+' titles). Your previous local data is in a recovery snapshot.';
     updateCloudSyncUI('ok',msg);v78Mark('cloud copy loaded');v76Say(msg);
@@ -11831,7 +11873,7 @@ function v76Start(){
     var t=0,timer=setInterval(function(){t++;if(!cloudReady()&&t<1200)return;clearInterval(timer);setTimeout(function(){v79Auto(true);},2500);},1000);
     cvOnVisibility(function(){if(!document.hidden){v78Stamp();v79Auto(false);}});
     var sel=document.getElementById('v79-interval');
-    if(sel){sel.value=String(v79Min());sel.onchange=function(){v69SetPref('interval',sel.value);var m=v79Min();v79Arm();v76Say(m===0?'Automatic cloud checks are off. Use Check cloud now when you want one.':'Automatic cloud check '+v79Label(m)+'.');};}
+    if(sel){sel.value=String(v79Min());sel.onchange=function(){v69SetPref('interval',sel.value);var m=v79Min();v79Arm();startCloudPollingLoop();v76Say(m===0?'Automatic cloud checks are off. Use Check cloud now when you want one.':'Automatic cloud check '+v79Label(m)+'.');};}
     v79Arm();
     if(v78Timer)clearInterval(v78Timer);v78Timer=setInterval(v78Stamp,30000);
   }catch(e){cvLog(e,"v76Start:8559");}
@@ -13962,7 +14004,7 @@ async function v92Run(o,ui){
   try{await Promise.all([worker(),worker(),worker()]);}
   finally{
     V92.running=false;
-    if(log.some(function(e){return e.k==='custom';}))try{saveProfilesStore();}catch(e){cvLog(e,"v92Run:10606");}
+    if(log.some(function(e){return e.k==='custom';}))try{saveProfilesStore(true);}catch(e){cvLog(e,"v92Run:10606");}
     V92.log=log;v92Save('afcv_scanlog_v92',log.slice(0,600));v92Save('afcv_scantried_v92',V92.tried);v92Save('afcv_enrich_v92',V92.cache);v92Save('afcv_genredone_v96',V92.gd);
     v92Refresh(log.some(function(e){return e.k==='feed';}));
   }
@@ -14924,7 +14966,7 @@ function v102ApplyScores(it,hit){
   var changed=false;
   function set(o){if(!(o.imdb>0)&&hit.imdb>0){o.imdb=hit.imdb;changed=true;}if(!o.rt&&hit.rt){o.rt=hit.rt;changed=true;}if((o.mc===null||o.mc===undefined||o.mc===0)&&hit.mc!==null&&hit.mc!==undefined){o.mc=hit.mc;changed=true;}}
   var rec=v96FindRec(it.id);
-  if(rec){set(rec.item);if(changed){try{saveProfilesStore();}catch(e){cvLog(e,"v102ApplyScores:11561");}}}
+  if(rec){set(rec.item);if(changed){try{saveProfilesStore(true);}catch(e){cvLog(e,"v102ApplyScores:11561");}}}
   else if(V98.ov[it.id]){set(V98.ov[it.id].over);if(changed)v98Save();set(it);}
   return changed;
 }
@@ -15109,7 +15151,7 @@ function v106ApplyStatus(it,r){
   if(r.film){if(o.status!=='Binge-Ready'){o.status='Binge-Ready';ch=true;}if(o.seasons!=='Film'){o.seasons='Film';ch=true;}
     if(r.dur){var c=V97.cred[it.id]||{d:[],c:[],s:'AniList',t:Date.now(),rt:0,ep:0,rtDone:false};V97.cred[it.id]=Object.assign({},c,{rt:r.dur,ep:0,rtDone:true});v92Save('afcv_credits_v97',V97.cred);V97.ver++;ch=true;}}
   else if(r.ended&&o.status!=='Binge-Ready'){o.status='Binge-Ready';ch=true;}
-  if(ch){try{saveProfilesStore();}catch(e){cvLog(e,"v106ApplyStatus:11746");}}
+  if(ch){try{saveProfilesStore(true);}catch(e){cvLog(e,"v106ApplyStatus:11746");}}
   return ch;
 }
 async function v106Status(it,force){
@@ -15785,7 +15827,7 @@ function v108HeadBtns(hb){
   var c=v83Btn('🍿 Fair night','btn-sleek px-3 py-2 rounded-xl text-xs font-bold',v108OpenFair,hb);c.id='v108-open-fair';v109Paint();
 }
 
-var V109SW="/* CineVault v196 service worker (generated by the app). Keeps the app itself available offline (network first, saved copy as fallback), plus alerts, notification taps, the morning digest and offline help pictures. */\nvar SHELL='cv-shell-v196',HELP=[];for(var i=1;i<=25;i++)HELP.push('help/help-'+(i<10?'0':'')+i+'.webp');\nfunction shellUrl(){return new URL('index.html',self.registration.scope).href;}\nself.addEventListener('install',function(e){e.waitUntil((async function(){try{var c=await caches.open('cv-help-1');await Promise.all(HELP.map(function(u){return c.add(u).catch(function(){});}));}catch(x){}try{var s=await caches.open(SHELL);await s.add(new Request(shellUrl(),{cache:'reload'}));}catch(x){}self.skipWaiting();})());});\nself.addEventListener('activate',function(e){e.waitUntil((async function(){try{var ks=await caches.keys();await Promise.all(ks.filter(function(k){return (k.indexOf('cv-help-')===0&&k!=='cv-help-1')||(k.indexOf('cv-shell-')===0&&k!==SHELL);}).map(function(k){return caches.delete(k);}));}catch(x){}await self.clients.claim();})());});\nself.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(r.mode==='navigate'&&u.origin===self.location.origin){e.respondWith(fetch(r).then(function(res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(SHELL).then(function(cc){cc.put(shellUrl(),cp);}).catch(function(){});}return res;}).catch(function(){return caches.match(shellUrl()).then(function(m){return m||Response.error();});}));return;}if(u.origin!==self.location.origin||u.pathname.indexOf('/help/help-')<0||u.pathname.slice(-5)!=='.webp')return;e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open('cv-help-1').then(function(c){c.put(r,cp);});}return res;});}));});\nself.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'CineVault',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||d.convId||'cinevault',data:{convId:d.convId||''}}));});\nself.addEventListener('notificationclick',function(e){e.notification.close();var convId=(e.notification.data||{}).convId||'';e.waitUntil((async function(){var all=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(var i=0;i<all.length;i++){if('focus' in all[i]){await all[i].focus();if(convId)all[i].postMessage({type:'open-chat',convId:convId});var pk=(e.notification.data||{}).pick||'';if(pk)all[i].postMessage({type:'open-pick',id:pk});return;}}if(self.clients.openWindow){var pk2=(e.notification.data||{}).pick||'';await self.clients.openWindow('./'+(pk2?'?pick='+encodeURIComponent(pk2):'')+(convId?'#chat='+encodeURIComponent(convId):''));}})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-idle')return;e.waitUntil((async function(){var c=await caches.open('cv-idle-v1'),u=new URL('cv-idle.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json();if(!d.last||Date.now()-d.last<7*864e5||d.shown===d.last)return;var h=new Date().getHours();if(h<9||h>20)return;d.shown=d.last;await c.put(u,new Response(JSON.stringify(d)));var p=d.pick||{};await self.registration.showNotification((d.name?d.name+', w':'W')+'e saved you a seat',{body:p.title?'Try '+p.title+(p.why?', because '+p.why:'')+'.':'New things to watch are waiting in CineVault.',icon:'icon-192.png',badge:'icon-192.png',tag:'cv-idle',data:{pick:p.id||''}});})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-digest')return;e.waitUntil((async function(){var c=await caches.open('cv-digest-v1'),u=new URL('cv-digest.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json(),n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');var list=(d.days&&d.days[k])||[];if(!list.length||n.getHours()<5||d.shown===k)return;d.shown=k;await c.put(u,new Response(JSON.stringify(d)));await self.registration.showNotification('Airing today',{body:list.slice(0,4).map(function(x){return x.title+' '+x.label;}).join(', ')+(list.length>4?' and '+(list.length-4)+' more':''),icon:'icon-192.png',tag:'cv-digest'});})());});\n\nself.addEventListener(\"message\", e => { if (e.data === \"cv-release-version\" && e.ports[0]) e.ports[0].postMessage(\"v196\"); });\n";
+var V109SW="/* CineVault v197 service worker (generated by the app). Keeps the app itself available offline (network first, saved copy as fallback), plus alerts, notification taps, the morning digest and offline help pictures. */\nvar SHELL='cv-shell-v197',HELP=[];for(var i=1;i<=25;i++)HELP.push('help/help-'+(i<10?'0':'')+i+'.webp');\nfunction shellUrl(){return new URL('index.html',self.registration.scope).href;}\nself.addEventListener('install',function(e){e.waitUntil((async function(){try{var c=await caches.open('cv-help-1');await Promise.all(HELP.map(function(u){return c.add(u).catch(function(){});}));}catch(x){}try{var s=await caches.open(SHELL);await s.add(new Request(shellUrl(),{cache:'reload'}));}catch(x){}self.skipWaiting();})());});\nself.addEventListener('activate',function(e){e.waitUntil((async function(){try{var ks=await caches.keys();await Promise.all(ks.filter(function(k){return (k.indexOf('cv-help-')===0&&k!=='cv-help-1')||(k.indexOf('cv-shell-')===0&&k!==SHELL);}).map(function(k){return caches.delete(k);}));}catch(x){}await self.clients.claim();})());});\nself.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(r.mode==='navigate'&&u.origin===self.location.origin){e.respondWith(fetch(r).then(function(res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(SHELL).then(function(cc){cc.put(shellUrl(),cp);}).catch(function(){});}return res;}).catch(function(){return caches.match(shellUrl()).then(function(m){return m||Response.error();});}));return;}if(u.origin!==self.location.origin||u.pathname.indexOf('/help/help-')<0||u.pathname.slice(-5)!=='.webp')return;e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open('cv-help-1').then(function(c){c.put(r,cp);});}return res;});}));});\nself.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'CineVault',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||d.convId||'cinevault',data:{convId:d.convId||''}}));});\nself.addEventListener('notificationclick',function(e){e.notification.close();var convId=(e.notification.data||{}).convId||'';e.waitUntil((async function(){var all=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(var i=0;i<all.length;i++){if('focus' in all[i]){await all[i].focus();if(convId)all[i].postMessage({type:'open-chat',convId:convId});var pk=(e.notification.data||{}).pick||'';if(pk)all[i].postMessage({type:'open-pick',id:pk});return;}}if(self.clients.openWindow){var pk2=(e.notification.data||{}).pick||'';await self.clients.openWindow('./'+(pk2?'?pick='+encodeURIComponent(pk2):'')+(convId?'#chat='+encodeURIComponent(convId):''));}})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-idle')return;e.waitUntil((async function(){var c=await caches.open('cv-idle-v1'),u=new URL('cv-idle.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json();if(!d.last||Date.now()-d.last<7*864e5||d.shown===d.last)return;var h=new Date().getHours();if(h<9||h>20)return;d.shown=d.last;await c.put(u,new Response(JSON.stringify(d)));var p=d.pick||{};await self.registration.showNotification((d.name?d.name+', w':'W')+'e saved you a seat',{body:p.title?'Try '+p.title+(p.why?', because '+p.why:'')+'.':'New things to watch are waiting in CineVault.',icon:'icon-192.png',badge:'icon-192.png',tag:'cv-idle',data:{pick:p.id||''}});})());});\nself.addEventListener('periodicsync',function(e){if(e.tag!=='cv-digest')return;e.waitUntil((async function(){var c=await caches.open('cv-digest-v1'),u=new URL('cv-digest.json',self.registration.scope).href,r=await c.match(u);if(!r)return;var d=await r.json(),n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');var list=(d.days&&d.days[k])||[];if(!list.length||n.getHours()<5||d.shown===k)return;d.shown=k;await c.put(u,new Response(JSON.stringify(d)));await self.registration.showNotification('Airing today',{body:list.slice(0,4).map(function(x){return x.title+' '+x.label;}).join(', ')+(list.length>4?' and '+(list.length-4)+' more':''),icon:'icon-192.png',tag:'cv-digest'});})());});\n\nself.addEventListener(\"message\", e => { if (e.data === \"cv-release-version\" && e.ports[0]) e.ports[0].postMessage(\"v197\"); });\n";
 function v109Manifest(abs){var page=location.href.split('#')[0].split('?')[0];return {name:'Appel Family CineVault',short_name:'CineVault',description:'Your family’s private movie and TV vault',start_url:abs?page:'./',scope:abs?page.replace(/[^\/]*$/,''):'./',display:'standalone',background_color:'#121313',theme_color:'#121313',icons:[],share_target:{action:abs?page:'./',method:'GET',params:{title:'title',text:'text',url:'url'}}};}
 function v109Icon(sz){
     return new Promise(function(res){
@@ -21686,7 +21728,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
 <script id="v81-help-js">
 (function(){
   if(window.CineVaultHelp)return;
-  var VERSION='v196',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
+  var VERSION='v197',panel=null,opener=null,pushed=false,secs=[],tocLinks={};
   function $(s,r){return (r||document).querySelector(s);}
   function norm(s){return String(s).toLowerCase().replace(/[^\p{L}\p{N}\s+']/gu,' ');}
   var SYN={backup:['export','restore','download'],sync:['cloud','publish'],user:['profile'],stars:['rating'],star:['rating'],movie:['film'],tv:['show'],password:['token'],phone:['mobile']};
